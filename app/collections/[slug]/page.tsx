@@ -97,7 +97,9 @@ export default async function Category({
           </details>
         </div>
       </section>
-      <ProductGrid items={products.filter(product=>product.category===slug)} />
+      <ProductGrid
+        items={products.filter((product) => product.category === slug)}
+      />
       {slug === "eyeglasses" && <ShapeGuide />}
       <section className="muted-section section">
         <div className="wrap">

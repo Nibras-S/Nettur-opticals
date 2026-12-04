@@ -33,7 +33,7 @@ export default function Footer() {
               </Link>
             ))}
             <Link href="/products">The style edit</Link>
-          <h2 className="footer-subheading">Enquiries</h2>
+            <h2 className="footer-subheading">Enquiries</h2>
             <Link href="/eye-care">Eye care & optical guidance</Link>
           </div>
           <div>

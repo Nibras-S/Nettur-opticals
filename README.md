@@ -82,3 +82,17 @@ The user supplied five Lenskart screenshots as optional visual references: an ed
 Navigation should be direct, without animated scrolling between pages or upward content entrances. Global smooth scrolling and the hero/collection slide-in animations have been removed.
 
 The Lenskart-inspired UI refinement is implemented on the homepage and collection pages: editorial serif headings, underlined category tabs, larger lifestyle photography, three supporting enquiry links, a six-shape illustrated guide, an interactive frame/lens/fit feature and a four-column collection directory. Category pages use a large image beside clear enquiry controls. Layouts switch to two-column guides and stacked image/text compositions on mobile. The frame illustrations are inspiration rather than product listings; no prices, stock claims, material specifications or e-commerce controls were added. Page changes and tab updates have no slide-in animation or smooth scrolling.
+
+## Individual product views
+
+`/products` contains the sample style edit. Each card opens its own product detail route:
+
+- `/products/everyday-browline`
+- `/products/classic-square-sunglasses`
+- `/products/round-metal-sunglasses`
+
+The responsive product layout includes a large photograph, full/detail view selectors, an enlarge dialog, style and colour descriptions, fitting guidance, lens enquiries, product-specific WhatsApp messages and related styles. Cards appear on the collection overview and relevant eyeglass/sunglass category pages; the footer also links to the style edit. All product content is editable in `data/products.ts`.
+
+These are clearly marked demonstration styles, not confirmed stock. No prices, brands, size measurements, variants, warranties or stock quantities are fabricated. The detail view is explicitly labelled as a crop of the same stock photograph. Product pages remain `noindex` even if the main website is enabled for indexing; replace sample records with approved inventory before changing that behavior. They are intentionally excluded from the production sitemap.
+
+Additional stock image: `https://images.unsplash.com/photo-1511499767150-a48a237f0083` (round sunglasses), served locally as WebP.
