@@ -2418,3 +2418,9 @@ main p:not(.eyebrow):not(.image-note):not(.care-note),
 .home-legacy {
   padding-bottom: 0;
 }
+.scroll-cue .scroll-line {
+  width: 1px;
+  height: 24px;
+  background: #f7f5f080;
+  display: block;
+}

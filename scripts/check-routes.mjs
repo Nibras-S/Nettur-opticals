@@ -33,6 +33,11 @@ for (const path of paths) {
   titles.add(title);
   for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const value = m[1].replaceAll("&amp;", "&");
+    if (value.startsWith("/_next/image?")) {
+      const original = new URL(value, base).searchParams.get("url");
+      if (original?.startsWith("/images/")) assets.add(original);
+      assets.add(value);
+    }
     if (value.startsWith("/images/") || value.startsWith("/fonts/"))
       assets.add(value);
     if (

@@ -3,6 +3,7 @@ import {
   Eyebrow,
   Breadcrumbs,
   VisitCTA,
+  ImageNote,
 } from "@/components/shared/ui";
 import { enquiryTopics, whatsapp, confirmedServices } from "@/data/site";
 import { metadata as meta } from "@/lib/seo";
@@ -92,6 +93,9 @@ export default function Care() {
         </div>
       </section>
       <VisitCTA />
+      <div className="wrap">
+        <ImageNote />
+      </div>
     </>
   );
 }

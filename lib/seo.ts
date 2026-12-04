@@ -23,7 +23,7 @@ export function metadata(
         {
           url: "/images/hero.webp",
           width: 1800,
-          height: 1200,
+          height: 2511,
           alt: "Illustrative eyewear portrait",
         },
       ],

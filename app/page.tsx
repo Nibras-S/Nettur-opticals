@@ -64,7 +64,8 @@ export default function Home() {
           </span>
           <span>WE MAKE BETTER VISIONS.</span>
           <a href="#intro" className="scroll-cue">
-            SCROLL TO DISCOVER <span aria-hidden="true">↓</span>
+            SCROLL TO DISCOVER{" "}
+            <span className="scroll-line" aria-hidden="true" />
           </a>
         </div>
         <span className="hero-caption">An illustrative point of view.</span>
