@@ -1,0 +1,14 @@
+'use client';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { Glasses, Menu, X, Phone } from 'lucide-react';
+import { navigation, site } from '@/data/site';
+export function Logo({footer=false}:{footer?:boolean}){return <Link href="/" className={`logo ${footer?'footer-logo':''}`} aria-label="Nettur Opticals home"><Glasses strokeWidth={1.2}/><span>NETTUR<span className="logo-sub">O P T I C A L S</span></span></Link>}
+export default function Header(){
+ const pathname=usePathname(); const [open,setOpen]=useState(false); const [scrolled,setScrolled]=useState(false); const toggle=useRef<HTMLButtonElement>(null); const panel=useRef<HTMLElement>(null);
+ useEffect(()=>{const update=()=>setScrolled(window.scrollY>20);update();window.addEventListener('scroll',update,{passive:true});return()=>window.removeEventListener('scroll',update)},[]);
+ useEffect(()=>{setOpen(false)},[pathname]);
+ useEffect(()=>{if(!open)return;const before=document.body.style.overflow;document.body.style.overflow='hidden';const first=panel.current?.querySelector<HTMLAnchorElement>('a');first?.focus();const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);toggle.current?.focus()} if(e.key==='Tab'){const elements=[toggle.current,...Array.from(panel.current?.querySelectorAll<HTMLAnchorElement>('a')||[])].filter(Boolean) as HTMLElement[];const first=elements[0],last=elements[elements.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}};document.addEventListener('keydown',handler);return()=>{document.body.style.overflow=before;document.removeEventListener('keydown',handler)}},[open]);
+ return <header className={`header ${scrolled?'scrolled':''}`}><div className="header-inner"><Logo/><nav aria-label="Main navigation" className="desktop-nav">{navigation.slice(1,-1).map(([name,href])=><Link key={href} href={href} aria-current={pathname===href||pathname.startsWith(href+'/')?'page':undefined}>{name}</Link>)}</nav><Link href="/contact" className="header-contact">Visit our store</Link><button ref={toggle} className="menu-toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="mobile-nav" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div>{open&&<nav ref={panel} id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">{navigation.map(([name,href])=><Link key={href} href={href} onClick={()=>setOpen(false)} aria-current={pathname===href?'page':undefined}>{name}</Link>)}<a className="button" href={`tel:${site.telephone}`}><Phone size={18}/>Call the store</a></nav>}</header>
+}
