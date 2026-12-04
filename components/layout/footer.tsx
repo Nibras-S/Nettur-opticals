@@ -32,7 +32,8 @@ export default function Footer() {
                 {x.title}
               </Link>
             ))}
-            <h2 className="footer-subheading">Enquiries</h2>
+            <Link href="/products">The style edit</Link>
+          <h2 className="footer-subheading">Enquiries</h2>
             <Link href="/eye-care">Eye care & optical guidance</Link>
           </div>
           <div>

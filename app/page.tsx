@@ -1,3 +1,5 @@
+import ShapeGuide from "@/components/shared/shape-guide";
+import DesignStories from "@/components/home/design-stories";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -133,6 +135,7 @@ export default function Home() {
         </div>
       </section>
       <CollectionExplorer />
+      <ShapeGuide />
       <section className="care-section">
         <div className="wrap care-layout">
           <div className="care-copy">
@@ -203,26 +206,7 @@ export default function Home() {
           })}
         </div>
       </section>
-      <section className="technology-teaser wrap">
-        <Photo
-          src="/images/lenses.webp"
-          alt="Detail of an optical frame and lenses — illustrative photography"
-        />
-        <div>
-          <Eyebrow>BEHIND THE CLARITY</Eyebrow>
-          <h2>
-            An eye for detail.
-            <br />
-            <em>A history of precision.</em>
-          </h2>
-          <p>
-            Our story began with optical manufacturing and grew into
-            distribution and personal optical guidance. That background
-            continues to inform how we think about quality.
-          </p>
-          <Button href="/technology">Discover our approach</Button>
-        </div>
-      </section>
+      <DesignStories />
       <section className="section wrap home-legacy">
         <Eyebrow>A JOURNEY BUILT AROUND BETTER VISION</Eyebrow>
         <h2>

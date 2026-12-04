@@ -14,6 +14,10 @@ const paths = [
   "/gallery",
   "/contact",
   "/privacy-policy",
+  "/products",
+  "/products/everyday-browline",
+  "/products/classic-square-sunglasses",
+  "/products/round-metal-sunglasses",
 ];
 const assets = new Set();
 const links = new Set();
@@ -72,6 +76,7 @@ assert.equal((await fetch(base + "/missing-page")).status, 404);
 assert.equal((await fetch(base + "/collections/missing-category")).status, 404);
 for (const path of ["/robots.txt", "/sitemap.xml"])
   assert.equal((await fetch(base + path)).status, 200, path);
+assert.equal((await fetch(base + "/products/missing-style")).status, 404);
 const valid = {
   name: "Test Customer",
   phone: "+91 90000 00000",

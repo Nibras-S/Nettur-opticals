@@ -1,6 +1,9 @@
+import ProductGrid from "@/components/products/product-grid";
+import CollectionExplorer from "@/components/home/collection-explorer";
+import ShapeGuide from "@/components/shared/shape-guide";
+import DesignStories from "@/components/home/design-stories";
 import Link from "next/link";
 import {
-  PageHero,
   Photo,
   VisitCTA,
   Breadcrumbs,
@@ -17,12 +20,13 @@ export default function Collections() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Collections" }]} />
-      <PageHero
-        label="FIND YOUR PERSPECTIVE"
-        title="A frame for every side of you."
-        description="For your everyday world and the moments beyond it. Discover eyewear categories, explore what speaks to you and let’s find your fit together."
-      />
-      <section className="wrap collection-grid" style={{ paddingBottom: 100 }}>
+      <CollectionExplorer asPage />
+      <ProductGrid />
+      <ShapeGuide />
+      <section
+        className="wrap collection-grid collection-directory"
+        style={{ paddingBottom: 100 }}
+      >
         {collections.map((c) => (
           <article className="collection-card" key={c.slug}>
             <Link
@@ -52,6 +56,7 @@ export default function Collections() {
           </article>
         ))}
       </section>
+      <DesignStories />
       <VisitCTA />
       <div className="wrap">
         <ImageNote />

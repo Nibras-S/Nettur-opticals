@@ -72,3 +72,13 @@ Poppins is served locally with regular and semibold weights. Its license is in `
 ## Verification
 
 `npm test` checks input validation and provider success/failure handling. `npm run check:routes` (against a running server) checks all page responses, metadata, local links and assets, 404, sitemap/robots and contact rejection/error responses. Browser access was unavailable in the build session, so visual review and interaction tests at 320, 375, 430, 768, 1024, 1440 and 1920 pixels remain to be completed in a browser. Responsive CSS includes mobile menus, grids, fluid typography, reduced-motion support and touch targets. No Lighthouse scores are claimed.
+
+Verified in this session: production build, TypeScript, all 6 unit tests, all 13 page responses, 13 internal links, 12 original/optimised image requests, unique metadata, both 404 cases, robots, sitemap, invalid JSON, invalid form data, oversized requests, foreign-origin requests, honeypot rejection and unconfigured delivery returning 503. The updated dependency installation reported zero known vulnerabilities. No real email was sent and no browser/Lighthouse result is claimed.
+
+## Additional design reference and navigation preference
+
+The user supplied five Lenskart screenshots as optional visual references: an editorial category tab layout with a large lifestyle image, a frame-shape browsing row, a dark material selector, a clean product grid and a split product detail layout. Useful cues are generous spacing, clear category labels, strong photography and simple product presentation. Retain Nettur’s brand palette and enquiry-led scope; the screenshots do not confirm Nettur stock, materials, prices, warranties or online shopping capabilities.
+
+Navigation should be direct, without animated scrolling between pages or upward content entrances. Global smooth scrolling and the hero/collection slide-in animations have been removed.
+
+The Lenskart-inspired UI refinement is implemented on the homepage and collection pages: editorial serif headings, underlined category tabs, larger lifestyle photography, three supporting enquiry links, a six-shape illustrated guide, an interactive frame/lens/fit feature and a four-column collection directory. Category pages use a large image beside clear enquiry controls. Layouts switch to two-column guides and stacked image/text compositions on mobile. The frame illustrations are inspiration rather than product listings; no prices, stock claims, material specifications or e-commerce controls were added. Page changes and tab updates have no slide-in animation or smooth scrolling.

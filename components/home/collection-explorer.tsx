@@ -1,22 +1,32 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { collectionEditorial } from "@/data/discovery";
 import { collections, whatsapp } from "@/data/site";
 import { Photo, Eyebrow } from "@/components/shared/ui";
-export default function CollectionExplorer() {
+export default function CollectionExplorer({
+  asPage = false,
+}: {
+  asPage?: boolean;
+}) {
   const [active, setActive] = useState(0);
   const c = collections[active];
+  const editorial = collectionEditorial[c.slug];
+  const Heading = asPage ? "h1" : "h2";
   return (
-    <section className="section collections-explorer" id="collections">
+    <section
+      className={`section collections-explorer editorial-collections ${asPage ? "collection-page-explorer" : ""}`}
+      id="collections"
+    >
       <div className="wrap">
         <div className="section-heading">
           <div>
-            <Eyebrow>YOUR STYLE. YOUR PERSPECTIVE.</Eyebrow>
-            <h2>
-              Find your
-              <br />
-              <em>kind of clarity.</em>
-            </h2>
+            <Eyebrow>
+              {asPage ? "OUR COLLECTIONS" : "YOUR STYLE. YOUR PERSPECTIVE."}
+            </Eyebrow>
+            <Heading className="editorial-title">
+              See yourself <em>differently.</em>
+            </Heading>
           </div>
           <p>
             For the everyday. For the unexpected.
@@ -64,19 +74,16 @@ export default function CollectionExplorer() {
         >
           <Photo
             key={c.image}
-            src={c.image}
-            alt={c.alt}
+            src={editorial.image}
+            alt={editorial.alt}
             className={`collection-image ${c.slug}`}
           />
           <div className="collection-copy" key={c.slug}>
-            <p className="eyebrow">{c.label}</p>
-            <h3>
-              {c.title}
-              <span>with a point of view.</span>
-            </h3>
+            <p className="eyebrow">IN FOCUS</p>
+            <h3 className="editorial-title">{c.title}</h3>
             <p>{c.description}</p>
             <div className="button-row">
-              <Link className="button" href={`/collections/${c.slug}`}>
+              <Link className="underlined" href={`/collections/${c.slug}`}>
                 Discover {c.title.toLowerCase()}
               </Link>
               <a
@@ -87,6 +94,24 @@ export default function CollectionExplorer() {
               >
                 Enquire now
               </a>
+            </div>
+            <div className="collection-mini-grid">
+              {editorial.topics.map((topic) => (
+                <a
+                  key={topic.title}
+                  href={whatsapp(topic.topic)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Photo
+                    src={topic.image}
+                    alt={topic.alt}
+                    sizes="(max-width: 767px) 28vw, 12vw"
+                  />
+                  <h4>{topic.title}</h4>
+                  <span>Ask our team</span>
+                </a>
+              ))}
             </div>
             <span className="collection-footnote">
               A selection to discover in store. Imagery is illustrative.
