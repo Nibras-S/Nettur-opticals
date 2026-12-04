@@ -8,7 +8,8 @@
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "check:routes": "node scripts/check-routes.mjs"
+    "check:routes": "node scripts/check-routes.mjs",
+    "brand:assets": "node scripts/prepare-brand-assets.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "5.9.1",
@@ -24,6 +25,7 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3"
   },

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
-import { baseUrl, indexable } from "@/lib/seo";
+import { baseUrl, indexable, shareImage } from "@/lib/seo";
 import { site } from "@/data/site";
 import "./globals.css";
 const poppins = localFont({
@@ -30,6 +30,22 @@ export const metadata: Metadata = {
   description:
     "Discover eyewear and personal optical guidance at Nettur Opticals, Thalassery, Kerala.",
   robots: { index: indexable, follow: indexable },
+  openGraph: {
+    title: "Nettur Opticals",
+    description:
+      "We Make Better Visions. Eyewear and personal optical guidance in Thalassery, Kerala.",
+    url: baseUrl,
+    siteName: "Nettur Opticals",
+    type: "website",
+    locale: "en_IN",
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nettur Opticals",
+    description: "We Make Better Visions.",
+    images: [shareImage.url],
+  },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   const schema = {
@@ -40,6 +56,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         "@id": `${baseUrl}/#store`,
         name: site.name,
         url: baseUrl,
+        logo: {
+          "@type": "ImageObject",
+          url: `${baseUrl}/branding/nettur-logo.png`,
+          width: 329,
+          height: 78,
+        },
+        image: `${baseUrl}${shareImage.url}`,
         telephone: site.telephone,
         email: site.email,
         address: {
@@ -57,6 +80,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         "@id": `${baseUrl}/#organization`,
         name: site.name,
         url: baseUrl,
+        logo: {
+          "@type": "ImageObject",
+          url: `${baseUrl}/branding/nettur-logo.png`,
+          width: 329,
+          height: 78,
+        },
+        image: `${baseUrl}${shareImage.url}`,
         email: site.email,
         telephone: site.telephone,
       },

@@ -27,7 +27,6 @@ export async function generateMetadata({
   return {
     ...m,
     robots: { index: false, follow: true },
-    openGraph: { ...m.openGraph, images: [{ url: p.image, alt: p.alt }] },
   };
 }
 export default async function ProductPage({

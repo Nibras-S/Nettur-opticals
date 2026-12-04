@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Glasses, Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { navigation, site } from "@/data/site";
 export function Logo({ footer = false }: { footer?: boolean }) {
   return (
@@ -11,10 +12,15 @@ export function Logo({ footer = false }: { footer?: boolean }) {
       className={`logo ${footer ? "footer-logo" : ""}`}
       aria-label="Nettur Opticals home"
     >
-      <Glasses strokeWidth={1.2} />
-      <span>
-        NETTUR<span className="logo-sub">O P T I C A L S</span>
-      </span>
+      <Image
+        src="/branding/nettur-logo.png"
+        alt="Nettur Opticals"
+        width={329}
+        height={78}
+        className="logo-image"
+        priority={!footer}
+        sizes="(max-width: 359px) 126px, (max-width: 767px) 145px, 190px"
+      />
     </Link>
   );
 }

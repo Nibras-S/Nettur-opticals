@@ -31,6 +31,18 @@ for (const path of paths) {
   assert.ok(html.includes('rel="canonical"'), `${path}: canonical`);
   assert.ok(html.includes('property="og:title"'), `${path}: Open Graph`);
   assert.ok(html.includes("application/ld+json"), `${path}: schema`);
+  assert.ok(
+    html.includes("/og/nettur-opticals.png"),
+    `${path}: branded share image`,
+  );
+  assert.ok(
+    html.includes('property="og:image:width" content="1200"'),
+    `${path}: share image width`,
+  );
+  assert.ok(
+    html.includes('property="og:image:height" content="630"'),
+    `${path}: share image height`,
+  );
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
   assert.ok(title, `${path}: title`);
   assert.ok(!titles.has(title), `${path}: unique title`);
@@ -74,7 +86,15 @@ for (const link of links) {
 }
 assert.equal((await fetch(base + "/missing-page")).status, 404);
 assert.equal((await fetch(base + "/collections/missing-category")).status, 404);
-for (const path of ["/robots.txt", "/sitemap.xml"])
+for (const path of [
+  "/robots.txt",
+  "/sitemap.xml",
+  "/favicon.ico",
+  "/icon.png",
+  "/apple-icon.png",
+  "/branding/nettur-logo.png",
+  "/og/nettur-opticals.png",
+])
   assert.equal((await fetch(base + path)).status, 200, path);
 assert.equal((await fetch(base + "/products/missing-style")).status, 404);
 const valid = {

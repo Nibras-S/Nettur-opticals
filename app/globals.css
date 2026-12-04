@@ -3601,3 +3601,34 @@ main .product-sample-notice p {
     width: 100px;
   }
 }
+/* Supplied Nettur artwork, retaining the original brown and bronze colours. */
+.logo .logo-image {
+  width: 190px;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+.footer-logo .logo-image {
+  width: 220px;
+}
+@media (max-width: 1200px) and (min-width: 1024px) {
+  .logo .logo-image {
+    width: 165px;
+  }
+}
+@media (max-width: 767px) {
+  .logo .logo-image {
+    width: 145px;
+  }
+  .footer-logo .logo-image {
+    width: 205px;
+  }
+}
+@media (max-width: 359px) {
+  .logo .logo-image {
+    width: 126px;
+  }
+  .footer-logo .logo-image {
+    width: 195px;
+  }
+}
