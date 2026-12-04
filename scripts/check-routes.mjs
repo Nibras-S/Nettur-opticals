@@ -1,26 +1,105 @@
-import assert from 'node:assert/strict';
-const base=process.env.TEST_BASE_URL||'http://localhost:3000';
-const paths=['/','/about','/collections','/collections/eyeglasses','/collections/sunglasses','/collections/contact-lenses','/collections/optical-lenses','/eye-care','/technology','/brands','/gallery','/contact','/privacy-policy'];
-const assets=new Set();const links=new Set();const titles=new Set();
-for(const path of paths){
- const response=await fetch(base+path);assert.equal(response.status,200,`${path}: status`);const html=await response.text();
- assert.ok(html.includes('<h1'),`${path}: h1`);assert.ok(html.includes('name="description"'),`${path}: description`);assert.ok(html.includes('rel="canonical"'),`${path}: canonical`);assert.ok(html.includes('property="og:title"'),`${path}: Open Graph`);assert.ok(html.includes('application/ld+json'),`${path}: schema`);
- const title=html.match(/<title>(.*?)<\/title>/s)?.[1];assert.ok(title,`${path}: title`);assert.ok(!titles.has(title),`${path}: unique title`);titles.add(title);
- for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)){const value=m[1].replaceAll('&amp;','&');if(value.startsWith('/images/')||value.startsWith('/fonts/'))assets.add(value);if(value.startsWith('/')&&!value.startsWith('/_next')&&!value.startsWith('/icon')&&!value.startsWith('/images')&&!value.startsWith('/fonts'))links.add(value.split('#')[0]);}
- assert.ok(!/since\s+198[23]|established\s+198[23]/i.test(html),`${path}: no unconfirmed year`);
- console.log(`PASS ${path}`);
+import assert from "node:assert/strict";
+const base = process.env.TEST_BASE_URL || "http://localhost:3000";
+const paths = [
+  "/",
+  "/about",
+  "/collections",
+  "/collections/eyeglasses",
+  "/collections/sunglasses",
+  "/collections/contact-lenses",
+  "/collections/optical-lenses",
+  "/eye-care",
+  "/technology",
+  "/brands",
+  "/gallery",
+  "/contact",
+  "/privacy-policy",
+];
+const assets = new Set();
+const links = new Set();
+const titles = new Set();
+for (const path of paths) {
+  const response = await fetch(base + path);
+  assert.equal(response.status, 200, `${path}: status`);
+  const html = await response.text();
+  assert.ok(html.includes("<h1"), `${path}: h1`);
+  assert.ok(html.includes('name="description"'), `${path}: description`);
+  assert.ok(html.includes('rel="canonical"'), `${path}: canonical`);
+  assert.ok(html.includes('property="og:title"'), `${path}: Open Graph`);
+  assert.ok(html.includes("application/ld+json"), `${path}: schema`);
+  const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
+  assert.ok(title, `${path}: title`);
+  assert.ok(!titles.has(title), `${path}: unique title`);
+  titles.add(title);
+  for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const value = m[1].replaceAll("&amp;", "&");
+    if (value.startsWith("/images/") || value.startsWith("/fonts/"))
+      assets.add(value);
+    if (
+      value.startsWith("/") &&
+      !value.startsWith("/_next") &&
+      !value.startsWith("/icon") &&
+      !value.startsWith("/images") &&
+      !value.startsWith("/fonts")
+    )
+      links.add(value.split("#")[0]);
+  }
+  assert.ok(
+    !/since\s+198[23]|established\s+198[23]/i.test(html),
+    `${path}: no unconfirmed year`,
+  );
+  console.log(`PASS ${path}`);
 }
-for(const asset of assets){const response=await fetch(base+asset);assert.equal(response.status,200,asset);assert.ok(response.headers.get('content-type')?.startsWith('image/')||asset.endsWith('.woff2'),asset)}
-for(const link of links){const response=await fetch(base+link);assert.equal(response.status,200,`internal link ${link}`)}
-assert.equal((await fetch(base+'/missing-page')).status,404);
-assert.equal((await fetch(base+'/collections/missing-category')).status,404);
-for(const path of ['/robots.txt','/sitemap.xml'])assert.equal((await fetch(base+path)).status,200,path);
-const valid={name:'Test Customer',phone:'+91 90000 00000',email:'',type:'Eyeglasses',message:'A controlled testing enquiry.',consent:true,website:''};
-const post=(body,headers={})=>fetch(base+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:typeof body==='string'?body:JSON.stringify(body)});
-assert.equal((await post('{}')).status,400,'invalid payload');
-assert.equal((await post('{')).status,400,'malformed JSON');
-assert.equal((await post(valid,{'Origin':'https://untrusted.example'})).status,403,'foreign origin');
-assert.equal((await post({...valid,website:'bot.example'})).status,400,'honeypot');
-assert.equal((await post('x'.repeat(13000))).status,413,'oversized request');
-if(process.env.TEST_UNCONFIGURED_CONTACT==='true'){const result=await post(valid);assert.equal(result.status,503,'unconfigured delivery must fail');assert.equal((await result.json()).ok,undefined,'no fake success')}
-console.log(`PASS ${paths.length} pages, ${links.size} internal links, ${assets.size} image/font assets, metadata, 404, robots, sitemap and contact error handling.`);
+for (const asset of assets) {
+  const response = await fetch(base + asset);
+  assert.equal(response.status, 200, asset);
+  assert.ok(
+    response.headers.get("content-type")?.startsWith("image/") ||
+      asset.endsWith(".woff2"),
+    asset,
+  );
+}
+for (const link of links) {
+  const response = await fetch(base + link);
+  assert.equal(response.status, 200, `internal link ${link}`);
+}
+assert.equal((await fetch(base + "/missing-page")).status, 404);
+assert.equal((await fetch(base + "/collections/missing-category")).status, 404);
+for (const path of ["/robots.txt", "/sitemap.xml"])
+  assert.equal((await fetch(base + path)).status, 200, path);
+const valid = {
+  name: "Test Customer",
+  phone: "+91 90000 00000",
+  email: "",
+  type: "Eyeglasses",
+  message: "A controlled testing enquiry.",
+  consent: true,
+  website: "",
+};
+const post = (body, headers = {}) =>
+  fetch(base + "/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body: typeof body === "string" ? body : JSON.stringify(body),
+  });
+assert.equal((await post("{}")).status, 400, "invalid payload");
+assert.equal((await post("{")).status, 400, "malformed JSON");
+assert.equal(
+  (await post(valid, { Origin: "https://untrusted.example" })).status,
+  403,
+  "foreign origin",
+);
+assert.equal(
+  (await post({ ...valid, website: "bot.example" })).status,
+  400,
+  "honeypot",
+);
+assert.equal((await post("x".repeat(13000))).status, 413, "oversized request");
+if (process.env.TEST_UNCONFIGURED_CONTACT === "true") {
+  const result = await post(valid);
+  assert.equal(result.status, 503, "unconfigured delivery must fail");
+  assert.equal((await result.json()).ok, undefined, "no fake success");
+}
+console.log(
+  `PASS ${paths.length} pages, ${links.size} internal links, ${assets.size} image/font assets, metadata, 404, robots, sitemap and contact error handling.`,
+);
