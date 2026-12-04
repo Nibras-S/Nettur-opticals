@@ -15,6 +15,12 @@ const paths = [
   "/contact",
   "/privacy-policy",
   "/products",
+  "/products/square-edit",
+  "/products/rectangle-edit",
+  "/products/round-edit",
+  "/products/cat-eye-edit",
+  "/products/aviator-edit",
+  "/products/geometric-edit",
   "/products/everyday-browline",
   "/products/classic-square-sunglasses",
   "/products/round-metal-sunglasses",
@@ -43,6 +49,20 @@ for (const path of paths) {
     html.includes('property="og:image:height" content="630"'),
     `${path}: share image height`,
   );
+  if (path === "/") {
+    const shapeCards = [...html.matchAll(/<a\b[^>]*class="shape-card"[^>]*>/g)];
+    assert.equal(shapeCards.length, 6, "six shape browsing links");
+    for (const card of shapeCards) {
+      assert.ok(
+        card[0].includes('href="/products?shape='),
+        "shape links stay on the website",
+      );
+      assert.ok(
+        !card[0].includes('target="_blank"'),
+        "shape browsing stays in the same tab",
+      );
+    }
+  }
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
   assert.ok(title, `${path}: title`);
   assert.ok(!titles.has(title), `${path}: unique title`);
@@ -71,6 +91,33 @@ for (const path of paths) {
   );
   console.log(`PASS ${path}`);
 }
+for (const shape of [
+  "square",
+  "rectangle",
+  "round",
+  "cat-eye",
+  "aviator",
+  "geometric",
+]) {
+  const response = await fetch(`${base}/products?shape=${shape}`);
+  assert.equal(response.status, 200, `shape ${shape}`);
+  const html = await response.text();
+  assert.ok(
+    html.includes(`href="/products/${shape}-edit"`),
+    `matching product for ${shape}`,
+  );
+  assert.ok(
+    !html.includes("We haven’t added any"),
+    `populated demo category: ${shape}`,
+  );
+}
+const unknown = await (
+  await fetch(`${base}/products?shape=missing-shape`)
+).text();
+assert.ok(
+  unknown.includes("This shape isn’t listed."),
+  "unknown shape is handled honestly",
+);
 for (const asset of assets) {
   const response = await fetch(base + asset);
   assert.equal(response.status, 200, asset);

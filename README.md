@@ -112,3 +112,13 @@ The supplied `images` file is a PNG despite having no extension. Its original is
 Open Graph and Twitter metadata use the branded sharing card across the website, including sample product pages. Organization/Optician structured data also references the real logo. The old temporary glasses icon has been removed. Assets are generated deterministically with Next ImageResponse and Sharp; the logo is cropped/resized without redrawing or recolouring it. Run `npm run brand:assets` to regenerate the files. Poppins TTF files used for offline card rendering are covered by the existing font license.
 
 Before deploying a live shareable URL, set `NEXT_PUBLIC_SITE_URL` to the actual HTTPS domain and rebuild. This makes canonical URLs and social image URLs absolute to the deployed domain. Preview image fetching requires a publicly reachable deployment; external messaging-app previews cannot be verified against localhost. Platforms can cache previous previews after publication.
+
+## Pitch demonstration catalogue
+
+The pitch version now has **nine sample products**, including six coordinated AI-generated eyeglass visuals: Square, Rectangle, Round, Cat-eye, Aviator and Geometric. Every shape has at least one product, so the browsing flow has no empty sample category. The shape guide now uses actual sample product images rather than outline diagrams.
+
+Flow: **Find your shape → matching styles → product details → explicit WhatsApp enquiry**. Shape cards stay on the website and in the same tab. Shape filters can be changed or cleared on `/products`. Unknown shape URLs retain a clear fallback.
+
+The six new local WebP assets are in `public/images/products/` (`square-edit.webp`, `rectangle-edit.webp`, `round-edit.webp`, `cat-eye-edit.webp`, `aviator-edit.webp`, `geometric-edit.webp`). They were created with the built-in ImageGen tool; exact prompts are preserved in `data/sample-image-prompts.json`. All images were visually inspected for the intended frame shapes and saved inside this repository. Original stock-based sample styles remain available alongside them.
+
+Each style has a detail page, enlarged image view, fitting guidance, related styles and product-specific enquiries. These images demonstrate the proposed catalogue experience; they do not claim Nettur stocks the pictured frames. Real product records, prices and availability can be added after the manager approves them. Use `/collections` or the homepage shape guide to demonstrate the flow.

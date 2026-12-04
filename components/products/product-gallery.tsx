@@ -61,8 +61,8 @@ export default function ProductGallery({ product }: { product: Product }) {
         ))}
       </div>
       <p className="product-gallery-note">
-        Stock photography for style inspiration. Detail view is a crop of the
-        same image.
+        Illustrative sample imagery for style inspiration. Detail view is a crop
+        of the same image.
       </p>
       <dialog
         ref={modal}
@@ -101,7 +101,7 @@ export default function ProductGallery({ product }: { product: Product }) {
         >
           <Image src={product.image} alt={product.alt} fill sizes="95vw" />
         </div>
-        <p>Illustrative photography · {views[active]}</p>
+        <p>Illustrative sample imagery · {views[active]}</p>
       </dialog>
     </div>
   );

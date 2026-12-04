@@ -39,7 +39,14 @@ await writeFile(
 );
 const sizes = [16, 32, 48];
 const pngs = await Promise.all(
-  sizes.map((size) => sharp(icon).resize(size, size).png().toBuffer()),
+  // Turbopack's ICO decoder requires embedded PNGs to use RGBA (colour type 6).
+  sizes.map((size) =>
+    sharp(icon)
+      .resize(size, size)
+      .ensureAlpha()
+      .png({ palette: false })
+      .toBuffer(),
+  ),
 );
 const header = Buffer.alloc(6 + 16 * sizes.length);
 header.writeUInt16LE(1, 2);

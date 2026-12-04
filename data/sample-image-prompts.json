@@ -1,0 +1,36 @@
+{
+  "generator": "Built-in image_gen",
+  "purpose": "Illustrative demonstration catalogue for a client pitch; not confirmed inventory",
+  "prompts": [
+    {
+      "slug": "square",
+      "prompt": "Use case: product-mockup. Asset type: premium eyewear demonstration catalogue photograph for Nettur Opticals. Create ONE pair of substantial square full-rim black acetate-look eyeglasses with clear optical lenses, crisp softly rounded square lens openings. Camera: slight elevated front three-quarter product view, both lenses fully visible, temples extending backwards naturally, all parts entirely in frame. Landscape 4:3 composition with eyeglasses centered, occupying around 75 percent of image width and generous space on all sides. Seamless very pale warm grey ivory studio surface and background, soft natural shadow, diffused luxury studio lighting, realistic fine hinges and true-to-life clear glass reflections. Restrained editorial optical boutique photography, sharp focus. This is a fictional unbranded sample frame. No words, letters, brand marks, logos, packaging, people, labels, borders or watermarks. Only one complete pair. Match a consistent photographic aesthetic across the catalogue.",
+      "asset": "public/images/products/square-edit.webp"
+    },
+    {
+      "slug": "rectangle",
+      "prompt": "Use case: product-mockup. Asset type: premium eyewear demonstration catalogue photograph for Nettur Opticals. Create ONE pair of slim dark gunmetal rectangular full-rim prescription eyeglasses with clear optical lenses, wide low rectangular lens openings. Camera: slight elevated front three-quarter product view, both lenses fully visible, temples extending backwards naturally, all parts entirely in frame. Landscape 4:3 composition with eyeglasses centered, occupying around 75 percent of image width and generous space on all sides. Seamless very pale warm grey ivory studio surface and background, soft natural shadow, diffused luxury studio lighting, realistic fine hinges and true-to-life clear glass reflections. Restrained editorial optical boutique photography, sharp focus. This is a fictional unbranded sample frame. No words, letters, brand marks, logos, packaging, people, labels, borders or watermarks. Only one complete pair. Match a consistent photographic aesthetic across the catalogue.",
+      "asset": "public/images/products/rectangle-edit.webp"
+    },
+    {
+      "slug": "round",
+      "prompt": "Use case: product-mockup. Asset type: premium eyewear demonstration catalogue photograph for Nettur Opticals. Create ONE pair of fine gold-tone round full-rim eyeglasses with clear optical lenses and circular lens openings. Camera: slight elevated front three-quarter product view, both lenses fully visible, temples extending backwards naturally, all parts entirely in frame. Landscape 4:3 composition with eyeglasses centered, occupying around 75 percent of image width and generous space on all sides. Seamless very pale warm grey ivory studio surface and background, soft natural shadow, diffused luxury studio lighting, realistic fine hinges and true-to-life clear glass reflections. Restrained editorial optical boutique photography, sharp focus. This is a fictional unbranded sample frame. No words, letters, brand marks, logos, packaging, people, labels, borders or watermarks. Only one complete pair. Match a consistent photographic aesthetic across the catalogue.",
+      "asset": "public/images/products/round-edit.webp"
+    },
+    {
+      "slug": "cat-eye",
+      "prompt": "Use case: product-mockup. Asset type: premium eyewear demonstration catalogue photograph for Nettur Opticals. Create ONE pair of warm burgundy full-rim cat-eye eyeglasses with clear optical lenses, distinct gently lifted outer corners. Camera: slight elevated front three-quarter product view, both lenses fully visible, temples extending backwards naturally, all parts entirely in frame. Landscape 4:3 composition with eyeglasses centered, occupying around 75 percent of image width and generous space on all sides. Seamless very pale warm grey ivory studio surface and background, soft natural shadow, diffused luxury studio lighting, realistic fine hinges and true-to-life clear glass reflections. Restrained editorial optical boutique photography, sharp focus. This is a fictional unbranded sample frame. No words, letters, brand marks, logos, packaging, people, labels, borders or watermarks. Only one complete pair. Match a consistent photographic aesthetic across the catalogue.",
+      "asset": "public/images/products/cat-eye-edit.webp"
+    },
+    {
+      "slug": "aviator",
+      "prompt": "Use case: product-mockup. Asset type: premium eyewear demonstration catalogue photograph for Nettur Opticals. Create ONE pair of fine bronze-tone double-bridge aviator eyeglasses with clear optical lenses, clear teardrop lens openings. Camera: slight elevated front three-quarter product view, both lenses fully visible, temples extending backwards naturally, all parts entirely in frame. Landscape 4:3 composition with eyeglasses centered, occupying around 75 percent of image width and generous space on all sides. Seamless very pale warm grey ivory studio surface and background, soft natural shadow, diffused luxury studio lighting, realistic fine hinges and true-to-life clear glass reflections. Restrained editorial optical boutique photography, sharp focus. This is a fictional unbranded sample frame. No words, letters, brand marks, logos, packaging, people, labels, borders or watermarks. Only one complete pair. Match a consistent photographic aesthetic across the catalogue.",
+      "asset": "public/images/products/aviator-edit.webp"
+    },
+    {
+      "slug": "geometric",
+      "prompt": "Use case: product-mockup. Asset type: premium eyewear demonstration catalogue photograph for Nettur Opticals. Create ONE pair of thin champagne-gold hexagonal geometric full-rim eyeglasses with clear optical lenses, distinctly six-sided lens openings. Camera: slight elevated front three-quarter product view, both lenses fully visible, temples extending backwards naturally, all parts entirely in frame. Landscape 4:3 composition with eyeglasses centered, occupying around 75 percent of image width and generous space on all sides. Seamless very pale warm grey ivory studio surface and background, soft natural shadow, diffused luxury studio lighting, realistic fine hinges and true-to-life clear glass reflections. Restrained editorial optical boutique photography, sharp focus. This is a fictional unbranded sample frame. No words, letters, brand marks, logos, packaging, people, labels, borders or watermarks. Only one complete pair. Match a consistent photographic aesthetic across the catalogue.",
+      "asset": "public/images/products/geometric-edit.webp"
+    }
+  ]
+}

@@ -106,9 +106,9 @@ export default async function ProductPage({
           <div className="product-sample-notice">
             <strong>A little inspiration, first.</strong>
             <p>
-              This is a sample style from stock photography, not a confirmed
-              Nettur product listing. Our team can help with similar available
-              frames, colours, sizes and prices.
+              This is a sample style shown with illustrative imagery, not a
+              confirmed Nettur product listing. Our team can help with similar
+              available frames, colours, sizes and prices.
             </p>
           </div>
           <div className="product-accordions">
