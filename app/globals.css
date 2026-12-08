@@ -319,7 +319,10 @@ em {
   inset: 0 0 0 38%;
   z-index: -3;
 }
-.hero-image img {
+.hero-video {
+  width: 100%;
+  height: 100%;
+  display: block;
   object-fit: cover;
   object-position: center 44%;
 }
@@ -1601,7 +1604,7 @@ em {
   .hero-image {
     inset: 0;
   }
-  .hero-image img {
+  .hero-video {
     object-position: 60% 28%;
   }
   .hero-shade {

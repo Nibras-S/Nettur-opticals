@@ -1,7 +1,6 @@
 import ShapeGuide from "@/components/shared/shape-guide";
 import DesignStories from "@/components/home/design-stories";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Glasses,
   ScanEye,
@@ -31,13 +30,23 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-image">
-          <Image
-            src="/images/hero.webp"
-            alt="Fashion portrait of a woman wearing oversized sunglasses — illustrative photography"
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 70vw"
-          />
+          <video
+            className="hero-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/images/hero.webp"
+            aria-hidden="true"
+          >
+            <source
+              src="/videos/heromobile.mp4"
+              type="video/mp4"
+              media="(max-width: 767px)"
+            />
+            <source src="/videos/desktophero.mp4" type="video/mp4" />
+          </video>
         </div>
         <div className="hero-shade" />
         <div className="hero-content">

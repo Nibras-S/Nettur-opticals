@@ -1,6 +1,7 @@
 node_modules/
 .next/
 out/
+videos/
 .env*
 !.env.example
 *.tsbuildinfo
