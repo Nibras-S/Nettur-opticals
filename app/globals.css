@@ -460,7 +460,7 @@ em {
   aspect-ratio: 1 / 1;
 }
 .gift-product-image img {
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.55s;
 }
 .gift-product-image:hover img {
