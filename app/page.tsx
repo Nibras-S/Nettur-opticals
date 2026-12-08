@@ -50,36 +50,9 @@ export default function Home() {
         </div>
         <div className="hero-shade" />
         <div className="hero-content">
-          <Eyebrow light>THE ART OF SEEING BETTER</Eyebrow>
-          <h1>
-            A legacy of vision.
-            <br />A future of
-            <br />
-            <em>clarity.</em>
-          </h1>
-          <p>
-            Quality eyewear. Personal guidance. A fresh perspective.
-            <br className="desktop-break" /> Discover a clearer world with
-            Nettur Opticals.
-          </p>
-          <div className="button-row">
-            <Button href="/collections">Explore collections</Button>
-            <Button href="/contact" outline>
-              Visit our store
-            </Button>
-          </div>
+          <h1>Visionary by design</h1>
+          <Button href="/collections">Explore our collection</Button>
         </div>
-        <div className="hero-bottom">
-          <span>
-            <MapPin size={15} /> THALASSERY, KERALA
-          </span>
-          <span>WE MAKE BETTER VISIONS.</span>
-          <a href="#intro" className="scroll-cue">
-            SCROLL TO DISCOVER{" "}
-            <span className="scroll-line" aria-hidden="true" />
-          </a>
-        </div>
-        <span className="hero-caption">An illustrative point of view.</span>
       </section>
       <div className="promise-strip">
         <span>

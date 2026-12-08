@@ -9,18 +9,19 @@ export function Logo({ footer = false }: { footer?: boolean }) {
   return (
     <Link
       href="/"
-      className={`logo ${footer ? "footer-logo" : ""}`}
+      className={`logo ${footer ? "footer-logo" : "header-logo"}`}
       aria-label="Nettur Opticals home"
     >
       <Image
-        src="/branding/nettur-logo.png"
-        alt="Nettur Opticals"
-        width={329}
-        height={78}
-        className="logo-image"
+        src={footer ? "/branding/nettur-logo.png" : "/branding/nettur-symbol.png"}
+        alt=""
+        width={footer ? 329 : 512}
+        height={footer ? 78 : 512}
+        className={footer ? "logo-image" : "logo-symbol"}
         priority={!footer}
-        sizes="(max-width: 359px) 126px, (max-width: 767px) 145px, 190px"
+        sizes={footer ? "220px" : "42px"}
       />
+      {!footer && <span className="header-wordmark">NETTUR OPTICALS</span>}
     </Link>
   );
 }

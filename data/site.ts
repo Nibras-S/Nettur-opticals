@@ -18,7 +18,6 @@ export const site = {
 };
 export const navigation = [
   ["Home", "/"],
-  ["About Us", "/about"],
   ["Collections", "/collections"],
   ["Eye Care", "/eye-care"],
   ["Our Technology", "/technology"],
