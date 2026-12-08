@@ -379,6 +379,51 @@ em {
   background: #101820d9;
   border-color: #ffffff55;
 }
+.collection-discovery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 16px 20px 0;
+}
+.collection-discovery-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  height: clamp(430px, 42vw, 660px);
+  overflow: hidden;
+  background: #e5e0d7;
+  color: white;
+}
+.collection-discovery-card > img {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center 36%;
+  transition: transform 0.65s;
+}
+.collection-discovery-card:hover > img {
+  transform: scale(1.035);
+}
+.collection-discovery-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 42% 0 0;
+  background: linear-gradient(0deg, #10182099, transparent);
+}
+.collection-discovery-title {
+  position: relative;
+  z-index: 2;
+  margin: 0 16px 32px;
+  font-size: clamp(0.9rem, 1.1vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px #0008;
+}
 .promise-strip {
   display: flex;
   justify-content: space-around;
@@ -1579,6 +1624,23 @@ em {
     min-height: 48px;
     padding: 12px 23px;
     font-size: 0.8rem;
+  }
+  .collection-discovery {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin: 10px 10px 0;
+  }
+  .collection-discovery-card {
+    height: auto;
+    aspect-ratio: 1.65 / 1;
+  }
+  .collection-discovery-card > img {
+    object-position: center 34%;
+  }
+  .collection-discovery-title {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
   }
   .promise-strip {
     padding: 25px 20px;

@@ -18,6 +18,7 @@ import {
   Timeline,
 } from "@/components/shared/ui";
 import CollectionExplorer from "@/components/home/collection-explorer";
+import CollectionDiscovery from "@/components/home/collection-discovery";
 import { approach, site, whatsapp, brands } from "@/data/site";
 import { metadata as makeMetadata } from "@/lib/seo";
 export const metadata = makeMetadata(
@@ -54,6 +55,7 @@ export default function Home() {
           <Button href="/collections">Explore our collection</Button>
         </div>
       </section>
+      <CollectionDiscovery />
       <div className="promise-strip">
         <span>
           <Glasses />
