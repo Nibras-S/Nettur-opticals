@@ -27,7 +27,7 @@ export default function CollectionDiscovery() {
     <section className="collection-discovery" aria-label="Explore eyewear">
       {featuredCollections.map((collection) => (
         <Link
-          className="collection-discovery-card"
+          className={`collection-discovery-card ${collection.title === "Gifts for kids" ? "collection-discovery-card--kids" : ""}`}
           href={collection.href}
           key={collection.title}
         >

@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { MessageCircle, Phone } from "lucide-react";
 import { Logo } from "./header";
-import { site, navigation, collections, whatsapp } from "@/data/site";
+import { site, navigation, collections } from "@/data/site";
 export default function Footer() {
   return (
     <>
@@ -57,25 +56,6 @@ export default function Footer() {
           <Link href="/privacy-policy">Privacy policy</Link>
         </div>
       </footer>
-      <div className="floating-actions">
-        <a
-          className="floating-call"
-          href={`tel:${site.telephone}`}
-          aria-label="Call Nettur Opticals"
-        >
-          <Phone size={20} />
-        </a>
-        <a
-          className="floating-whatsapp"
-          href={whatsapp()}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Enquire on WhatsApp"
-        >
-          <MessageCircle size={23} />
-          <span>Let’s talk</span>
-        </a>
-      </div>
     </>
   );
 }

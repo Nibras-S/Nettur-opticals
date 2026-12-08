@@ -3,9 +3,7 @@ import DesignStories from "@/components/home/design-stories";
 import Link from "next/link";
 import {
   Glasses,
-  ScanEye,
   HeartHandshake,
-  MapPin,
   Sparkles,
   Focus,
 } from "lucide-react";
@@ -56,68 +54,6 @@ export default function Home() {
         </div>
       </section>
       <CollectionDiscovery />
-      <div className="promise-strip">
-        <span>
-          <Glasses />
-          Thoughtfully chosen eyewear
-        </span>
-        <span>
-          <ScanEye />
-          Optical experience
-        </span>
-        <span>
-          <HeartHandshake />
-          Personal attention
-        </span>
-        <span>
-          <MapPin />
-          Rooted in Thalassery
-        </span>
-      </div>
-      <section className="section intro-section wrap" id="intro">
-        <div className="intro-visual">
-          <Photo
-            src="/images/man.webp"
-            alt="A man wearing eyeglasses — illustrative portrait"
-            className="intro-photo"
-          />
-          <div className="photo-tag">
-            <Glasses strokeWidth={1} />
-            <span>
-              A little more you.
-              <br />A little more clarity.
-            </span>
-          </div>
-        </div>
-        <div className="intro-copy">
-          <Eyebrow>A CLEARER POINT OF VIEW</Eyebrow>
-          <h2>
-            More than eyewear.
-            <br />
-            <em>
-              A commitment to
-              <br />
-              better vision.
-            </em>
-          </h2>
-          <p>
-            At Nettur Opticals, we believe that clear vision deserves thoughtful
-            care. Our journey brings together optical experience, a commitment
-            to quality and an understanding that every pair of eyes is
-            different.
-          </p>
-          <p>
-            From a frame that feels right to lenses that suit your everyday, we
-            make the experience comfortable, informed and personal.
-          </p>
-          <Link href="/about" className="underlined">
-            The Nettur story
-          </Link>
-          <div className="intro-signature">
-            Rooted in experience. Focused on you.
-          </div>
-        </div>
-      </section>
       <CollectionExplorer />
       <ShapeGuide />
       <section className="care-section">

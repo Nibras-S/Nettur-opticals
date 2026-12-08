@@ -803,37 +803,6 @@ em {
   font-size: 0.65rem;
   color: #647077;
 }
-.floating-actions {
-  position: fixed;
-  bottom: 23px;
-  right: 24px;
-  display: flex;
-  gap: 10px;
-  z-index: 30;
-}
-.floating-whatsapp,
-.floating-call {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--navy);
-  color: white;
-  min-width: 50px;
-  height: 50px;
-  border-radius: 100px;
-  box-shadow: 0 3px 18px #0002;
-  border: 1px solid #ffffff35;
-}
-.floating-whatsapp {
-  padding: 0 17px;
-}
-.floating-whatsapp span {
-  font-size: 0.73rem;
-}
-.floating-call {
-  display: none;
-}
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;
@@ -1635,7 +1604,10 @@ em {
     aspect-ratio: 1.65 / 1;
   }
   .collection-discovery-card > img {
-    object-position: center 34%;
+    object-position: center top;
+  }
+  .collection-discovery-card--kids > img {
+    object-position: center 36%;
   }
   .collection-discovery-title {
     margin-bottom: 20px;
@@ -1873,31 +1845,10 @@ em {
     flex-wrap: wrap;
     font-size: 0.6rem;
     gap: 12px;
-    padding-bottom: 90px;
+    padding-bottom: 23px;
   }
   .footer-bottom > span:nth-child(2) {
     display: none;
-  }
-  .floating-actions {
-    right: 15px;
-    bottom: 16px;
-  }
-  .floating-call {
-    display: flex;
-  }
-  .floating-whatsapp {
-    height: 48px;
-  }
-  .floating-whatsapp span {
-    display: none;
-  }
-  .floating-whatsapp {
-    width: 48px;
-    padding: 0;
-  }
-  .floating-call {
-    height: 48px;
-    min-width: 48px;
   }
   .breadcrumbs {
     padding-top: 20px;
@@ -2346,6 +2297,14 @@ main p:not(.eyebrow):not(.image-note):not(.care-note),
 }
 .home-legacy {
   padding-bottom: 0;
+}
+@media (max-width: 1023px) {
+  .header-contact {
+    display: none;
+  }
+  .menu-toggle {
+    margin-left: auto;
+  }
 }
 .scroll-cue .scroll-line {
   width: 1px;
