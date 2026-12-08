@@ -424,6 +424,77 @@ em {
   text-transform: uppercase;
   text-shadow: 0 1px 12px #0008;
 }
+.gift-highlights {
+  padding: 78px 20px 72px;
+}
+.gift-highlights-heading {
+  text-align: center;
+  margin: 0 auto 34px;
+}
+.gift-highlights-heading h2 {
+  font-family: var(--font-poppins), Arial, sans-serif;
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.gift-highlights-heading p {
+  margin-top: 10px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.gift-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.gift-product-card {
+  min-width: 0;
+}
+.gift-product-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #f0efed;
+  aspect-ratio: 1 / 1;
+}
+.gift-product-image img {
+  object-fit: cover;
+  transition: transform 0.55s;
+}
+.gift-product-image:hover img {
+  transform: scale(1.035);
+}
+.gift-product-copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 12px;
+}
+.gift-product-copy p {
+  color: var(--muted);
+  font-size: 0.69rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.gift-product-copy h3 {
+  margin-top: 4px;
+  font-size: 0.96rem;
+  letter-spacing: -0.02em;
+}
+.gift-product-copy h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gift-product-copy > div > span {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
 .promise-strip {
   display: flex;
   justify-content: space-around;
@@ -1613,6 +1684,29 @@ em {
     margin-bottom: 20px;
     font-size: 0.9rem;
     letter-spacing: 0.08em;
+  }
+  .gift-highlights {
+    padding: 54px 12px 50px;
+  }
+  .gift-highlights-heading {
+    margin-bottom: 24px;
+  }
+  .gift-highlights-heading h2 {
+    font-size: 1.35rem;
+  }
+  .gift-highlights-heading p {
+    font-size: 0.8rem;
+  }
+  .gift-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 12px;
+  }
+  .gift-product-copy {
+    display: block;
+    padding-top: 8px;
+  }
+  .gift-product-copy h3 {
+    font-size: 0.83rem;
   }
   .promise-strip {
     padding: 25px 20px;

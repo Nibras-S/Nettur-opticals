@@ -17,6 +17,7 @@ import {
 } from "@/components/shared/ui";
 import CollectionExplorer from "@/components/home/collection-explorer";
 import CollectionDiscovery from "@/components/home/collection-discovery";
+import GiftHighlights from "@/components/home/gift-highlights";
 import { approach, site, whatsapp, brands } from "@/data/site";
 import { metadata as makeMetadata } from "@/lib/seo";
 export const metadata = makeMetadata(
@@ -54,6 +55,7 @@ export default function Home() {
         </div>
       </section>
       <CollectionDiscovery />
+      <GiftHighlights />
       <CollectionExplorer />
       <ShapeGuide />
       <section className="care-section">
