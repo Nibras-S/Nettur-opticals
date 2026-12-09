@@ -47,7 +47,7 @@ export default function EditorialEyewear() {
               </span>
             </Link>
             <h2 id="editorial-eyewear-title">Visionary by design.</h2>
-            <p>
+            <p className="editorial-eyewear-subtitle">
               Carefully selected frames, crafted for comfort.
             </p>
           </div>
