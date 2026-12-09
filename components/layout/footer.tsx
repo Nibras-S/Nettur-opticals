@@ -21,7 +21,7 @@ export default function Footer() {
           <a href={`tel:${site.telephone}`}>Call now: {site.phone}</a>
           <Link href="/eye-care">Eye care guidance</Link>
           <a href={site.maps} target="_blank" rel="noreferrer">
-            Find our store <span aria-hidden="true">↗</span>
+            Find our store <span aria-hidden="true">→</span>
           </a>
         </div>
 
