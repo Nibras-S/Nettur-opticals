@@ -4238,36 +4238,43 @@ main p.style-result-count {
   justify-content: center;
   padding: clamp(24px, 3vw, 48px);
 }
-.editorial-eyewear-wordmark {
-  margin-bottom: clamp(22px, 3vw, 44px);
-  font-size: clamp(1rem, 1.45vw, 1.65rem);
-  font-weight: 500;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
+.editorial-eyewear-brand {
+  display: block;
+  width: clamp(190px, 19vw, 290px);
+  margin-bottom: clamp(24px, 3vw, 42px);
+}
+.editorial-eyewear-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
 }
 .editorial-eyewear-copy h2 {
   max-width: 520px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.4rem, 4.3vw, 5rem);
+  font-family: var(--font-poppins), Arial, sans-serif;
+  font-size: clamp(1.8rem, 2.35vw, 2.8rem);
   font-weight: 400;
-  letter-spacing: -0.055em;
-  line-height: 0.98;
+  letter-spacing: -0.04em;
+  line-height: 1.18;
 }
-.editorial-eyewear-copy > p:not(.editorial-eyewear-wordmark) {
+.editorial-eyewear-copy > p {
   max-width: 440px;
-  margin-top: 20px;
+  margin-top: 12px;
   color: #55534f;
-  font-size: clamp(0.88rem, 1vw, 1rem);
-  line-height: 1.75;
+  font-size: clamp(0.86rem, 1vw, 0.98rem);
+  line-height: 1.7;
 }
 .editorial-eyewear-cta {
+  position: absolute;
+  right: 5%;
+  bottom: 7%;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 28px;
-  margin-top: 24px;
   padding: 12px 20px;
   border-radius: 999px;
-  background: #191919;
+  background: #191919e8;
   color: #fff;
   font-size: 0.78rem;
   transition: background 180ms ease, transform 180ms ease;
@@ -4351,6 +4358,7 @@ main p.style-result-count {
     margin-top: 0;
   }
   .editorial-eyewear {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     height: auto;
@@ -4376,23 +4384,21 @@ main p.style-result-count {
     grid-row: 1;
     padding: 14px 10px;
   }
-  .editorial-eyewear-wordmark {
+  .editorial-eyewear-brand {
+    width: min(100%, 154px);
     margin-bottom: 14px;
-    font-size: 0.62rem;
-    letter-spacing: 0.22em;
   }
   .editorial-eyewear-copy h2 {
-    font-size: clamp(1.55rem, 7vw, 2.2rem);
-    line-height: 1;
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+    line-height: 1.05;
   }
-  .editorial-eyewear-copy > p:not(.editorial-eyewear-wordmark) {
+  .editorial-eyewear-copy > p {
     margin-top: 12px;
     font-size: 0.7rem;
     line-height: 1.55;
   }
   .editorial-eyewear-cta {
     gap: 12px;
-    margin-top: 14px;
     padding: 10px 13px;
     font-size: 0.65rem;
     white-space: nowrap;
