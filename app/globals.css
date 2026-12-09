@@ -1872,7 +1872,7 @@ em {
     object-position: center top;
   }
   .collection-discovery-card--kids > img {
-    object-position: center 36%;
+    object-position: center 18%;
   }
   .collection-discovery-title {
     margin-bottom: 20px;
@@ -2685,6 +2685,7 @@ main p:not(.eyebrow):not(.image-note):not(.care-note):not(.product-card-price):n
 .editorial-collections .collection-image {
   width: 100%;
   max-width: 100%;
+  align-self: start;
   min-height: 0;
   aspect-ratio: 1.54/1;
   border-radius: 2px;
@@ -3105,7 +3106,7 @@ main p.shape-note {
     gap: 35px;
   }
   .editorial-collections .collection-image {
-    aspect-ratio: auto;
+    aspect-ratio: 1.54/1;
     min-height: 570px;
   }
   .collection-mini-grid {
