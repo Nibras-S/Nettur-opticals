@@ -18,11 +18,12 @@ export const site = {
 };
 export const navigation = [
   ["Home", "/"],
-  ["Collections", "/collections"],
+  ["Eyeglasses", "/collections/eyeglasses"],
+  ["Sunglasses", "/collections/sunglasses"],
+  ["Contact Lenses", "/collections/contact-lenses"],
   ["Eye Care", "/eye-care"],
   ["Our Technology", "/technology"],
   ["Our Brands", "/brands"],
-  ["Blog", "/blog"],
   ["Gallery", "/gallery"],
   ["Contact", "/contact"],
 ] as const;

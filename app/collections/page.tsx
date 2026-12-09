@@ -1,12 +1,10 @@
 import ProductGrid from "@/components/products/product-grid";
-import CollectionExplorer from "@/components/home/collection-explorer";
 import ShapeGuide from "@/components/shared/shape-guide";
 import DesignStories from "@/components/home/design-stories";
 import Link from "next/link";
 import {
   Photo,
   VisitCTA,
-  Breadcrumbs,
   ImageNote,
 } from "@/components/shared/ui";
 import { collections, whatsapp } from "@/data/site";
@@ -19,8 +17,6 @@ export const metadata = meta(
 export default function Collections() {
   return (
     <>
-      <Breadcrumbs items={[{ name: "Collections" }]} />
-      <CollectionExplorer asPage />
       <ProductGrid />
       <ShapeGuide />
       <section

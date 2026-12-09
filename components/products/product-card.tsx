@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { useRef, useState } from "react";
 import { Photo } from "@/components/shared/ui";
+import { useCart } from "@/components/cart/cart-context";
 import type { Product, ProductColorVariant } from "@/data/products";
 
 const DEFAULT_VARIANTS = (product: Product): ProductColorVariant[] => [
@@ -47,8 +48,9 @@ export default function ProductCard({ product }: { product: Product }) {
 
   const [activeColor, setActiveColor] = useState(0);
   const [isImageHovered, setIsImageHovered] = useState(false);
-  const [saved, setSaved] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
+  const { isWishlisted, toggleWishlist } = useCart();
+  const saved = isWishlisted(product.slug);
 
   const currentVariant = variants[activeColor] ?? variants[0];
   const alternateImage = currentVariant.hoverImage ?? product.hoverImage;
@@ -115,7 +117,15 @@ export default function ProductCard({ product }: { product: Product }) {
           type="button"
           aria-label={saved ? "Remove from favorites" : "Add to favorites"}
           aria-pressed={saved}
-          onClick={() => setSaved(!saved)}
+          onClick={() =>
+            toggleWishlist({
+              slug: product.slug,
+              name: product.name,
+              image: currentVariant.image,
+              price: product.price,
+              silhouette: product.silhouette,
+            })
+          }
         >
           <Heart
             size={20}

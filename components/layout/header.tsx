@@ -3,8 +3,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Heart, Menu, X, Phone, Search, ShoppingBag } from "lucide-react";
 import { navigation, site } from "@/data/site";
+import { megaMenus, type MegaMenuKey } from "@/data/mega-menus";
+import { products } from "@/data/products";
+import { useCart } from "@/components/cart/cart-context";
 export function Logo({ footer = false, light = false }: { footer?: boolean; light?: boolean }) {
   return (
     <Link
@@ -26,10 +29,16 @@ export function Logo({ footer = false, light = false }: { footer?: boolean; ligh
 }
 export default function Header() {
   const pathname = usePathname();
+  const { totalCount, openCart, wishlist, openWishlist } = useCart();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeMenu, setActiveMenu] = useState<MegaMenuKey | null>(null);
+  const [activeTab, setActiveTab] = useState(0);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 20);
     update();
@@ -38,7 +47,13 @@ export default function Header() {
   }, []);
   useEffect(() => {
     setOpen(false);
+    setActiveMenu(null);
+    setSearchOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (searchOpen) searchInputRef.current?.focus();
+  }, [searchOpen]);
   useEffect(() => {
     const closeOnResize = () => {
       if (window.innerWidth >= 1024) setOpen(false);
@@ -81,34 +96,117 @@ export default function Header() {
       document.removeEventListener("keydown", handler);
     };
   }, [open]);
+  const menuKeyForHref = (href: string): MegaMenuKey | null => {
+    if (href === "/collections/eyeglasses") return "eyeglasses";
+    if (href === "/collections/sunglasses") return "sunglasses";
+    if (href === "/collections/contact-lenses") return "contact-lenses";
+    return null;
+  };
+
+  const currentMenuTabs = activeMenu ? megaMenus[activeMenu] : null;
+  const currentTab =
+    currentMenuTabs && (currentMenuTabs[activeTab] ?? currentMenuTabs[0]);
+
+  const searchResults = searchQuery.trim()
+    ? products
+        .filter((p) => {
+          const q = searchQuery.trim().toLowerCase();
+          return (
+            p.name.toLowerCase().includes(q) ||
+            p.silhouette.toLowerCase().includes(q) ||
+            p.colourShown.toLowerCase().includes(q)
+          );
+        })
+        .slice(0, 6)
+    : [];
+
   return (
     <header
-      className={`header ${pathname === "/" ? "home-header" : ""} ${pathname === "/" && !scrolled ? "over-hero" : ""} ${scrolled ? "scrolled" : ""}`}
+      className={`header ${pathname === "/" ? "home-header" : ""} ${pathname === "/" && !scrolled ? "over-hero" : ""} ${scrolled ? "scrolled" : ""} ${activeMenu ? "has-mega-menu" : ""}`}
+      onMouseLeave={() => setActiveMenu(null)}
     >
       <div className="header-inner">
-        <Logo light={pathname === "/" && !scrolled} />
+        <Logo light={(pathname === "/" && !scrolled) || Boolean(activeMenu)} />
         <nav aria-label="Main navigation" className="desktop-nav">
-          {navigation.slice(1, -1).map(([name, href]) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={
-                pathname === href || pathname.startsWith(href + "/")
-                  ? "page"
-                  : undefined
-              }
-            >
-              {name}
-            </Link>
-          ))}
+          {navigation.slice(1, -1).map(([name, href]) => {
+            const key = menuKeyForHref(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={key && activeMenu === key ? "is-menu-open" : undefined}
+                onMouseEnter={() => {
+                  if (key) {
+                    if (activeMenu !== key) setActiveTab(0);
+                    setActiveMenu(key);
+                  } else {
+                    setActiveMenu(null);
+                  }
+                }}
+                onFocus={() => {
+                  if (key) {
+                    if (activeMenu !== key) setActiveTab(0);
+                    setActiveMenu(key);
+                  } else {
+                    setActiveMenu(null);
+                  }
+                }}
+                onClick={() => setActiveMenu(null)}
+                aria-current={
+                  pathname === href || pathname.startsWith(href + "/")
+                    ? "page"
+                    : undefined
+                }
+              >
+                {name}
+              </Link>
+            );
+          })}
         </nav>
-        <Link
-          href="/contact"
-          className="header-contact"
-          aria-current={pathname === "/contact" ? "page" : undefined}
-        >
-          Visit our store
-        </Link>
+        <div className="header-actions">
+          <button
+            type="button"
+            className="header-icon-btn"
+            aria-label="Search eyewear"
+            aria-expanded={searchOpen}
+            onClick={() => {
+              setActiveMenu(null);
+              setSearchOpen((prev) => !prev);
+            }}
+          >
+            <Search size={19} strokeWidth={1.7} />
+          </button>
+          <button
+            type="button"
+            className="header-icon-btn"
+            aria-label={`View wishlist (${wishlist.length} items)`}
+            onClick={() => {
+              setActiveMenu(null);
+              setSearchOpen(false);
+              openWishlist();
+            }}
+          >
+            <Heart size={19} strokeWidth={1.7} />
+            {wishlist.length > 0 && (
+              <span className="header-cart-badge">{wishlist.length}</span>
+            )}
+          </button>
+          <button
+            type="button"
+            className="header-icon-btn"
+            aria-label={`View cart (${totalCount} items)`}
+            onClick={() => {
+              setActiveMenu(null);
+              setSearchOpen(false);
+              openCart();
+            }}
+          >
+            <ShoppingBag size={19} strokeWidth={1.7} />
+            {totalCount > 0 && (
+              <span className="header-cart-badge">{totalCount}</span>
+            )}
+          </button>
+        </div>
         <button
           ref={toggle}
           className="menu-toggle"
@@ -120,6 +218,120 @@ export default function Header() {
           {open ? <X /> : <Menu />}
         </button>
       </div>
+      {currentMenuTabs && currentTab && (
+        <div
+          className="mega-menu"
+          role="region"
+          aria-label={`${activeMenu} categories`}
+        >
+          <div className="mega-menu-inner">
+            <div className="mega-menu-tabs">
+              {currentMenuTabs.map((tab, idx) => (
+                <button
+                  key={tab.title}
+                  type="button"
+                  className={`mega-menu-tab ${activeTab === idx ? "is-active" : ""}`}
+                  onMouseEnter={() => setActiveTab(idx)}
+                  onFocus={() => setActiveTab(idx)}
+                  onClick={() => setActiveTab(idx)}
+                >
+                  {tab.title}
+                </button>
+              ))}
+            </div>
+
+            <div
+              className="mega-menu-content"
+              key={`${activeMenu}-${activeTab}`}
+            >
+              {currentTab.sectionTitle && (
+                <p className="mega-menu-section-title">
+                  {currentTab.sectionTitle}
+                </p>
+              )}
+              <div className="mega-menu-cards">
+                {currentTab.cards.map((card) => (
+                  <Link
+                    key={card.label}
+                    href={card.href}
+                    className="mega-menu-card"
+                    onClick={() => setActiveMenu(null)}
+                  >
+                    <span
+                      className={`mega-menu-card-img ${card.contain ? "is-contain" : ""}`}
+                    >
+                      <Image
+                        src={card.image}
+                        alt={card.label}
+                        fill
+                        sizes="210px"
+                      />
+                    </span>
+                    <span className="mega-menu-card-label">{card.label}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {searchOpen && (
+        <div className="header-search-bar" role="search">
+          <div className="header-search-inner">
+            <Search size={18} strokeWidth={1.7} className="header-search-ico" />
+            <input
+              ref={searchInputRef}
+              type="search"
+              placeholder="Search frames, shapes, or styles..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <button
+              type="button"
+              className="header-search-close"
+              aria-label="Close search"
+              onClick={() => {
+                setSearchOpen(false);
+                setSearchQuery("");
+              }}
+            >
+              <X size={18} />
+            </button>
+          </div>
+          {searchResults.length > 0 && (
+            <div className="header-search-results">
+              {searchResults.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/products/${item.slug}`}
+                  className="header-search-hit"
+                  onClick={() => {
+                    setSearchOpen(false);
+                    setSearchQuery("");
+                  }}
+                >
+                  <span className="header-search-thumb">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      sizes="64px"
+                    />
+                  </span>
+                  <span>
+                    <strong>{item.name}</strong>
+                    <small>
+                      {item.silhouette} · {item.price}
+                    </small>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       {open && (
         <nav
           ref={panel}

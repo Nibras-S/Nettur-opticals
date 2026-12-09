@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
+import { CartProvider } from "@/components/cart/cart-context";
+import CartDrawer from "@/components/cart/cart-drawer";
+import WishlistDrawer from "@/components/cart/wishlist-drawer";
 import { baseUrl, indexable, shareImage } from "@/lib/seo";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -98,9 +101,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <CartProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <CartDrawer />
+          <WishlistDrawer />
+        </CartProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
