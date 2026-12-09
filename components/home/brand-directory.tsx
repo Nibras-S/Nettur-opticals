@@ -60,40 +60,44 @@ export default function BrandDirectory() {
         <h2 id="brand-directory-title">House of Brands</h2>
       </div>
       <div className="brand-directory-grid">
-        {brands.map((brand) => (
-          <a
-            className="brand-directory-card"
-            href={whatsapp(`availability of ${brand.name} eyewear`)}
-            key={brand.name}
-            aria-label={`Explore ${brand.name} eyewear`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Image
-              src={brand.image}
-              alt={brand.alt}
-              fill
-              sizes="(max-width: 767px) 46vw, (max-width: 1100px) 31vw, 30vw"
-              style={{ objectPosition: brand.position }}
-            />
-            <span className="brand-directory-shade" aria-hidden="true" />
-            <span className="brand-directory-logos" aria-hidden="true">
-              {brand.logos.map((logo, logoIndex) => (
-                <Image
-                  className={`brand-directory-logo${logo.white ? " is-white" : ""}`}
-                  src={logo.src}
-                  alt=""
-                  width={320}
-                  height={120}
-                  key={`${logo.src}-${logoIndex}`}
-                />
-              ))}
-            </span>
-            <span className="brand-directory-cta" aria-hidden="true">
-              Explore <span>→</span>
-            </span>
-          </a>
-        ))}
+        <div className="brand-directory-track">
+          {[...brands, ...brands].map((brand, index) => (
+            <a
+              className="brand-directory-card"
+              href={whatsapp(`availability of ${brand.name} eyewear`)}
+              key={`${brand.name}-${index}`}
+              aria-label={`Explore ${brand.name} eyewear`}
+              target="_blank"
+              rel="noreferrer"
+              aria-hidden={index >= brands.length ? true : undefined}
+              tabIndex={index >= brands.length ? -1 : undefined}
+            >
+              <Image
+                src={brand.image}
+                alt={brand.alt}
+                fill
+                sizes="(max-width: 767px) 82vw, (max-width: 1100px) 31vw, 30vw"
+                style={{ objectPosition: brand.position }}
+              />
+              <span className="brand-directory-shade" aria-hidden="true" />
+              <span className="brand-directory-logos" aria-hidden="true">
+                {brand.logos.map((logo, logoIndex) => (
+                  <Image
+                    className={`brand-directory-logo${logo.white ? " is-white" : ""}`}
+                    src={logo.src}
+                    alt=""
+                    width={320}
+                    height={120}
+                    key={`${logo.src}-${logoIndex}`}
+                  />
+                ))}
+              </span>
+              <span className="brand-directory-cta" aria-hidden="true">
+                Explore <span>→</span>
+              </span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

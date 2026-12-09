@@ -5,14 +5,14 @@ const featuredCollections = [
   {
     title: "Gifts for her",
     href: "/collections/eyeglasses",
-    image: "/images/collection-eyeglasses.webp",
-    alt: "Woman wearing warm-toned optical frames",
+    image: "/images/gift-for-her.png",
+    alt: "Woman wearing eyeglasses in a warm editorial portrait",
   },
   {
     title: "Gifts for him",
     href: "/collections/sunglasses",
-    image: "/images/collection-sunglasses.webp",
-    alt: "Man wearing dark sunglasses",
+    image: "/images/gift-for-him.png",
+    alt: "Man wearing sunglasses in a cool-toned editorial portrait",
   },
   {
     title: "Gifts for kids",
