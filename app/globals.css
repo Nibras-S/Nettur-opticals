@@ -4168,6 +4168,96 @@ main p.style-result-count {
   background: #2b2b2b;
   transform: translateY(-2px);
 }
+
+/* Editorial eyewear feature */
+.editorial-eyewear {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(12px, 1.2vw, 20px);
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  height: min(calc(100svh - 24px), calc((100vw - 24px) * 0.4));
+  min-height: 560px;
+  margin: 12px;
+  padding: clamp(10px, 1vw, 16px);
+  background: #f0efec;
+}
+.editorial-eyewear-main,
+.editorial-eyewear-detail {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  background: #d5d0c9;
+}
+.editorial-eyewear-main {
+  height: 100%;
+}
+.editorial-eyewear-main img,
+.editorial-eyewear-detail img {
+  object-fit: cover;
+}
+.editorial-eyewear-main img {
+  object-position: 48% center;
+}
+.editorial-eyewear-aside {
+  display: grid;
+  grid-template-rows: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  min-width: 0;
+  min-height: 0;
+}
+.editorial-eyewear-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(24px, 3vw, 48px);
+}
+.editorial-eyewear-wordmark {
+  margin-bottom: clamp(22px, 3vw, 44px);
+  font-size: clamp(1rem, 1.45vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+.editorial-eyewear-copy h2 {
+  max-width: 520px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 4.3vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+.editorial-eyewear-copy > p:not(.editorial-eyewear-wordmark) {
+  max-width: 440px;
+  margin-top: 20px;
+  color: #55534f;
+  font-size: clamp(0.88rem, 1vw, 1rem);
+  line-height: 1.75;
+}
+.editorial-eyewear-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 24px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #191919;
+  color: #fff;
+  font-size: 0.78rem;
+  transition: background 180ms ease, transform 180ms ease;
+}
+.editorial-eyewear-cta:hover {
+  transform: translateY(-2px);
+  background: #383838;
+}
+.editorial-eyewear-detail {
+  height: 100%;
+}
+.editorial-eyewear-detail img {
+  object-position: center;
+}
+
 @media (max-width: 767px) {
   .rayban-feature {
     height: calc(100svh - 68px);
@@ -4234,5 +4324,58 @@ main p.style-result-count {
   }
   .rayban-feature-button {
     margin-top: 0;
+  }
+  .editorial-eyewear {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    height: auto;
+    min-height: 0;
+    margin: 12px;
+    padding: 8px;
+  }
+  .editorial-eyewear-main {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 0.94;
+  }
+  .editorial-eyewear-main img {
+    object-position: 47% center;
+  }
+  .editorial-eyewear-aside {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    grid-template-rows: minmax(220px, auto);
+    gap: 8px;
+  }
+  .editorial-eyewear-copy {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 14px 10px;
+  }
+  .editorial-eyewear-wordmark {
+    margin-bottom: 14px;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+  }
+  .editorial-eyewear-copy h2 {
+    font-size: clamp(1.55rem, 7vw, 2.2rem);
+    line-height: 1;
+  }
+  .editorial-eyewear-copy > p:not(.editorial-eyewear-wordmark) {
+    margin-top: 12px;
+    font-size: 0.7rem;
+    line-height: 1.55;
+  }
+  .editorial-eyewear-cta {
+    gap: 12px;
+    margin-top: 14px;
+    padding: 10px 13px;
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+  .editorial-eyewear-detail {
+    grid-column: 1;
+    grid-row: 1;
+    height: auto;
+    min-height: 0;
   }
 }
