@@ -4125,6 +4125,8 @@ main p.style-result-count {
 }
 .rayban-feature-copy {
   max-width: 390px;
+  justify-self: center;
+  text-align: center;
 }
 .rayban-kicker {
   color: #ffffffc7;
@@ -4171,7 +4173,7 @@ main p.style-result-count {
     padding: 32px 18px 38px;
   }
   .rayban-feature-header {
-    margin-bottom: 24px;
+    margin-bottom: 54px;
   }
   .rayban-partner {
     font-size: 0.64rem;
@@ -4182,7 +4184,7 @@ main p.style-result-count {
     gap: 25px;
   }
   .rayban-feature-image {
-    aspect-ratio: 0.82 / 1;
+    aspect-ratio: 0.75 / 1;
   }
   .rayban-image-copy {
     inset-inline: 7%;
