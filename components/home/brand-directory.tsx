@@ -90,7 +90,7 @@ export default function BrandDirectory() {
               ))}
             </span>
             <span className="brand-directory-cta" aria-hidden="true">
-              Explore <span>↗</span>
+              Explore <span>→</span>
             </span>
           </a>
         ))}
