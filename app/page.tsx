@@ -5,6 +5,7 @@ import CollectionDiscovery from "@/components/home/collection-discovery";
 import GiftHighlights from "@/components/home/gift-highlights";
 import RayBanFeature from "@/components/home/rayban-feature";
 import EditorialEyewear from "@/components/home/editorial-eyewear";
+import FounderNote from "@/components/home/founder-note";
 import BrandDirectory from "@/components/home/brand-directory";
 import HeroVideo from "@/components/home/hero-video";
 import { metadata as makeMetadata } from "@/lib/seo";
@@ -31,6 +32,7 @@ export default function Home() {
       <RayBanFeature />
       <BrandDirectory />
       <EditorialEyewear />
+      <FounderNote />
     </>
   );
 }
