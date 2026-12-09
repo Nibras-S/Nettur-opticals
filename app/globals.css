@@ -4316,6 +4316,7 @@ main p.style-result-count {
   .rayban-feature-header {
     flex: 0 0 auto;
     margin-bottom: clamp(18px, 3svh, 28px);
+    transform: translateY(8px);
   }
   .rayban-partner {
     font-size: 0.84rem;
