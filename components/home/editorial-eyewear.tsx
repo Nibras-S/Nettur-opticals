@@ -43,7 +43,7 @@ export default function EditorialEyewear() {
                   width={40}
                   height={40}
                 />
-                <span>Nettur Opticals</span>
+                <span>NETTUR OPTICALS</span>
               </span>
             </Link>
             <h2 id="editorial-eyewear-title">Visionary by design.</h2>

@@ -4403,9 +4403,10 @@ main p.style-result-count {
     align-items: center;
     gap: 8px;
     color: #212121;
-    font-size: 0.7rem;
-    font-weight: 650;
-    letter-spacing: 0.075em;
+    font-family: var(--font-poppins), Arial, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
     white-space: nowrap;
   }
   .editorial-eyewear-brand-compact img {
@@ -4421,7 +4422,7 @@ main p.style-result-count {
     display: block;
     margin-top: 7px;
     color: #77736f;
-    font-size: 0.52rem;
+    font-size: 0.32rem;
     line-height: 1.35;
     letter-spacing: 0.01em;
   }
