@@ -12,7 +12,9 @@
     "brand:assets": "node scripts/prepare-brand-assets.mjs"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "5.9.1",
+    "gsap": "^3.15.1",
     "lucide-react": "1.39.0",
     "next": "16.5.0",
     "react": "19.2.8",

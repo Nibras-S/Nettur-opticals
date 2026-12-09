@@ -5,6 +5,7 @@ import Footer from "@/components/layout/footer";
 import { CartProvider } from "@/components/cart/cart-context";
 import CartDrawer from "@/components/cart/cart-drawer";
 import WishlistDrawer from "@/components/cart/wishlist-drawer";
+import MainMotion from "@/components/shared/main-motion";
 import { baseUrl, indexable, shareImage } from "@/lib/seo";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -103,7 +104,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         <CartProvider>
           <Header />
-          <main id="main">{children}</main>
+          <MainMotion>{children}</MainMotion>
           <Footer />
           <CartDrawer />
           <WishlistDrawer />

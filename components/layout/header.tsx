@@ -38,6 +38,8 @@ export default function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
+  const desktopNav = useRef<HTMLElement>(null);
+  const megaMenuContent = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 20);
@@ -67,6 +69,22 @@ export default function Header() {
       document.body.style.overflow = prevOverflow;
       document.removeEventListener("keydown", onKey);
     };
+  }, [activeMenu]);
+  useEffect(() => {
+    if (!activeMenu) return;
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (
+        !desktopNav.current?.contains(target) &&
+        !megaMenuContent.current?.contains(target)
+      ) {
+        setActiveMenu(null);
+      }
+    };
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () =>
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
   }, [activeMenu]);
   useEffect(() => {
     const closeOnResize = () => {
@@ -141,7 +159,7 @@ export default function Header() {
     >
       <div className="header-inner">
         <Logo light={(pathname === "/" && !scrolled) || Boolean(activeMenu)} />
-        <nav aria-label="Main navigation" className="desktop-nav">
+        <nav ref={desktopNav} aria-label="Main navigation" className="desktop-nav">
           {navigation.slice(1, -1).map(([name, href]) => {
             const key = menuKeyForHref(href);
             return (
@@ -238,7 +256,7 @@ export default function Header() {
           role="region"
           aria-label={`${activeMenu} categories`}
         >
-          <div className="mega-menu-inner">
+          <div className="mega-menu-inner" ref={megaMenuContent}>
             <button
               type="button"
               className="mega-menu-close"
