@@ -7,6 +7,7 @@ const slides: {
   image: string;
   alt: string;
   mobileImage?: string;
+  mobileVideo?: string;
   mobileAlt?: string;
   title: string;
   titleLineTwo?: string;
@@ -24,6 +25,15 @@ const slides: {
   {
     image: "/images/rayban-campaign-coast.png",
     alt: "Man wearing aviator sunglasses on a sunny coastal promenade",
+    mobileImage: "/images/rayban-meta-video-poster.jpg",
+    mobileVideo: "/media/rayban-meta-campaign.mp4",
+    mobileAlt: "Ray-Ban Meta campaign featuring people wearing smart glasses",
+    title: "AI glasses: the all-in-one gift.",
+    caption: "Camera, audio and eyewear, brought together in one frame.",
+  },
+  {
+    image: "/images/rayban-campaign-coast.png",
+    alt: "Ray-Ban eyewear campaign portrait",
     mobileImage: "/images/rayban-mobile-now.png",
     mobileAlt: "Woman wearing black Ray-Ban sunglasses against a red backdrop",
     title: "A fresh point of view.",
@@ -33,25 +43,35 @@ const slides: {
 
 export default function RayBanFeature() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [allowMotion, setAllowMotion] = useState(false);
+  const currentSlideIndex = activeSlide % slides.length;
+  const slide = slides[currentSlideIndex];
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setAllowMotion(!reduceMotion.matches);
     if (reduceMotion.matches) return;
 
-    slides.slice(1).forEach((slide) => {
+    slides.forEach((slide) => {
       const image = new window.Image();
       image.src = slide.image;
+      if (slide.mobileImage) {
+        const mobileImage = new window.Image();
+        mobileImage.src = slide.mobileImage;
+      }
     });
+  }, []);
 
-    const timer = window.setInterval(() => {
+  useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduceMotion.matches || slides[currentSlideIndex]?.mobileVideo) return;
+
+    const timer = window.setTimeout(() => {
       setActiveSlide((current) => (current + 1) % slides.length);
     }, 5000);
 
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const currentSlideIndex = activeSlide % slides.length;
-  const slide = slides[currentSlideIndex];
+    return () => window.clearTimeout(timer);
+  }, [currentSlideIndex]);
 
   return (
     <section
@@ -144,7 +164,21 @@ export default function RayBanFeature() {
                 fill
                 sizes="(max-width: 767px) 90vw, 50vw"
               />
-              {slide.mobileImage && (
+              {slide.mobileVideo ? (
+                <video
+                  key={slide.mobileVideo}
+                  className="rayban-feature-image-mobile rayban-feature-video"
+                  autoPlay={allowMotion}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster={slide.mobileImage}
+                  aria-hidden="true"
+                >
+                  <source src={slide.mobileVideo} type="video/mp4" />
+                </video>
+              ) : slide.mobileImage ? (
                 <Image
                   key={slide.mobileImage}
                   className="rayban-feature-image-mobile"
@@ -153,7 +187,7 @@ export default function RayBanFeature() {
                   fill
                   sizes="(max-width: 767px) 90vw, 50vw"
                 />
-              )}
+              ) : null}
               <div className="rayban-image-copy">
                 <h2 id="rayban-title">
                   {slide.title}
@@ -168,13 +202,13 @@ export default function RayBanFeature() {
             >
               {slides.map((item, index) => (
                 <button
-                  key={item.image}
+                  key={`${item.mobileImage ?? item.image}-${index}`}
                   type="button"
                   aria-label={`Show campaign slide ${index + 1} of ${slides.length}`}
                   aria-current={index === currentSlideIndex ? "true" : undefined}
                   onClick={() => setActiveSlide(index)}
                 >
-                  <span className={index === activeSlide ? "is-active" : ""} />
+                  <span className={index === currentSlideIndex ? "is-active" : ""} />
                 </button>
               ))}
             </div>
