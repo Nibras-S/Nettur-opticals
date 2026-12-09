@@ -2617,9 +2617,13 @@ main p:not(.eyebrow):not(.image-note):not(.care-note):not(.product-card-price):n
   gap: 20px;
   padding-top: 38px;
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-inline: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+.shape-grid::-webkit-scrollbar {
+  display: none;
 }
 .shape-card {
   flex: 0 0 clamp(220px, 14.3vw, 272px);
