@@ -10,15 +10,13 @@ import {
 import {
   Button,
   Eyebrow,
-  Photo,
-  VisitCTA,
   ImageNote,
   Timeline,
 } from "@/components/shared/ui";
 import CollectionExplorer from "@/components/home/collection-explorer";
 import CollectionDiscovery from "@/components/home/collection-discovery";
 import GiftHighlights from "@/components/home/gift-highlights";
-import { approach, site, whatsapp, brands } from "@/data/site";
+import { approach } from "@/data/site";
 import { metadata as makeMetadata } from "@/lib/seo";
 export const metadata = makeMetadata(
   "Eyewear & optical guidance in Thalassery",
@@ -58,47 +56,6 @@ export default function Home() {
       <GiftHighlights />
       <CollectionExplorer />
       <ShapeGuide />
-      <section className="care-section">
-        <div className="wrap care-layout">
-          <div className="care-copy">
-            <Eyebrow light>GOOD VISION STARTS WITH A CONVERSATION</Eyebrow>
-            <h2>
-              Personal attention.
-              <br />
-              <em>A better outlook.</em>
-            </h2>
-            <p>
-              Choosing eyewear is personal. We’re here to listen, help you
-              understand your options and bring a little clarity to your next
-              step.
-            </p>
-            <div className="care-links">
-              {[
-                "Frame selection & fitting",
-                "Optical lens enquiries",
-                "Contact lens guidance",
-              ].map((x) => (
-                <Link key={x} href="/eye-care">
-                  <span>{x}</span>
-                  <span aria-hidden="true">+</span>
-                </Link>
-              ))}
-            </div>
-            <Button href="/eye-care" outline>
-              Explore optical guidance
-            </Button>
-            <p className="care-note">
-              For examination availability and other services, please contact
-              the store.
-            </p>
-          </div>
-          <Photo
-            src="/images/eyeglasses.webp"
-            alt="Eyeglasses illustrating thoughtful frame selection"
-            className="care-photo"
-          />
-        </div>
-      </section>
       <section className="section why-section wrap">
         <div className="section-heading">
           <div>
@@ -143,40 +100,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-      <section className="brand-teaser section wrap">
-        <Eyebrow>A WORLD OF POSSIBILITIES</Eyebrow>
-        <h2>
-          Quality choices.
-          <br />
-          <em>Your personal style.</em>
-        </h2>
-        <p>
-          Looking for a particular frame or lens brand?
-          <br />
-          Let’s talk about what’s currently available in store.
-        </p>
-        {brands.length > 0 && (
-          <div className="brand-grid">
-            {brands.map((x) => (
-              <div key={x.name}>{x.name}</div>
-            ))}
-          </div>
-        )}
-        <div className="button-row">
-          <Button href="/brands" outline>
-            Explore our brand approach
-          </Button>
-          <a
-            className="underlined"
-            href={whatsapp("current eyewear brands and availability")}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Ask about a brand
-          </a>
-        </div>
-      </section>
-      <VisitCTA />
       <div className="wrap">
         <ImageNote />
       </div>

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/eye-care",
     "/technology",
     "/brands",
+    "/blog",
     "/gallery",
     "/contact",
     "/privacy-policy",

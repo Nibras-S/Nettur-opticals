@@ -383,7 +383,7 @@ em {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  margin: 16px 0 0;
+  margin: 0;
 }
 .collection-discovery-card {
   position: relative;
@@ -392,7 +392,8 @@ em {
   align-items: flex-end;
   justify-content: center;
   min-width: 0;
-  height: clamp(430px, 42vw, 660px);
+  height: min(720px, calc(100svh - 70px));
+  min-height: 430px;
   overflow: hidden;
   background: #e5e0d7;
   color: white;
@@ -425,7 +426,7 @@ em {
   text-shadow: 0 1px 12px #0008;
 }
 .gift-highlights {
-  padding: 78px 20px 72px;
+  padding: 36px 20px 72px;
 }
 .gift-highlights-heading {
   text-align: center;
@@ -671,6 +672,17 @@ em {
   margin-top: 23px;
 }
 .care-copy h2 em {
+  color: #d7cbb5;
+}
+.care-copy h1 {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(2.6rem, 4vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  margin: 20px 0 0;
+}
+.care-copy h1 em {
   color: #d7cbb5;
 }
 .care-links {
@@ -1668,7 +1680,7 @@ em {
   .collection-discovery {
     grid-template-columns: 1fr;
     gap: 0;
-    margin: 10px 0 0;
+    margin: 0;
   }
   .collection-discovery-card {
     height: auto;
@@ -1686,7 +1698,7 @@ em {
     letter-spacing: 0.08em;
   }
   .gift-highlights {
-    padding: 54px 12px 50px;
+    padding: 28px 12px 50px;
   }
   .gift-highlights-heading {
     margin-bottom: 24px;
@@ -2560,18 +2572,59 @@ main p:not(.eyebrow):not(.image-note):not(.care-note),
 .shape-section {
   background: var(--paper);
 }
+@media (min-width: 1201px) {
+  .shape-section > .wrap {
+    width: min(1760px, calc(100% - 136px));
+  }
+}
 .shape-section .section-heading {
   align-items: flex-end;
 }
 .shape-section h2 {
   font-size: clamp(2.6rem, 4.7vw, 4.6rem);
 }
+.shape-tabs {
+  display: flex;
+  gap: 54px;
+  margin-top: 40px;
+  border-bottom: 1px solid #202a30;
+}
+.shape-tabs button {
+  position: relative;
+  padding: 12px 16px 18px;
+  border: 0;
+  background: transparent;
+  color: #6b6b6b;
+  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.shape-tabs button[aria-selected="true"] {
+  color: #111;
+  font-weight: 600;
+}
+.shape-tabs button[aria-selected="true"]::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  background: #111;
+  content: "";
+}
 .shape-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  display: flex;
   gap: 20px;
-  padding-top: 30px;
-  border-top: 1px solid var(--line);
+  padding-top: 38px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.shape-card {
+  flex: 0 0 clamp(220px, 14.3vw, 272px);
+  min-width: 0;
+  scroll-snap-align: start;
 }
 .shape-drawing {
   aspect-ratio: 1.1/1;
@@ -2594,7 +2647,7 @@ main p:not(.eyebrow):not(.image-note):not(.care-note),
   font-size: 0.875rem;
   letter-spacing: 0.035em;
   font-weight: 600;
-  margin-top: 16px;
+  margin-top: 12px;
   text-transform: uppercase;
 }
 .shape-card > span {
@@ -2903,6 +2956,9 @@ main p.shape-note {
   }
 }
 @media (max-width: 767px) {
+  .shape-section > .wrap {
+    width: calc(100% - 40px);
+  }
   .editorial-collections > .wrap {
     width: calc(100% - 40px);
   }
@@ -2974,10 +3030,20 @@ main p.shape-note {
   .shape-section h2 {
     font-size: 2.8rem;
   }
+  .shape-tabs {
+    gap: 22px;
+    margin-top: 28px;
+  }
+  .shape-tabs button {
+    padding: 10px 10px 14px;
+    font-size: 1rem;
+  }
   .shape-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 18px;
+    gap: 14px;
     padding-top: 25px;
+  }
+  .shape-card {
+    flex-basis: min(72vw, 280px);
   }
   .shape-drawing {
     aspect-ratio: 1.2/1;
@@ -3823,6 +3889,20 @@ main p.style-result-count {
   .hero {
     height: 100svh;
     min-height: 0;
+  }
+  .collection-discovery {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .collection-discovery-card {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.65 / 1;
+  }
+  .collection-discovery-title {
+    margin: 0 16px 20px;
+    white-space: nowrap;
   }
 }
 @media (max-width: 767px) {
