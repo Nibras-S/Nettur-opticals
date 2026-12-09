@@ -6,8 +6,10 @@ import { collections, whatsapp } from "@/data/site";
 import { Photo, Eyebrow } from "@/components/shared/ui";
 export default function CollectionExplorer({
   asPage = false,
+  hideOnMobile = false,
 }: {
   asPage?: boolean;
+  hideOnMobile?: boolean;
 }) {
   const [active, setActive] = useState(0);
   const c = collections[active];
@@ -15,7 +17,7 @@ export default function CollectionExplorer({
   const Heading = asPage ? "h1" : "h2";
   return (
     <section
-      className={`section collections-explorer editorial-collections ${asPage ? "collection-page-explorer" : ""}`}
+      className={`section collections-explorer editorial-collections ${asPage ? "collection-page-explorer" : ""} ${hideOnMobile ? "hide-collection-explorer-mobile" : ""}`}
       id="collections"
     >
       <div className="wrap">

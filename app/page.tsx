@@ -3,6 +3,7 @@ import { Button } from "@/components/shared/ui";
 import CollectionExplorer from "@/components/home/collection-explorer";
 import CollectionDiscovery from "@/components/home/collection-discovery";
 import GiftHighlights from "@/components/home/gift-highlights";
+import RayBanFeature from "@/components/home/rayban-feature";
 import { metadata as makeMetadata } from "@/lib/seo";
 export const metadata = makeMetadata(
   "Eyewear & optical guidance in Thalassery",
@@ -40,8 +41,9 @@ export default function Home() {
       </section>
       <CollectionDiscovery />
       <GiftHighlights />
-      <CollectionExplorer />
+      <CollectionExplorer hideOnMobile />
       <ShapeGuide />
+      <RayBanFeature />
     </>
   );
 }
