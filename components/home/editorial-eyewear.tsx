@@ -14,7 +14,10 @@ export default function EditorialEyewear() {
             fill
             sizes="(max-width: 767px) 100vw, 62vw"
           />
-          <Link href="/collections/eyeglasses" className="editorial-eyewear-cta">
+          <Link
+            href="/collections/eyeglasses"
+            className="editorial-eyewear-cta editorial-eyewear-cta-main"
+          >
             Explore eyeglasses <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -27,27 +30,41 @@ export default function EditorialEyewear() {
               aria-label="Nettur Opticals home"
             >
               <Image
+                className="editorial-eyewear-brand-full"
                 src="/branding/nettur-logo.png"
                 alt="Nettur Opticals"
                 width={329}
                 height={78}
               />
+              <span className="editorial-eyewear-brand-compact">
+                <Image
+                  src="/branding/nettur-symbol.png"
+                  alt=""
+                  width={40}
+                  height={40}
+                />
+                <span>Nettur Opticals</span>
+              </span>
             </Link>
             <h2 id="editorial-eyewear-title">Visionary by design.</h2>
             <p>
-              Eyewear for the everyday and the unexpected. Explore considered
-              styles and find a frame that feels right with guidance from our
-              team.
+              Find a frame that feels like you. Explore styles with our team.
             </p>
           </div>
           <div className="editorial-eyewear-detail">
             <Image
-              src="/images/editorial/gold-frame-detail.png"
+              src="/images/editorial/glassframe.png"
               alt="Close-up detail of a gold eyeglass frame and hinge"
               fill
               sizes="(max-width: 767px) 42vw, 38vw"
             />
           </div>
+          <Link
+            href="/collections/eyeglasses"
+            className="editorial-eyewear-cta editorial-eyewear-cta-mobile"
+          >
+            Explore eyeglasses <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
   );

@@ -4226,6 +4226,7 @@ main p.style-result-count {
   object-position: 48% center;
 }
 .editorial-eyewear-aside {
+  position: relative;
   display: grid;
   grid-template-rows: minmax(0, 1.18fr) minmax(0, 0.82fr);
   min-width: 0;
@@ -4248,6 +4249,9 @@ main p.style-result-count {
   width: 100%;
   height: auto;
   mix-blend-mode: multiply;
+}
+.editorial-eyewear-brand-compact {
+  display: none;
 }
 .editorial-eyewear-copy h2 {
   max-width: 520px;
@@ -4278,6 +4282,9 @@ main p.style-result-count {
   color: #fff;
   font-size: 0.78rem;
   transition: background 180ms ease, transform 180ms ease;
+}
+.editorial-eyewear-cta-mobile {
+  display: none;
 }
 .editorial-eyewear-cta:hover {
   transform: translateY(-2px);
@@ -4375,39 +4382,71 @@ main p.style-result-count {
     object-position: 47% center;
   }
   .editorial-eyewear-aside {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    grid-template-rows: minmax(220px, auto);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: clamp(170px, 47vw, 195px);
     gap: 8px;
   }
   .editorial-eyewear-copy {
     grid-column: 2;
     grid-row: 1;
-    padding: 14px 10px;
+    padding: 12px 9px 48px;
   }
   .editorial-eyewear-brand {
-    width: min(100%, 154px);
-    margin-bottom: 14px;
+    width: auto;
+    margin-bottom: 12px;
+  }
+  .editorial-eyewear-brand-full {
+    display: none !important;
+  }
+  .editorial-eyewear-brand-compact {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #212121;
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .editorial-eyewear-brand-compact img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
   }
   .editorial-eyewear-copy h2 {
-    font-size: clamp(1.35rem, 6vw, 1.8rem);
-    line-height: 1.05;
+    font-size: clamp(0.95rem, 4.2vw, 1.2rem);
+    line-height: 1.08;
   }
   .editorial-eyewear-copy > p {
-    margin-top: 12px;
-    font-size: 0.7rem;
-    line-height: 1.55;
+    display: none;
   }
-  .editorial-eyewear-cta {
-    gap: 12px;
-    padding: 10px 13px;
+  .editorial-eyewear-cta-main {
+    display: none;
+  }
+  .editorial-eyewear-cta-mobile {
+    display: inline-flex;
+    right: auto;
+    bottom: 10px;
+    left: 50%;
+    gap: 16px;
+    padding: 10px 15px;
+    transform: translateX(-50%);
     font-size: 0.65rem;
     white-space: nowrap;
+  }
+  .editorial-eyewear-cta-mobile:hover {
+    transform: translate(-50%, -2px);
   }
   .editorial-eyewear-detail {
     grid-column: 1;
     grid-row: 1;
     height: auto;
     min-height: 0;
+    background: #17191d;
+  }
+  .editorial-eyewear-detail img {
+    object-fit: cover;
+    object-position: 48% 54%;
   }
 }
 
