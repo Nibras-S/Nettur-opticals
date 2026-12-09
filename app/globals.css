@@ -2709,7 +2709,7 @@ main p:not(.eyebrow):not(.image-note):not(.care-note):not(.product-card-price):n
   margin-bottom: 21px;
 }
 .editorial-collections .collection-copy > p:not(.eyebrow) {
-  max-width: 440px;
+  max-width: 650px;
   line-height: 1.8;
 }
 .editorial-collections .collection-copy > .button-row {
@@ -8745,7 +8745,7 @@ main p.style-result-count {
   gap: 20px;
   min-height: 78px;
   padding: 24px max(10%, calc((100% - 1520px) / 2));
-  background: #c8102e;
+  background: #111;
   color: #fff;
   font-size: 0.68rem;
   letter-spacing: 0.04em;
