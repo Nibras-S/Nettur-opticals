@@ -48,7 +48,7 @@ const brands = [
     image: "/images/sunglasses.webp",
     alt: "Bold black sunglasses in a studio setting",
     position: "center",
-    logos: [{ src: "/images/brands/fastrack.png" }],
+    logos: [{ src: "/images/brands/fastrack-wordmark.svg" }],
   },
 ];
 
