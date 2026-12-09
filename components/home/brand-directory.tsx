@@ -1,0 +1,100 @@
+import Image from "next/image";
+import { whatsapp } from "@/data/site";
+
+const brands = [
+  {
+    name: "Ray-Ban Meta",
+    image: "/images/rayban-meta-desktop.png",
+    alt: "Ray-Ban Meta smart eyewear campaign",
+    position: "center",
+    logos: [
+      { src: "/images/rayban-logo-white.png", white: true },
+      { src: "/images/meta-logo-white.png", white: true },
+    ],
+  },
+  {
+    name: "Esprit",
+    image: "/images/editorial/lady.png",
+    alt: "Editorial portrait featuring contemporary eyeglasses",
+    position: "center 42%",
+    logos: [{ src: "/images/brands/esprit.svg" }],
+  },
+  {
+    name: "Oakley Meta",
+    image: "/images/man.webp",
+    alt: "Man wearing performance sunglasses outdoors",
+    position: "center 35%",
+    logos: [
+      { src: "/images/brands/oakley.svg" },
+      { src: "/images/meta-logo-white.png", white: true },
+    ],
+  },
+  {
+    name: "Emporio Armani",
+    image: "/images/editorial/gold-eyewear-portrait.png",
+    alt: "Close-up portrait wearing refined optical frames",
+    position: "center 42%",
+    logos: [{ src: "/images/brands/emporio-armani.svg" }],
+  },
+  {
+    name: "Police",
+    image: "/images/rayban-campaign-coast.png",
+    alt: "Man wearing dark sunglasses in a city setting",
+    position: "center 38%",
+    logos: [{ src: "/images/brands/police.svg" }],
+  },
+  {
+    name: "Fastrack",
+    image: "/images/sunglasses.webp",
+    alt: "Bold black sunglasses in a studio setting",
+    position: "center",
+    logos: [{ src: "/images/brands/fastrack.png" }],
+  },
+];
+
+export default function BrandDirectory() {
+  return (
+    <section className="brand-directory" aria-labelledby="brand-directory-title">
+      <div className="brand-directory-heading">
+        <p className="brand-directory-eyebrow">THE DIRECTORY</p>
+        <h2 id="brand-directory-title">House of Brands</h2>
+      </div>
+      <div className="brand-directory-grid">
+        {brands.map((brand) => (
+          <a
+            className="brand-directory-card"
+            href={whatsapp(`availability of ${brand.name} eyewear`)}
+            key={brand.name}
+            aria-label={`Explore ${brand.name} eyewear`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Image
+              src={brand.image}
+              alt={brand.alt}
+              fill
+              sizes="(max-width: 767px) 46vw, (max-width: 1100px) 31vw, 30vw"
+              style={{ objectPosition: brand.position }}
+            />
+            <span className="brand-directory-shade" aria-hidden="true" />
+            <span className="brand-directory-logos" aria-hidden="true">
+              {brand.logos.map((logo, logoIndex) => (
+                <Image
+                  className={`brand-directory-logo${logo.white ? " is-white" : ""}`}
+                  src={logo.src}
+                  alt=""
+                  width={320}
+                  height={120}
+                  key={`${logo.src}-${logoIndex}`}
+                />
+              ))}
+            </span>
+            <span className="brand-directory-cta" aria-hidden="true">
+              Explore <span>↗</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}

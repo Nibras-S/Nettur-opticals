@@ -5,6 +5,7 @@ import CollectionDiscovery from "@/components/home/collection-discovery";
 import GiftHighlights from "@/components/home/gift-highlights";
 import RayBanFeature from "@/components/home/rayban-feature";
 import EditorialEyewear from "@/components/home/editorial-eyewear";
+import BrandDirectory from "@/components/home/brand-directory";
 import { metadata as makeMetadata } from "@/lib/seo";
 export const metadata = makeMetadata(
   "Eyewear & optical guidance in Thalassery",
@@ -45,6 +46,7 @@ export default function Home() {
       <CollectionExplorer hideOnMobile />
       <ShapeGuide />
       <RayBanFeature />
+      <BrandDirectory />
       <EditorialEyewear />
     </>
   );
