@@ -2,37 +2,37 @@
 export const frameShapes = [
   {
     name: "Square",
-    image: "/images/products/square-edit.webp",
+    image: "/images/rayban/0rw4011__601_1z__p21__shad__qt.png",
     detail: "A defined silhouette",
     path: "M28 39 Q24 39 24 45 L27 68 Q28 75 37 75 L61 75 Q68 75 70 68 L73 46 Q74 39 66 39 Z",
   },
   {
     name: "Rectangle",
-    image: "/images/products/rectangle-edit.webp",
+    image: "/images/rayban/0rb2234__901_31__p21__shad__qt.png",
     detail: "Clean, familiar lines",
     path: "M25 45 Q22 45 24 52 L27 67 Q29 71 36 71 L63 71 Q69 71 71 66 L74 50 Q75 45 68 45 Z",
   },
   {
     name: "Round",
-    image: "/images/products/round-edit.webp",
+    image: "/images/rayban/0rb8551__928480__p21__shad__qt.png",
     detail: "A softer point of view",
     path: "M73 56 A25 24 0 1 1 23 56 A25 24 0 1 1 73 56 Z",
   },
   {
     name: "Cat-eye",
-    image: "/images/products/cat-eye-edit.webp",
+    image: "/images/rayban/0rw40146011m_123.png",
     detail: "A little expression",
     path: "M19 37 Q41 41 65 43 Q78 45 72 60 Q68 77 47 77 Q29 77 25 61 Z",
   },
   {
     name: "Aviator",
-    image: "/images/products/aviator-edit.webp",
+    image: "/images/rayban/0rb3025_001_58_030a_new.png",
     detail: "An enduring shape",
     path: "M27 38 Q21 39 23 50 Q25 73 42 81 Q54 88 65 73 Q75 59 73 46 Q72 37 61 37 Z",
   },
   {
     name: "Geometric",
-    image: "/images/products/geometric-edit.webp",
+    image: "/images/rayban/0rb3791__001_13__p21__shad__qt.png",
     detail: "A different angle",
     path: "M35 34 L64 34 L77 50 L67 75 L38 79 L22 60 L24 45 Z",
   },
