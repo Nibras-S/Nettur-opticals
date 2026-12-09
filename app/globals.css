@@ -4125,6 +4125,9 @@ main p.style-result-count {
   object-fit: cover;
   object-position: center 40%;
 }
+.rayban-feature-image-mobile {
+  display: none;
+}
 .rayban-feature-image::after {
   position: absolute;
   z-index: 1;
@@ -4198,6 +4201,133 @@ main p.style-result-count {
 .rayban-feature-button:hover {
   background: #2b2b2b;
   transform: translateY(-2px);
+}
+.rayban-desktop-meta {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .rayban-feature {
+    position: relative;
+    height: calc(100vh - 40px);
+    height: calc(100svh - 40px);
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    border-radius: 0;
+  }
+  .rayban-mobile-carousel {
+    display: none;
+  }
+  .rayban-desktop-meta {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+  }
+  .rayban-desktop-meta > img {
+    object-fit: cover;
+    object-position: center 22%;
+    filter: saturate(0.86) contrast(0.95) brightness(0.92);
+  }
+  .rayban-desktop-meta-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(78 0 12 / 8%) 0%,
+      rgb(26 0 0 / 4%) 48%,
+      rgb(0 0 0 / 78%) 100%
+    );
+  }
+  .rayban-desktop-partner-row {
+    position: absolute;
+    z-index: 2;
+    top: clamp(24px, 4vw, 54px);
+    right: 6%;
+    left: 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 0.78rem;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .rayban-official-logo {
+    display: block;
+    flex: 0 0 auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .rayban-official-logo-top {
+    width: clamp(82px, 6vw, 108px);
+  }
+  .rayban-desktop-meta-lockup {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 204px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #fff;
+  }
+  .rayban-official-logo-lockup {
+    width: clamp(72px, 5.3vw, 96px);
+  }
+  .rayban-meta-logo-lockup {
+    width: clamp(82px, 5.5vw, 100px);
+  }
+  .rayban-desktop-meta-divider {
+    width: 1px;
+    height: 27px;
+    background: rgb(255 255 255 / 78%);
+  }
+  .rayban-desktop-meta-copy {
+    position: absolute;
+    z-index: 2;
+    right: 6%;
+    bottom: 100px;
+    left: 6%;
+    color: #fff;
+    text-align: center;
+  }
+  .rayban-desktop-meta-copy h2 {
+    font-family: var(--font-poppins), Arial, sans-serif;
+    font-size: clamp(1.55rem, 2.4vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .rayban-desktop-meta-copy p {
+    margin-top: 12px;
+    color: #fff;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .rayban-desktop-meta-cta {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 25px;
+    left: 0;
+    width: fit-content;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .rayban-desktop-meta {
+    display: none;
+  }
+  .rayban-mobile-carousel {
+    display: block;
+  }
 }
 
 /* Editorial eyewear feature */
@@ -4324,11 +4454,39 @@ main p.style-result-count {
     font-size: 0.84rem;
     letter-spacing: 0.04em;
   }
+  .rayban-mobile-brand-lockup {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+  }
+  .rayban-mobile-brand-divider {
+    width: 1px;
+    height: 17px;
+    background: rgb(255 255 255 / 75%);
+  }
+  .rayban-mobile-meta-logo {
+    display: block;
+    width: 48px;
+    height: auto;
+    object-fit: contain;
+  }
   .rayban-wordmark {
-    font-size: 1.65rem;
-    font-weight: 900;
-    letter-spacing: 0.035em;
-    -webkit-text-stroke: 0.35px currentColor;
+    position: relative;
+    display: block;
+    flex: 0 0 68px;
+    width: 68px;
+    height: 26px;
+    font-size: 0;
+  }
+  .rayban-wordmark img {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 68px;
+    height: 34px;
+    object-fit: contain;
+    transform: translateY(-50%) scaleY(0.72);
   }
   .rayban-feature-layout {
     align-items: stretch;
@@ -4347,6 +4505,31 @@ main p.style-result-count {
     aspect-ratio: auto;
     flex: 1;
     min-height: 0;
+  }
+  .rayban-feature-image-mobile {
+    display: block;
+    object-position: center 35%;
+  }
+  .rayban-feature-image.is-meta-product {
+    background: #f2f2f2;
+  }
+  .rayban-feature-image.is-meta-product::after {
+    inset: 46% 0 0;
+    background: linear-gradient(0deg, #080808e6, transparent);
+  }
+  .rayban-feature-image.is-meta-product .rayban-feature-image-mobile {
+    object-fit: contain;
+    object-position: center 30%;
+  }
+  .rayban-feature-image.is-meta-product .rayban-image-copy h2 {
+    font-size: clamp(1.5rem, 7vw, 1.8rem);
+  }
+  .rayban-feature-image.is-meta-product .rayban-image-copy h2 span {
+    display: block;
+    white-space: nowrap;
+  }
+  .rayban-feature-image-desktop.has-mobile-image {
+    display: none;
   }
   .rayban-image-copy {
     inset-inline: 7%;
