@@ -21,9 +21,7 @@ export default function CollectionExplorer({
       <div className="wrap">
         <div className="section-heading">
           <div>
-            <Eyebrow>
-              {asPage ? "OUR COLLECTIONS" : "YOUR STYLE. YOUR PERSPECTIVE."}
-            </Eyebrow>
+            {asPage && <Eyebrow>OUR COLLECTIONS</Eyebrow>}
             <Heading className="editorial-title">
               See yourself <em>differently.</em>
             </Heading>

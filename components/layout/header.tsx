@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { navigation, site } from "@/data/site";
-export function Logo({ footer = false }: { footer?: boolean }) {
+export function Logo({ footer = false, light = false }: { footer?: boolean; light?: boolean }) {
   return (
     <Link
       href="/"
@@ -13,15 +13,14 @@ export function Logo({ footer = false }: { footer?: boolean }) {
       aria-label="Nettur Opticals home"
     >
       <Image
-        src={footer ? "/branding/nettur-logo.png" : "/branding/nettur-symbol.png"}
+        src={footer ? "/branding/nettur-logo.png" : light ? "/branding/nettur-symbol-light.png" : "/branding/nettur-symbol.png"}
         alt=""
         width={footer ? 329 : 512}
         height={footer ? 78 : 512}
         className={footer ? "logo-image" : "logo-symbol"}
         priority={!footer}
-        sizes={footer ? "220px" : "42px"}
+        sizes={footer ? "220px" : "58px"}
       />
-      {!footer && <span className="header-wordmark">NETTUR OPTICALS</span>}
     </Link>
   );
 }
@@ -83,9 +82,11 @@ export default function Header() {
     };
   }, [open]);
   return (
-    <header className={`header ${scrolled ? "scrolled" : ""}`}>
+    <header
+      className={`header ${pathname === "/" ? "home-header" : ""} ${pathname === "/" && !scrolled ? "over-hero" : ""} ${scrolled ? "scrolled" : ""}`}
+    >
       <div className="header-inner">
-        <Logo />
+        <Logo light={pathname === "/" && !scrolled} />
         <nav aria-label="Main navigation" className="desktop-nav">
           {navigation.slice(1, -1).map(([name, href]) => (
             <Link
