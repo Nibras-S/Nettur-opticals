@@ -53,7 +53,7 @@ export default async function ProductPage({
           <h1 className="editorial-title">{p.name}</h1>
           <p className="product-subtitle">{p.silhouette} silhouette</p>
           <div className="product-price">
-            <span>Price on enquiry</span>
+            <span>{p.price}</span>
             <p>Confirm current pricing and similar styles with our team.</p>
           </div>
           <p className="product-description">{p.description}</p>

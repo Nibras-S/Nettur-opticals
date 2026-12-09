@@ -126,13 +126,15 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="product-card-copy">
-        <h3>
-          <Link href={`/products/${product.slug}`}>{product.name}</Link>
-        </h3>
-        <p className="product-card-price">Enquire for price</p>
-        <p className="product-card-count">
-          {activeColor + 1} / {variants.length} Colors
-        </p>
+        <div className="product-card-header">
+          <h3>
+            <Link href={`/products/${product.slug}`}>{product.name}</Link>
+          </h3>
+          <p className="product-card-count">
+            {activeColor + 1} / {variants.length} Colors
+          </p>
+        </div>
+        <p className="product-card-price">{product.price}</p>
       </div>
 
       <div

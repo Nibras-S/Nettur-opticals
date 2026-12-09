@@ -14,27 +14,29 @@ export default function ProductGrid({
 }) {
   if (!items.length) return null;
   return (
-    <section className="section wrap product-edit" id={id}>
-      <div className="section-heading">
-        <div>
-          <Eyebrow>{label}</Eyebrow>
-          <h2 className="editorial-title">{title}</h2>
+    <section className="section product-edit" id={id}>
+      <div className="wrap">
+        <div className="section-heading">
+          <div>
+            <Eyebrow>{label}</Eyebrow>
+            <h2 className="editorial-title">{title}</h2>
+          </div>
+          <p>
+            Explore a look you love.
+            <br />
+            Sample styles for inspiration.
+          </p>
         </div>
-        <p>
-          Explore a look you love.
-          <br />
-          Sample styles for inspiration.
+        <div className="product-grid">
+          {items.map((p) => (
+            <ProductCard product={p} key={p.slug} />
+          ))}
+        </div>
+        <p className="product-disclaimer">
+          Illustrative styles, not confirmed inventory. Ask our team about similar
+          products, pricing and availability.
         </p>
       </div>
-      <div className="product-grid">
-        {items.map((p) => (
-          <ProductCard product={p} key={p.slug} />
-        ))}
-      </div>
-      <p className="product-disclaimer">
-        Illustrative styles, not confirmed inventory. Ask our team about similar
-        products, pricing and availability.
-      </p>
     </section>
   );
 }

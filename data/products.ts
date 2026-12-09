@@ -10,6 +10,7 @@ export type ProductColorVariant = {
 export type Product = {
   slug: string;
   name: string;
+  price: string;
   category: "eyeglasses" | "sunglasses";
   categoryName: string;
   image: string;

@@ -23,7 +23,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb8551__928287__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb8551__928287__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b916,790.00"
   },
   {
     "slug": "bill-max",
@@ -62,7 +63,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb3793__001_93__p21__shad__qt_1.png",
         "hoverImage": "/images/rayban/0rb3793__001_93__p21__shad__fr_1.png"
       }
-    ]
+    ],
+    "price": "\u20b915,190.00"
   },
   {
     "slug": "junior-aviator",
@@ -106,7 +108,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rj9506s__305_u3__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rj9506s__305_u3__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b914,990.00"
   },
   {
     "slug": "metal-unisex-sunglass-0rb392500131",
@@ -145,7 +148,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb3925__9289r5__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb3925__9289r5__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b923,490.00"
   },
   {
     "slug": "injected-unisex-sunglass",
@@ -179,7 +183,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb2228__6927b1__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb2228__6927b1__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b926,490.00"
   },
   {
     "slug": "injected-unisex-sunglass-0rb4479mf60171",
@@ -208,7 +213,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb4479m__f685h2__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb4479m__f685h2__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b922,390.00"
   },
   {
     "slug": "metal-unisex-sunglass-0rb3797mf002k8",
@@ -237,7 +243,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb3797m__f142c5__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb3797m__f142c5__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b915,290.00"
   },
   {
     "slug": "metal-unisex-sunglass-0rb379200113",
@@ -291,7 +298,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb3792__001_mh__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb3792__001_mh__p21__shad__al3.png"
       }
-    ]
+    ],
+    "price": "\u20b913,490.00"
   },
   {
     "slug": "metal-unisex-sunglass-0rb379100113",
@@ -345,7 +353,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb3791__003_m1__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb3791__003_m1__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b910,890.00"
   },
   {
     "slug": "propionate-unisex-sunglass",
@@ -374,7 +383,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb2237__901_t3__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb2237__901_t3__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b99,590.00"
   },
   {
     "slug": "propionate-unisex-sunglass-0rb2236689971",
@@ -398,7 +408,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb2236__902_b1__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb2236__902_b1__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b912,690.00"
   },
   {
     "slug": "brunel-ii",
@@ -422,7 +433,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb2235__902_1a__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb2235__902_1a__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b913,990.00"
   },
   {
     "slug": "brunel",
@@ -456,7 +468,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb2234__954_r5__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb2234__954_r5__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b914,590.00"
   },
   {
     "slug": "ray-ban-meta-gen-3-aviator",
@@ -500,7 +513,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rw4016__6912jd__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rw4016__6912jd__p21__shad__al3.png"
       }
-    ]
+    ],
+    "price": "\u20b98,990.00"
   },
   {
     "slug": "ray-ban-meta-gen-3-zena",
@@ -534,7 +548,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rw4015__691410__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rw4015__691410__p21__shad__al3.png"
       }
-    ]
+    ],
+    "price": "\u20b911,290.00"
   },
   {
     "slug": "ray-ban-meta-gen-3-wayfarer",
@@ -583,7 +598,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rw4011__69211z__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rw4011__69211z__p21__shad__al3.png"
       }
-    ]
+    ],
+    "price": "\u20b917,990.00"
   },
   {
     "slug": "wayfarer-puffer",
@@ -627,7 +643,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb4940b__686287__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb4940b__686287__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b915,190.00"
   },
   {
     "slug": "wayfarer-puffer-0rb494067187",
@@ -671,7 +688,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb4940__601_8n__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb4940__601_8n__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b918,290.00"
   },
   {
     "slug": "aviator-classic",
@@ -710,7 +728,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb3025__004_r5__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb3025__004_r5__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b928,990.00"
   },
   {
     "slug": "bill",
@@ -739,7 +758,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb2198__901_53__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb2198__901_53__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b96,590.00"
   },
   {
     "slug": "ray-ban-meta-skyler-shiny-black-gen-2",
@@ -783,7 +803,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rw4014__6778m4__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rw4014__6778m4__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b917,590.00"
   },
   {
     "slug": "ray-ban-meta-headliner-shiny-black-gen-2",
@@ -832,7 +853,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rw4013__68901z__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rw4013__68901z__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b915,890.00"
   },
   {
     "slug": "injected-woman-sunglass",
@@ -856,7 +878,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rj9141s__7218u0__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rj9141s__7218u0__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b911,490.00"
   },
   {
     "slug": "acetate-unisex-sunglass",
@@ -885,7 +908,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rj9140s__721588__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rj9140s__721588__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b921,390.00"
   },
   {
     "slug": "metal-unisex-sunglass-0rb8329mf0014l",
@@ -924,7 +948,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb8329m__f1402k__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb8329m__f1402k__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b916,290.00"
   },
   {
     "slug": "peek-unisex-sunglass",
@@ -958,7 +983,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb4475ch__63315j__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb4475ch__63315j__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b920,990.00"
   },
   {
     "slug": "injected-unisex-sunglass-0rb4472685480",
@@ -982,7 +1008,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb4472__6855_1__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb4472__6855_1__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b911,890.00"
   },
   {
     "slug": "peek-unisex-sunglass-0rb4470ch601s-2",
@@ -1011,7 +1038,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb4470ch__63315j__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb4470ch__63315j__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b912,190.00"
   },
   {
     "slug": "peek-unisex-sunglass-0rb4469601787",
@@ -1050,7 +1078,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb4469__64451b__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb4469__64451b__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b916,790.00"
   },
   {
     "slug": "peek-unisex-sunglass-0rb4468601787",
@@ -1084,7 +1113,8 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb4468__6331t3__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb4468__6331t3__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b916,690.00"
   },
   {
     "slug": "metal-unisex-sunglass-0rb3931001-53",
@@ -1113,6 +1143,7 @@ export const raybanProducts: Product[] = [
         "image": "/images/rayban/0rb3931__001_af__p21__shad__qt.png",
         "hoverImage": "/images/rayban/0rb3931__001_af__p21__shad__fr.png"
       }
-    ]
+    ],
+    "price": "\u20b914,190.00"
   }
 ];
