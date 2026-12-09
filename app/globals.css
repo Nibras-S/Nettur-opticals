@@ -4170,21 +4170,47 @@ main p.style-result-count {
 }
 @media (max-width: 767px) {
   .rayban-feature {
-    padding: 32px 18px 38px;
+    height: calc(100svh - 68px);
+    min-height: 0;
+    overflow: hidden;
+    padding: 22px 18px 20px;
+  }
+  .rayban-feature-inner {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
   }
   .rayban-feature-header {
-    margin-bottom: 54px;
+    flex: 0 0 auto;
+    margin-bottom: clamp(18px, 3svh, 28px);
   }
   .rayban-partner {
-    font-size: 0.64rem;
-    letter-spacing: 0.1em;
+    font-size: 0.84rem;
+    letter-spacing: 0.04em;
+  }
+  .rayban-wordmark {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 0.035em;
+    -webkit-text-stroke: 0.35px currentColor;
   }
   .rayban-feature-layout {
+    align-items: stretch;
     grid-template-columns: minmax(0, 1fr);
-    gap: 25px;
+    grid-template-rows: minmax(0, 1fr) auto;
+    flex: 1;
+    gap: 12px;
+    min-height: 0;
+  }
+  .rayban-feature-visual {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
   }
   .rayban-feature-image {
-    aspect-ratio: 0.75 / 1;
+    aspect-ratio: auto;
+    flex: 1;
+    min-height: 0;
   }
   .rayban-image-copy {
     inset-inline: 7%;
@@ -4196,6 +4222,10 @@ main p.style-result-count {
   .rayban-image-copy p {
     font-size: 0.7rem;
   }
+  .rayban-slide-indicators {
+    flex: 0 0 auto;
+    margin-top: 8px;
+  }
   .rayban-feature-copy {
     max-width: none;
   }
@@ -4203,6 +4233,6 @@ main p.style-result-count {
     display: none;
   }
   .rayban-feature-button {
-    margin-top: 20px;
+    margin-top: 0;
   }
 }
