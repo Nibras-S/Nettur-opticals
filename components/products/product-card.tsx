@@ -41,6 +41,10 @@ const DEFAULT_VARIANTS = (product: Product): ProductColorVariant[] => [
 ];
 
 export default function ProductCard({ product }: { product: Product }) {
+  const isContactLens = product.category === "contact-lenses";
+  const productHref = isContactLens
+    ? `/contact?product=${encodeURIComponent(product.slug)}`
+    : `/products/${product.slug}`;
   const variants =
     product.colors && product.colors.length > 0
       ? product.colors
@@ -77,9 +81,11 @@ export default function ProductCard({ product }: { product: Product }) {
         onMouseLeave={() => setIsImageHovered(false)}
       >
         <Link
-          href={`/products/${product.slug}`}
-          className={`product-card-image ${isImageHovered ? "is-hovered" : ""}`}
-          aria-label={`View ${product.name}`}
+          href={productHref}
+          className={`product-card-image ${
+            isImageHovered && !isContactLens ? "is-hovered" : ""
+          }`}
+          aria-label={isContactLens ? `Ask about ${product.name}` : `View ${product.name}`}
         >
           <span
             className="product-card-image-layer is-primary"
@@ -94,7 +100,7 @@ export default function ProductCard({ product }: { product: Product }) {
           </span>
           <span
             className={`product-card-image-layer is-alternate ${
-              isImageHovered ? "is-visible" : ""
+              isImageHovered && !isContactLens ? "is-visible" : ""
             }`}
             style={{ filter: currentVariant.filter ?? "none" }}
             aria-hidden="true"
@@ -138,16 +144,18 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className="product-card-copy">
         <div className="product-card-header">
           <h3>
-            <Link href={`/products/${product.slug}`}>{product.name}</Link>
+            <Link href={productHref}>{product.name}</Link>
           </h3>
-          <p className="product-card-count">
-            {activeColor + 1} / {variants.length} Colors
-          </p>
+          {!isContactLens && (
+            <p className="product-card-count">
+              {activeColor + 1} / {variants.length} Colors
+            </p>
+          )}
         </div>
         <p className="product-card-price">{product.price}</p>
       </div>
 
-      <div
+      {!isContactLens && <div
         className="product-card-colors-bar"
         role="group"
         aria-label={`${product.name} colour variants`}
@@ -193,7 +201,7 @@ export default function ProductCard({ product }: { product: Product }) {
         >
           <ChevronRight size={14} strokeWidth={2.2} />
         </button>
-      </div>
+      </div>}
     </article>
   );
 }

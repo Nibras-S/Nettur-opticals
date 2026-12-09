@@ -54,6 +54,20 @@ export default function Header() {
   useEffect(() => {
     if (searchOpen) searchInputRef.current?.focus();
   }, [searchOpen]);
+
+  useEffect(() => {
+    if (!activeMenu) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveMenu(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [activeMenu]);
   useEffect(() => {
     const closeOnResize = () => {
       if (window.innerWidth >= 1024) setOpen(false);
@@ -225,6 +239,14 @@ export default function Header() {
           aria-label={`${activeMenu} categories`}
         >
           <div className="mega-menu-inner">
+            <button
+              type="button"
+              className="mega-menu-close"
+              aria-label="Close menu"
+              onClick={() => setActiveMenu(null)}
+            >
+              <X size={20} strokeWidth={1.8} />
+            </button>
             <div className="mega-menu-tabs">
               {currentMenuTabs.map((tab, idx) => (
                 <button

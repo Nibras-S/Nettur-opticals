@@ -22,9 +22,7 @@ export const navigation = [
   ["Sunglasses", "/collections/sunglasses"],
   ["Contact Lenses", "/collections/contact-lenses"],
   ["Eye Care", "/eye-care"],
-  ["Our Technology", "/technology"],
   ["Our Brands", "/brands"],
-  ["Gallery", "/gallery"],
   ["Contact", "/contact"],
 ] as const;
 export function whatsapp(topic?: string) {

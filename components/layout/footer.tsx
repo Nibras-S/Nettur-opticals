@@ -10,7 +10,7 @@ export default function Footer() {
         <h2>Let’s find your next perspective.</h2>
         <p>Questions about frames, lenses or what’s available in store?</p>
         <Link className="footer-newsletter-link" href="/contact">
-          Contact our team <span aria-hidden="true">→</span>
+          Contact our team
         </Link>
       </div>
 

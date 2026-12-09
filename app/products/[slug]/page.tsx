@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { products } from "@/data/products";
+import { catalogProducts } from "@/data/products";
 import ProductDetailView from "@/components/products/product-detail-view";
 import ProductGrid from "@/components/products/product-grid";
 import { metadata as meta } from "@/lib/seo";
@@ -8,7 +8,9 @@ import { metadata as meta } from "@/lib/seo";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return catalogProducts
+    .filter((product) => product.category !== "contact-lenses")
+    .map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({
@@ -17,7 +19,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const p = products.find((p) => p.slug === slug);
+  const p = catalogProducts.find((p) => p.slug === slug);
   if (!p) return { title: "Style not found" };
   const m = meta(
     `${p.name} — sample ${p.categoryName.toLowerCase()} style`,
@@ -36,16 +38,17 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const p = products.find((p) => p.slug === slug);
-  if (!p) notFound();
+  const p = catalogProducts.find((p) => p.slug === slug);
+  if (!p || p.category === "contact-lenses") notFound();
 
   return (
     <>
       <ProductDetailView product={p} />
       <ProductGrid
-        items={products.filter((item) => item.slug !== p.slug)}
+        items={catalogProducts.filter((item) => item.slug !== p.slug && item.category !== "contact-lenses")}
         title="Another point of view."
         label="YOU MAY ALSO LIKE"
+        showControls={false}
       />
       <div className="wrap product-back">
         <Link className="underlined" href={`/collections/${p.category}`}>
