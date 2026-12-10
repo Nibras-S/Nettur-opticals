@@ -2663,7 +2663,7 @@ main p:not(.eyebrow):not(.image-note):not(.care-note):not(.product-card-price):n
     display: none;
   }
   .menu-toggle {
-    margin-left: auto;
+    margin-left: 0;
   }
 }
 .scroll-cue .scroll-line {
@@ -8279,6 +8279,7 @@ main p.style-result-count {
   }
   .header-inner {
     padding-inline: 20px;
+    gap: 10px;
   }
   .header-logo .logo-symbol {
     width: 52px;
