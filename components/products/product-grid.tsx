@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { ReactNode } from "react";
+import Link from "next/link";
 import { ChevronDown, ChevronRight, X } from "lucide-react";
 import { Eyebrow } from "@/components/shared/ui";
 import ProductCard from "@/components/products/product-card";
@@ -130,7 +130,8 @@ export default function ProductGrid({
   id = "styles",
   showControls = true,
   showHeading = true,
-  listingNavigation,
+  listingShapes,
+  selectedShape,
 }: {
   items?: Product[];
   title?: string;
@@ -141,7 +142,8 @@ export default function ProductGrid({
   id?: string;
   showControls?: boolean;
   showHeading?: boolean;
-  listingNavigation?: ReactNode;
+  listingShapes?: string[];
+  selectedShape?: string;
 }) {
   const [sortOpen, setSortOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -203,7 +205,7 @@ export default function ProductGrid({
   return (
     <section className="section product-edit" id={id}>
       <div className="wrap">
-        <div className={`section-heading${showHeading ? "" : " product-grid-controls-only"}${listingNavigation ? " product-grid-with-navigation" : ""}`}>
+        <div className={`section-heading${showHeading ? "" : " product-grid-controls-only"}${listingShapes ? " product-grid-with-navigation" : ""}`}>
           {showHeading && (
             <div>
               <Eyebrow>{label}</Eyebrow>
@@ -214,7 +216,46 @@ export default function ProductGrid({
             {intro && <p>{intro}</p>}
             {showControls && (
               <div className="listing-toolbar">
-                {listingNavigation}
+                {listingShapes && (
+                  <>
+                    <nav className="style-filters" aria-label="Frame shapes">
+                      <Link href="/products" aria-current={!selectedShape ? "page" : undefined}>
+                        All styles
+                      </Link>
+                      {listingShapes.map((shape) => (
+                        <Link
+                          key={shape}
+                          href={`/products?shape=${encodeURIComponent(shape.toLowerCase())}`}
+                          aria-current={shape === selectedShape ? "page" : undefined}
+                        >
+                          {shape}
+                        </Link>
+                      ))}
+                    </nav>
+                    <details className="mobile-shape-filter">
+                      <summary>{selectedShape ?? "All styles"}</summary>
+                      <div className="mobile-shape-options">
+                        <Link
+                          href="/products"
+                          aria-current={!selectedShape ? "page" : undefined}
+                          onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
+                        >
+                          All styles
+                        </Link>
+                        {listingShapes.map((shape) => (
+                          <Link
+                            key={shape}
+                            href={`/products?shape=${encodeURIComponent(shape.toLowerCase())}`}
+                            aria-current={shape === selectedShape ? "page" : undefined}
+                            onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
+                          >
+                            {shape}
+                          </Link>
+                        ))}
+                      </div>
+                    </details>
+                  </>
+                )}
                 <div className="listing-control">
                   <button
                     className="listing-trigger sort-trigger"
@@ -261,7 +302,7 @@ export default function ProductGrid({
                     Clear all
                   </button>
                 )}
-                {listingNavigation && (
+                {listingShapes && (
                   <p className="product-result-count product-result-count-inline" role="status">
                     {filteredItems.length} {filteredItems.length === 1 ? "item" : "items"}
                   </p>
@@ -271,7 +312,7 @@ export default function ProductGrid({
           </div>
         </div>
 
-        {showControls && !listingNavigation && (
+        {showControls && !listingShapes && (
           <p className="product-result-count" role="status">
             {filteredItems.length} {filteredItems.length === 1 ? "item" : "items"}
           </p>

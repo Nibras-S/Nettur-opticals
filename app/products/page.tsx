@@ -41,22 +41,8 @@ export default async function ProductsPage({
           items={filtered}
           showHeading={false}
           intro=""
-          listingNavigation={
-            <nav className="style-filters" aria-label="Frame shapes">
-              <Link href="/products" aria-current={!requested ? "page" : undefined}>
-                All styles
-              </Link>
-              {shapes.map((shape) => (
-                <Link
-                  key={shape}
-                  href={`/products?shape=${encodeURIComponent(shape.toLowerCase())}`}
-                  aria-current={shape === selected ? "page" : undefined}
-                >
-                  {shape}
-                </Link>
-              ))}
-            </nav>
-          }
+          listingShapes={shapes}
+          selectedShape={selected}
         />
       ) : (
         <section className="wrap style-empty">
