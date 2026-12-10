@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 export const baseUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://netturopticals.vercel.app"
 ).replace(/\/$/, "");
 export const indexable = process.env.NEXT_PUBLIC_INDEXABLE === "true";
 export const shareImage = {
@@ -8,7 +8,7 @@ export const shareImage = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "Nettur Opticals — We Make Better Visions. Eyewear and personal optical guidance in Thalassery, Kerala.",
+  alt: "Nettur Opticals — Visionary by design. Eyewear and personal optical guidance in Thalassery, Kerala.",
 };
 export function metadata(
   title: string,

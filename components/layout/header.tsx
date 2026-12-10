@@ -41,11 +41,33 @@ export default function Header() {
   const desktopNav = useRef<HTMLElement>(null);
   const megaMenuContent = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 20);
+    const update = () => {
+      if (pathnameRef.current === "/") {
+        const hero = document.querySelector<HTMLElement>(".hero");
+        const headerHeight = document.querySelector<HTMLElement>(".home-header")
+          ?.getBoundingClientRect().height ?? 72;
+
+        setScrolled(
+          hero
+            ? hero.getBoundingClientRect().bottom <= headerHeight
+            : window.scrollY > 20,
+        );
+        return;
+      }
+
+      setScrolled(window.scrollY > 20);
+    };
+
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
   useEffect(() => {
     setOpen(false);
