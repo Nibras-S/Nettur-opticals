@@ -57,7 +57,7 @@ export default function BrandDirectory() {
     <section className="brand-directory" aria-labelledby="brand-directory-title">
       <div className="brand-directory-heading">
         <p className="brand-directory-eyebrow">THE DIRECTORY</p>
-        <h2 id="brand-directory-title">House of Brands</h2>
+        <h2 id="brand-directory-title">Brands at Nettur</h2>
       </div>
       <div className="brand-directory-grid">
         <div className="brand-directory-track">
