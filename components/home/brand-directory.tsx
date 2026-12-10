@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { whatsapp } from "@/data/site";
 
@@ -53,13 +56,69 @@ const brands = [
 ];
 
 export default function BrandDirectory() {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    const mobile = window.matchMedia("(max-width: 767px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!mobile.matches || reducedMotion.matches) return;
+
+    const track = scroller.querySelector<HTMLElement>(".brand-directory-track");
+    if (!track) return;
+
+    let frame = 0;
+    let previousTime = 0;
+    let pausedUntil = 0;
+    const pause = () => {
+      pausedUntil = Number.POSITIVE_INFINITY;
+    };
+    const resume = () => {
+      pausedUntil = performance.now() + 1400;
+    };
+
+    const tick = (time: number) => {
+      if (previousTime && time > pausedUntil) {
+        scroller.scrollLeft += (time - previousTime) * 0.06;
+        const firstCard = track.children[0] as HTMLElement | undefined;
+        const firstDuplicate = track.children[brands.length] as HTMLElement | undefined;
+        if (firstCard && firstDuplicate) {
+          const loopWidth = firstDuplicate.offsetLeft - firstCard.offsetLeft;
+          if (loopWidth > 0 && scroller.scrollLeft >= loopWidth) {
+            scroller.scrollLeft -= loopWidth;
+          }
+        }
+      }
+      previousTime = time;
+      frame = window.requestAnimationFrame(tick);
+    };
+
+    scroller.addEventListener("pointerdown", pause);
+    scroller.addEventListener("focusin", pause);
+    window.addEventListener("pointerup", resume);
+    window.addEventListener("pointercancel", resume);
+    scroller.addEventListener("focusout", resume);
+    frame = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      scroller.removeEventListener("pointerdown", pause);
+      scroller.removeEventListener("focusin", pause);
+      window.removeEventListener("pointerup", resume);
+      window.removeEventListener("pointercancel", resume);
+      scroller.removeEventListener("focusout", resume);
+    };
+  }, []);
+
   return (
     <section className="brand-directory" aria-labelledby="brand-directory-title">
       <div className="brand-directory-heading">
         <p className="brand-directory-eyebrow">THE DIRECTORY</p>
         <h2 id="brand-directory-title">Brands at Nettur</h2>
       </div>
-      <div className="brand-directory-grid">
+      <div className="brand-directory-grid" ref={scrollerRef}>
         <div className="brand-directory-track">
           {[...brands, ...brands].map((brand, index) => (
             <a

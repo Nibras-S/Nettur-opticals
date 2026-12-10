@@ -8843,21 +8843,24 @@ main p.style-result-count {
     font-size: clamp(2.7rem, 11vw, 4rem);
   }
   .brand-directory-grid {
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
     margin-right: -16px;
     margin-left: -16px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .brand-directory-grid::-webkit-scrollbar {
+    display: none;
   }
   .brand-directory-track {
     width: max-content;
     gap: 12px;
     padding: 0 16px;
     overflow: visible;
-    animation: brand-directory-marquee 34s linear infinite;
-    will-change: transform;
-  }
-  .brand-directory-grid:hover .brand-directory-track,
-  .brand-directory-grid:focus-within .brand-directory-track {
-    animation-play-state: paused;
+    animation: none;
+    will-change: auto;
   }
   .brand-directory-card:nth-child(n + 7) {
     display: grid;
@@ -8902,14 +8905,6 @@ main p.style-result-count {
     opacity: 1;
     transform: none;
   }
-}
-
-@keyframes brand-directory-marquee {
-  to { transform: translateX(calc(-50% - 10px)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brand-directory-track { animation: none; }
 }
 
 @media (max-width: 767px) {
