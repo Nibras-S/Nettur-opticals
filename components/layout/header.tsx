@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Heart, Menu, X, Phone, Search, ShoppingBag } from "lucide-react";
+import { Heart, Menu, X, Phone, Search, ShoppingBag, ChevronDown } from "lucide-react";
 import { navigation, site } from "@/data/site";
 import { megaMenus, type MegaMenuKey } from "@/data/mega-menus";
 import { products } from "@/data/products";
@@ -119,7 +119,7 @@ export default function Header() {
     if (!open) return;
     const before = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const first = panel.current?.querySelector<HTMLAnchorElement>("a");
+    const first = panel.current?.querySelector<HTMLElement>("a, button");
     first?.focus();
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -130,7 +130,7 @@ export default function Header() {
         const elements = [
           toggle.current,
           ...Array.from(
-            panel.current?.querySelectorAll<HTMLAnchorElement>("a") || [],
+            panel.current?.querySelectorAll<HTMLElement>("a, button") || [],
           ),
         ].filter(Boolean) as HTMLElement[];
         const first = elements[0],
@@ -410,16 +410,69 @@ export default function Header() {
           className="mobile-nav"
           aria-label="Mobile navigation"
         >
-          {navigation.map(([name, href]) => (
-            <Link
-              key={href}
-              href={href}
+          <div className="mobile-nav-header">
+            <Logo />
+            <button
+              type="button"
+              className="mobile-nav-close"
+              aria-label="Close navigation"
               onClick={() => setOpen(false)}
-              aria-current={pathname === href ? "page" : undefined}
             >
-              {name}
-            </Link>
-          ))}
+              <X size={22} strokeWidth={1.8} />
+            </button>
+          </div>
+          {navigation.map(([name, href]) => {
+            const key = menuKeyForHref(href);
+            if (!key) {
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setOpen(false)}
+                  aria-current={pathname === href ? "page" : undefined}
+                >
+                  {name}
+                </Link>
+              );
+            }
+
+            return (
+              <details className="mobile-nav-group" key={href}>
+                <summary aria-current={pathname.startsWith(href) ? "page" : undefined}>
+                  {name}
+                  <ChevronDown size={18} strokeWidth={1.8} aria-hidden="true" />
+                </summary>
+                <div className="mobile-nav-submenu">
+                  <Link
+                    className="mobile-nav-view-all"
+                    href={href}
+                    onClick={() => setOpen(false)}
+                  >
+                    View all {name}
+                  </Link>
+                  {megaMenus[key].map((tab) => (
+                    <details className="mobile-nav-subgroup" key={tab.title}>
+                      <summary>
+                        {tab.sectionTitle ?? tab.title}
+                        <ChevronDown size={16} strokeWidth={1.8} aria-hidden="true" />
+                      </summary>
+                      <div className="mobile-nav-subgroup-links">
+                        {tab.cards.map((card) => (
+                          <Link
+                            key={`${tab.title}-${card.label}`}
+                            href={card.href}
+                            onClick={() => setOpen(false)}
+                          >
+                            {card.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </details>
+            );
+          })}
           <a className="button" href={`tel:${site.telephone}`}>
             <Phone size={18} />
             Call the store

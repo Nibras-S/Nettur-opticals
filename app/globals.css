@@ -1758,12 +1758,36 @@ em {
   .mobile-nav {
     position: fixed;
     inset: 84px 0 0;
+    z-index: 60;
     background: var(--paper);
     padding: 25px 40px 40px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 0;
+  }
+  .mobile-nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    margin: -25px -40px 16px;
+    padding: 8px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-nav-header .header-logo .logo-symbol {
+    width: 44px;
+    height: 44px;
+  }
+  .mobile-nav-close {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    cursor: pointer;
   }
   .mobile-nav > a:not(.button) {
     font-size: 1.35rem;
@@ -1773,6 +1797,80 @@ em {
   }
   .mobile-nav > a[aria-current] {
     color: #7a6240;
+  }
+  .mobile-nav-group {
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-nav-group > summary {
+    display: flex;
+    min-height: 54px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+  }
+  .mobile-nav-group > summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-nav-group > summary svg {
+    transition: transform 180ms ease;
+  }
+  .mobile-nav-group[open] > summary svg {
+    transform: rotate(180deg);
+  }
+  .mobile-nav-group > summary[aria-current="page"] {
+    color: #7a6240;
+  }
+  .mobile-nav-submenu {
+    display: grid;
+    gap: 18px;
+    padding: 0 0 20px 12px;
+  }
+  .mobile-nav-submenu > a,
+  .mobile-nav-subgroup > a {
+    display: block;
+    padding: 7px 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .mobile-nav-submenu .mobile-nav-view-all {
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .mobile-nav-subgroup > summary {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    list-style: none;
+    cursor: pointer;
+  }
+  .mobile-nav-subgroup > summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-nav-subgroup > summary svg {
+    transition: transform 180ms ease;
+  }
+  .mobile-nav-subgroup[open] > summary svg {
+    transform: rotate(180deg);
+  }
+  .mobile-nav-subgroup-links {
+    display: grid;
+    padding: 0 0 8px 8px;
+  }
+  .mobile-nav-subgroup-links > a {
+    padding: 7px 0;
+    color: var(--muted);
+    font-size: 0.9rem;
   }
   .mobile-nav .button {
     margin-top: 25px;
@@ -1915,8 +2013,18 @@ em {
     width: 22px;
   }
   .mobile-nav {
-    top: 78px;
-    padding-inline: 25px;
+    inset: 0;
+    padding: env(safe-area-inset-top, 0px) 25px 30px;
+    animation: mobileNavEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .mobile-nav-header {
+    min-height: 68px;
+    margin: 0 -25px 16px;
+    padding-inline: 20px;
+  }
+  .mobile-nav-header .header-logo .logo-symbol {
+    width: 52px;
+    height: 52px;
   }
   .hero {
     margin: 0 10px;
@@ -2443,6 +2551,10 @@ em {
   .not-found {
     padding-block: 80px;
   }
+}
+@keyframes mobileNavEnter {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
 }
 @media (max-width: 359px) {
   .header-inner {
