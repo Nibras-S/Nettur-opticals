@@ -3,23 +3,6 @@ import { whatsapp } from "@/data/site";
 
 const brands = [
   {
-    name: "Ray-Ban Meta",
-    image: "/images/brands/house-rayban.png",
-    alt: "Ray-Ban Meta smart eyewear campaign",
-    position: "center",
-    logos: [
-      { src: "/images/rayban-logo-white.png", white: true },
-      { src: "/images/meta-logo-white.png", white: true },
-    ],
-  },
-  {
-    name: "Esprit",
-    image: "/images/brands/house-esprit.png",
-    alt: "Editorial portrait featuring contemporary eyeglasses",
-    position: "center 42%",
-    logos: [{ src: "/images/brands/esprit.svg" }],
-  },
-  {
     name: "Oakley Meta",
     image: "/images/brands/house-oakley.jpeg",
     alt: "Man wearing performance sunglasses outdoors",
@@ -37,18 +20,35 @@ const brands = [
     logos: [{ src: "/images/brands/emporio-armani.svg" }],
   },
   {
-    name: "Police",
-    image: "/images/brands/house-police.jpeg",
-    alt: "Man wearing dark sunglasses in a city setting",
-    position: "center 38%",
-    logos: [{ src: "/images/brands/police.svg" }],
-  },
-  {
     name: "Fastrack",
     image: "/images/brands/house-fastrack.png",
     alt: "Bold black sunglasses in a studio setting",
     position: "center",
     logos: [{ src: "/images/brands/fastrack-wordmark.svg" }],
+  },
+  {
+    name: "Ray-Ban Meta",
+    image: "/images/brands/house-rayban.png",
+    alt: "Ray-Ban Meta smart eyewear campaign",
+    position: "center",
+    logos: [
+      { src: "/images/rayban-logo-white.png", white: true },
+      { src: "/images/meta-logo-white.png", white: true },
+    ],
+  },
+  {
+    name: "Esprit",
+    image: "/images/brands/house-esprit.png",
+    alt: "Editorial portrait featuring contemporary eyeglasses",
+    position: "center 42%",
+    logos: [{ src: "/images/brands/esprit.svg" }],
+  },
+  {
+    name: "Police",
+    image: "/images/brands/house-police.jpeg",
+    alt: "Man wearing dark sunglasses in a city setting",
+    position: "center 38%",
+    logos: [{ src: "/images/brands/police.svg" }],
   },
 ];
 
@@ -63,7 +63,7 @@ export default function BrandDirectory() {
         <div className="brand-directory-track">
           {[...brands, ...brands].map((brand, index) => (
             <a
-              className="brand-directory-card"
+              className={`brand-directory-card brand-directory-card--${brand.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
               href={whatsapp(`availability of ${brand.name} eyewear`)}
               key={`${brand.name}-${index}`}
               aria-label={`Explore ${brand.name} eyewear`}
