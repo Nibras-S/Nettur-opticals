@@ -62,6 +62,7 @@ const brands = [
 
 export default function BrandDirectory() {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const suppressCardClickUntil = useRef(0);
 
   useEffect(() => {
     const scroller = scrollerRef.current;
@@ -77,42 +78,64 @@ export default function BrandDirectory() {
     let frame = 0;
     let previousTime = 0;
     let pausedUntil = 0;
+    let pointerStartX: number | null = null;
     const pause = () => {
       pausedUntil = Number.POSITIVE_INFINITY;
     };
     const resume = () => {
       pausedUntil = performance.now() + 1400;
     };
+    const startPointer = (event: PointerEvent) => {
+      pointerStartX = event.clientX;
+      pause();
+    };
+    const movePointer = (event: PointerEvent) => {
+      if (pointerStartX !== null && Math.abs(event.clientX - pointerStartX) > 8) {
+        suppressCardClickUntil.current = performance.now() + 500;
+        pointerStartX = null;
+      }
+    };
+    const finishPointer = () => {
+      pointerStartX = null;
+      resume();
+    };
+    const normalizeScrollPosition = () => {
+      const firstCard = track.children[0] as HTMLElement | undefined;
+      const firstDuplicate = track.children[brands.length] as HTMLElement | undefined;
+      if (!firstCard || !firstDuplicate) return;
+
+      const loopWidth = firstDuplicate.offsetLeft - firstCard.offsetLeft;
+      if (loopWidth > 0 && scroller.scrollLeft >= loopWidth) {
+        scroller.scrollLeft -= loopWidth;
+      }
+    };
 
     const tick = (time: number) => {
       if (previousTime && time > pausedUntil) {
         scroller.scrollLeft += (time - previousTime) * 0.06;
-        const firstCard = track.children[0] as HTMLElement | undefined;
-        const firstDuplicate = track.children[brands.length] as HTMLElement | undefined;
-        if (firstCard && firstDuplicate) {
-          const loopWidth = firstDuplicate.offsetLeft - firstCard.offsetLeft;
-          if (loopWidth > 0 && scroller.scrollLeft >= loopWidth) {
-            scroller.scrollLeft -= loopWidth;
-          }
-        }
+        normalizeScrollPosition();
       }
       previousTime = time;
       frame = window.requestAnimationFrame(tick);
     };
 
-    scroller.addEventListener("pointerdown", pause);
+    scroller.addEventListener("pointerdown", startPointer);
+    scroller.addEventListener("pointermove", movePointer);
     scroller.addEventListener("focusin", pause);
-    window.addEventListener("pointerup", resume);
-    window.addEventListener("pointercancel", resume);
+    scroller.addEventListener("scroll", normalizeScrollPosition, { passive: true });
+    window.addEventListener("pointerup", finishPointer);
+    window.addEventListener("pointercancel", finishPointer);
     scroller.addEventListener("focusout", resume);
     frame = window.requestAnimationFrame(tick);
 
     return () => {
       window.cancelAnimationFrame(frame);
-      scroller.removeEventListener("pointerdown", pause);
+      scroller.removeEventListener("pointerdown", startPointer);
+      scroller.removeEventListener("pointermove", movePointer);
       scroller.removeEventListener("focusin", pause);
-      window.removeEventListener("pointerup", resume);
-      window.removeEventListener("pointercancel", resume);
+      scroller.removeEventListener("scroll", normalizeScrollPosition);
+      window.removeEventListener("pointerup", finishPointer);
+      window.removeEventListener("pointercancel", finishPointer);
       scroller.removeEventListener("focusout", resume);
     };
   }, []);
@@ -123,7 +146,16 @@ export default function BrandDirectory() {
         <p className="brand-directory-eyebrow">THE DIRECTORY</p>
         <h2 id="brand-directory-title">Brands at Nettur</h2>
       </div>
-      <div className="brand-directory-grid" ref={scrollerRef}>
+      <div
+        className="brand-directory-grid"
+        ref={scrollerRef}
+        onClickCapture={(event) => {
+          if (performance.now() < suppressCardClickUntil.current) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }}
+      >
         <div className="brand-directory-track">
           {[...brands, ...brands].map((brand, index) => (
             <a
