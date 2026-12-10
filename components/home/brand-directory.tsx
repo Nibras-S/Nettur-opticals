@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { whatsapp } from "@/data/site";
 
 const brands = [
   {
     name: "Oakley Meta",
+    filter: "oakley-meta",
     image: "/images/brands/house-oakley.jpeg",
     alt: "Man wearing performance sunglasses outdoors",
     position: "center 35%",
@@ -17,6 +17,7 @@ const brands = [
   },
   {
     name: "Emporio Armani",
+    filter: "emporio-armani",
     image: "/images/brands/house-armani.png",
     alt: "Close-up portrait wearing refined optical frames",
     position: "center 42%",
@@ -24,6 +25,7 @@ const brands = [
   },
   {
     name: "Fastrack",
+    filter: "fastrack",
     image: "/images/brands/house-fastrack.png",
     alt: "Bold black sunglasses in a studio setting",
     position: "center",
@@ -31,6 +33,7 @@ const brands = [
   },
   {
     name: "Ray-Ban Meta",
+    filter: "ray-ban-meta",
     image: "/images/brands/house-rayban.png",
     alt: "Ray-Ban Meta smart eyewear campaign",
     position: "center",
@@ -41,6 +44,7 @@ const brands = [
   },
   {
     name: "Esprit",
+    filter: "esprit",
     image: "/images/brands/house-esprit.png",
     alt: "Editorial portrait featuring contemporary eyeglasses",
     position: "center 42%",
@@ -48,6 +52,7 @@ const brands = [
   },
   {
     name: "Police",
+    filter: "police",
     image: "/images/brands/house-police.jpeg",
     alt: "Man wearing dark sunglasses in a city setting",
     position: "center 38%",
@@ -123,11 +128,9 @@ export default function BrandDirectory() {
           {[...brands, ...brands].map((brand, index) => (
             <a
               className={`brand-directory-card brand-directory-card--${brand.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-              href={whatsapp(`availability of ${brand.name} eyewear`)}
+              href={`/collections/sunglasses?brand=${brand.filter}`}
               key={`${brand.name}-${index}`}
               aria-label={`Explore ${brand.name} eyewear`}
-              target="_blank"
-              rel="noreferrer"
               aria-hidden={index >= brands.length ? true : undefined}
               tabIndex={index >= brands.length ? -1 : undefined}
             >

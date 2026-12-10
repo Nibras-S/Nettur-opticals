@@ -55,7 +55,18 @@ export default async function Category({
   if (["square", "rectangle", "round", "cat-eye", "aviator", "geometric"].includes(shape ?? "")) {
     initialFilters.shape = [shape === "cat-eye" ? "Cat-eye" : shape!.replace(/^./, (letter) => letter.toUpperCase())];
   }
-  if (brand === "ray-ban") initialFilters.brand = ["Ray-Ban"];
+  const demoBrandFilters: Record<string, string> = {
+    "ray-ban": "Ray-Ban",
+    "ray-ban-meta": "Ray-Ban Meta",
+    "oakley-meta": "Oakley Meta",
+    "emporio-armani": "Emporio Armani",
+    fastrack: "Fastrack",
+    esprit: "Esprit",
+    police: "Police",
+  };
+  if (brand && demoBrandFilters[brand]) {
+    initialFilters.brand = [demoBrandFilters[brand]];
+  }
   if (["distance", "toric", "multifocal", "color", "solution", "accessory"].includes(lensType ?? "")) {
     initialFilters.lensType = [lensType!.replace(/^./, (letter) => letter.toUpperCase())];
   }

@@ -9,6 +9,15 @@ import { products, type Product } from "@/data/products";
 type FilterKey = "brand" | "usage" | "power" | "price" | "color" | "shape" | "box" | "audience" | "lensType" | "feature";
 export type ProductFilterSelections = Partial<Record<FilterKey, string[]>>;
 
+const DEMO_EYEWEAR_BRANDS = [
+  "Oakley Meta",
+  "Emporio Armani",
+  "Fastrack",
+  "Ray-Ban Meta",
+  "Esprit",
+  "Police",
+] as const;
+
 const SORT_OPTIONS = [
   "Recommended (Default)",
   "Bestsellers",
@@ -82,7 +91,11 @@ function filterValue(product: Product, key: FilterKey) {
 }
 
 function filterValues(product: Product, key: FilterKey) {
-  return key === "feature" ? product.features ?? [] : [filterValue(product, key)];
+  if (key === "feature") return product.features ?? [];
+  if (key === "brand" && product.category !== "contact-lenses") {
+    return [filterValue(product, key), ...DEMO_EYEWEAR_BRANDS];
+  }
+  return [filterValue(product, key)];
 }
 
 function groupsFor(products: Product[]): readonly (readonly [FilterKey, string])[] {
