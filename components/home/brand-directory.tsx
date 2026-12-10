@@ -4,7 +4,7 @@ import { whatsapp } from "@/data/site";
 const brands = [
   {
     name: "Ray-Ban Meta",
-    image: "/images/rayban-meta-desktop.png",
+    image: "/images/brands/house-rayban.png",
     alt: "Ray-Ban Meta smart eyewear campaign",
     position: "center",
     logos: [
@@ -14,14 +14,14 @@ const brands = [
   },
   {
     name: "Esprit",
-    image: "/images/editorial/lady.png",
+    image: "/images/brands/house-esprit.png",
     alt: "Editorial portrait featuring contemporary eyeglasses",
     position: "center 42%",
     logos: [{ src: "/images/brands/esprit.svg" }],
   },
   {
     name: "Oakley Meta",
-    image: "/images/man.webp",
+    image: "/images/brands/house-oakley.jpeg",
     alt: "Man wearing performance sunglasses outdoors",
     position: "center 35%",
     logos: [
@@ -31,21 +31,21 @@ const brands = [
   },
   {
     name: "Emporio Armani",
-    image: "/images/editorial/gold-eyewear-portrait.png",
+    image: "/images/brands/house-armani.png",
     alt: "Close-up portrait wearing refined optical frames",
     position: "center 42%",
     logos: [{ src: "/images/brands/emporio-armani.svg" }],
   },
   {
     name: "Police",
-    image: "/images/rayban-campaign-coast.png",
+    image: "/images/brands/house-police.jpeg",
     alt: "Man wearing dark sunglasses in a city setting",
     position: "center 38%",
     logos: [{ src: "/images/brands/police.svg" }],
   },
   {
     name: "Fastrack",
-    image: "/images/sunglasses.webp",
+    image: "/images/brands/house-fastrack.png",
     alt: "Bold black sunglasses in a studio setting",
     position: "center",
     logos: [{ src: "/images/brands/fastrack-wordmark.svg" }],
