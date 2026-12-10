@@ -218,6 +218,9 @@ export default function ProductGrid({
                   aria-expanded={filterOpen}
                   onClick={() => {
                     setDraftFilters(appliedFilters);
+                    setOpenGroup(
+                      groups.find(([key]) => appliedFilters[key]?.length)?.[0] ?? null,
+                    );
                     setSortOpen(false);
                     setFilterOpen(true);
                   }}
