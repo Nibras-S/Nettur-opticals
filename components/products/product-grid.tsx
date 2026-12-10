@@ -228,6 +228,18 @@ export default function ProductGrid({
                   <span>Filters <ChevronRight size={15} /></span>
                   <small>{appliedCount ? `${appliedCount} applied` : "None applied"}</small>
                 </button>
+                {appliedCount > 0 && (
+                  <button
+                    className="listing-clear-filters"
+                    type="button"
+                    onClick={() => {
+                      setDraftFilters({});
+                      setAppliedFilters({});
+                    }}
+                  >
+                    Clear all
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -365,12 +377,12 @@ export default function ProductGrid({
                   <button
                     className="filter-reset-button"
                     type="button"
+                    disabled={!Object.values(draftFilters).some((values) => values?.length)}
                     onClick={() => {
                       setDraftFilters({});
-                      setAppliedFilters({});
                     }}
                   >
-                    Reset
+                    Clear all
                   </button>
                 </>
               )}

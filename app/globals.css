@@ -3513,6 +3513,22 @@ main p.shape-note {
 .listing-trigger:focus-visible {
   color: #6d5638;
 }
+.listing-clear-filters {
+  align-self: center;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.listing-clear-filters:hover,
+.listing-clear-filters:focus-visible {
+  color: var(--text);
+}
 .sort-drawer-options {
   display: grid;
 }
@@ -3588,6 +3604,7 @@ main p.shape-note {
 }
 .filter-drawer-content {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 12px 28px 30px;
 }
@@ -3641,6 +3658,7 @@ main p.shape-note {
 }
 .filter-drawer-footer {
   display: grid;
+  flex: 0 0 auto;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   padding: 18px 28px 24px;
@@ -3655,6 +3673,10 @@ main p.shape-note {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+.filter-drawer-footer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 .filter-apply-button {
   --button-fill: #fff;
