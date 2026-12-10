@@ -4,7 +4,6 @@ import DesignStories from "@/components/home/design-stories";
 import Link from "next/link";
 import {
   Photo,
-  VisitCTA,
   ImageNote,
 } from "@/components/shared/ui";
 import { collections, whatsapp } from "@/data/site";
@@ -53,7 +52,6 @@ export default function Collections() {
         ))}
       </section>
       <DesignStories />
-      <VisitCTA />
       <div className="wrap">
         <ImageNote />
       </div>

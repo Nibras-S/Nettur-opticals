@@ -128,6 +128,7 @@ export default function ProductGrid({
   initialFilters,
   id = "styles",
   showControls = true,
+  showHeading = true,
 }: {
   items?: Product[];
   title?: string;
@@ -137,6 +138,7 @@ export default function ProductGrid({
   initialFilters?: ProductFilterSelections;
   id?: string;
   showControls?: boolean;
+  showHeading?: boolean;
 }) {
   const [sortOpen, setSortOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -198,11 +200,13 @@ export default function ProductGrid({
   return (
     <section className="section product-edit" id={id}>
       <div className="wrap">
-        <div className="section-heading">
-          <div>
-            <Eyebrow>{label}</Eyebrow>
-            <h2 className="editorial-title">{title}</h2>
-          </div>
+        <div className={`section-heading${showHeading ? "" : " product-grid-controls-only"}`}>
+          {showHeading && (
+            <div>
+              <Eyebrow>{label}</Eyebrow>
+              <h2 className="editorial-title">{title}</h2>
+            </div>
+          )}
           <div className="product-grid-heading-actions">
             {intro && <p>{intro}</p>}
             {showControls && (

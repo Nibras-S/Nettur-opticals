@@ -8003,7 +8003,11 @@ main p.style-result-count {
   max-width: 680px;
 }
 .style-filter-section + .product-edit {
-  padding-top: 50px;
+  padding-top: 12px;
+}
+.product-grid-controls-only {
+  justify-content: flex-end;
+  margin-bottom: 20px;
 }
 @media (max-width: 767px) {
   .style-filters {

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Breadcrumbs, PageHero, VisitCTA } from "@/components/shared/ui";
 import ProductGrid from "@/components/products/product-grid";
 import { products } from "@/data/products";
 import { frameShapes } from "@/data/discovery";
@@ -37,26 +36,6 @@ export default async function ProductsPage({
     : products;
   return (
     <>
-      <Breadcrumbs
-        items={[
-          {
-            name: "The style edit",
-            ...(requested ? { href: "/products" } : {}),
-          },
-          ...(requested
-            ? [{ name: selected ? `${selected} styles` : "Shape not found" }]
-            : []),
-        ]}
-      />
-      <PageHero
-        label="A LITTLE INSPIRATION"
-        title={
-          selected
-            ? `${selected} styles. Your perspective.`
-            : "Find a look that feels like you."
-        }
-        description="Explore the sample styles, then open a product to view its images, details and enquiry options. Photography is illustrative; availability can be confirmed with our team."
-      />
       <section
         className="wrap style-filter-section"
         aria-label="Browse by frame shape"
@@ -75,19 +54,11 @@ export default async function ProductsPage({
             </Link>
           ))}
         </nav>
-        <p className="style-result-count" role="status">
-          {filtered.length} sample {filtered.length === 1 ? "style" : "styles"}
-          {selected ? ` · ${selected}` : ""}
-        </p>
       </section>
       {filtered.length ? (
         <ProductGrid
           items={filtered}
-          title={
-            selected
-              ? `Explore ${selected.toLowerCase()} styles.`
-              : "Explore the styles."
-          }
+          showHeading={false}
         />
       ) : (
         <section className="wrap style-empty">
@@ -120,7 +91,6 @@ export default async function ProductsPage({
           </div>
         </section>
       )}
-      <VisitCTA />
     </>
   );
 }

@@ -8,7 +8,6 @@ import {
   Eyebrow,
   Photo,
   Breadcrumbs,
-  VisitCTA,
   ImageNote,
 } from "@/components/shared/ui";
 import { metadata as meta } from "@/lib/seo";
@@ -207,7 +206,6 @@ export default async function Category({
             ))}
         </div>
           </section>
-          <VisitCTA />
           <div className="wrap">
             <ImageNote />
           </div>
