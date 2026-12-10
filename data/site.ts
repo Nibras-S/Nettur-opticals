@@ -21,7 +21,6 @@ export const navigation = [
   ["Eyeglasses", "/collections/eyeglasses"],
   ["Sunglasses", "/collections/sunglasses"],
   ["Contact Lenses", "/collections/contact-lenses"],
-  ["Eye Care", "/eye-care"],
   ["Our Brands", "/brands"],
   ["Contact", "/contact"],
 ] as const;

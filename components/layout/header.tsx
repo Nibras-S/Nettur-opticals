@@ -154,6 +154,7 @@ export default function Header() {
     if (href === "/collections/eyeglasses") return "eyeglasses";
     if (href === "/collections/sunglasses") return "sunglasses";
     if (href === "/collections/contact-lenses") return "contact-lenses";
+    if (href === "/brands") return "brands";
     return null;
   };
 
@@ -328,6 +329,14 @@ export default function Header() {
                         fill
                         sizes="210px"
                       />
+                      {card.logo && (
+                        <span
+                          className={`mega-menu-brand-mark${card.logoWhite ? " is-white" : ""}`}
+                          aria-hidden="true"
+                        >
+                          <Image src={card.logo} alt="" fill sizes="180px" />
+                        </span>
+                      )}
                     </span>
                     <span className="mega-menu-card-label">{card.label}</span>
                   </Link>

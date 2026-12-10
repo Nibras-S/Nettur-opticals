@@ -2,6 +2,8 @@ export type MegaMenuCard = {
   label: string;
   image: string;
   href: string;
+  logo?: string;
+  logoWhite?: boolean;
   contain?: boolean;
 };
 
@@ -11,7 +13,7 @@ export type MegaMenuTab = {
   cards: MegaMenuCard[];
 };
 
-export type MegaMenuKey = "eyeglasses" | "sunglasses" | "contact-lenses";
+export type MegaMenuKey = "eyeglasses" | "sunglasses" | "contact-lenses" | "brands";
 
 const EYE_SHAPES: MegaMenuCard[] = [
   {
@@ -240,6 +242,51 @@ export const megaMenus: Record<MegaMenuKey, MegaMenuTab[]> = {
           label: "CARE ACCESSORIES",
           image: "/images/mega-menu/solutions.png",
           href: "/collections/contact-lenses?lensType=accessory",
+        },
+      ],
+    },
+  ],
+  brands: [
+    {
+      title: "Our Brands",
+      sectionTitle: "A CONSIDERED SELECTION",
+      cards: [
+        {
+          label: "OAKLEY META",
+          image: "/images/brands/house-oakley.jpeg",
+          href: "/collections/sunglasses?brand=oakley-meta",
+          logo: "/images/brands/oakley.svg",
+        },
+        {
+          label: "EMPORIO ARMANI",
+          image: "/images/brands/house-armani.png",
+          href: "/collections/sunglasses?brand=emporio-armani",
+          logo: "/images/brands/emporio-armani.svg",
+        },
+        {
+          label: "FASTRACK",
+          image: "/images/brands/house-fastrack.png",
+          href: "/collections/sunglasses?brand=fastrack",
+          logo: "/images/brands/fastrack-wordmark.svg",
+        },
+        {
+          label: "RAY-BAN META",
+          image: "/images/brands/house-rayban.png",
+          href: "/collections/sunglasses?brand=ray-ban-meta",
+          logo: "/images/rayban-logo-white.png",
+          logoWhite: true,
+        },
+        {
+          label: "ESPRIT",
+          image: "/images/brands/house-esprit.png",
+          href: "/collections/sunglasses?brand=esprit",
+          logo: "/images/brands/esprit.svg",
+        },
+        {
+          label: "POLICE",
+          image: "/images/brands/house-police.jpeg",
+          href: "/collections/sunglasses?brand=police",
+          logo: "/images/brands/police.svg",
         },
       ],
     },
