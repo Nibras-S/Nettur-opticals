@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { ChevronDown, ChevronRight, X } from "lucide-react";
 import { Eyebrow } from "@/components/shared/ui";
 import ProductCard from "@/components/products/product-card";
@@ -129,6 +130,7 @@ export default function ProductGrid({
   id = "styles",
   showControls = true,
   showHeading = true,
+  listingNavigation,
 }: {
   items?: Product[];
   title?: string;
@@ -139,6 +141,7 @@ export default function ProductGrid({
   id?: string;
   showControls?: boolean;
   showHeading?: boolean;
+  listingNavigation?: ReactNode;
 }) {
   const [sortOpen, setSortOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -200,7 +203,7 @@ export default function ProductGrid({
   return (
     <section className="section product-edit" id={id}>
       <div className="wrap">
-        <div className={`section-heading${showHeading ? "" : " product-grid-controls-only"}`}>
+        <div className={`section-heading${showHeading ? "" : " product-grid-controls-only"}${listingNavigation ? " product-grid-with-navigation" : ""}`}>
           {showHeading && (
             <div>
               <Eyebrow>{label}</Eyebrow>
@@ -211,6 +214,7 @@ export default function ProductGrid({
             {intro && <p>{intro}</p>}
             {showControls && (
               <div className="listing-toolbar">
+                {listingNavigation}
                 <div className="listing-control">
                   <button
                     className="listing-trigger sort-trigger"
@@ -257,12 +261,17 @@ export default function ProductGrid({
                     Clear all
                   </button>
                 )}
+                {listingNavigation && (
+                  <p className="product-result-count product-result-count-inline" role="status">
+                    {filteredItems.length} {filteredItems.length === 1 ? "item" : "items"}
+                  </p>
+                )}
               </div>
             )}
           </div>
         </div>
 
-        {showControls && (
+        {showControls && !listingNavigation && (
           <p className="product-result-count" role="status">
             {filteredItems.length} {filteredItems.length === 1 ? "item" : "items"}
           </p>

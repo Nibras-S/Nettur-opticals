@@ -3426,6 +3426,7 @@ main p.shape-note {
 .product-edit {
   scroll-margin-top: 100px;
   background: #fff;
+  padding-top: 32px;
 }
 .category-page-direct > .product-edit {
   padding-top: 32px;
@@ -7964,16 +7965,16 @@ main .pdp-description-copy {
 .style-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  border-block: 1px solid var(--line);
-  padding-block: 20px;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
 }
 .style-filters a {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 9px 20px;
+  min-height: 38px;
+  padding: 7px 14px;
   border: 1px solid #c7ccca;
   border-radius: 30px;
   font-size: 0.875rem;
@@ -8002,27 +8003,59 @@ main p.style-result-count {
 .style-empty > p {
   max-width: 680px;
 }
-.style-filter-section + .product-edit {
-  padding-top: 12px;
-}
 .product-grid-controls-only {
   justify-content: flex-end;
   margin-bottom: 20px;
 }
+.product-grid-with-navigation {
+  justify-content: stretch;
+  margin-bottom: 18px;
+}
+.product-grid-with-navigation .product-grid-heading-actions {
+  width: 100%;
+}
+.product-grid-with-navigation .listing-toolbar {
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.product-grid-with-navigation .listing-control,
+.product-grid-with-navigation .listing-trigger {
+  flex: 0 0 auto;
+}
+.product-result-count-inline {
+  margin: 0;
+  white-space: nowrap;
+}
 @media (max-width: 767px) {
   .style-filters {
-    gap: 9px;
-    padding-block: 18px;
+    width: 100%;
+    gap: 7px;
   }
   .style-filters a {
     font-size: 0.8125rem;
-    padding-inline: 16px;
+    min-height: 34px;
+    padding-inline: 12px;
   }
   .style-empty {
     padding-block: 45px 65px;
   }
-  .style-filter-section + .product-edit {
-    padding-top: 35px;
+  .product-grid-with-navigation .listing-toolbar {
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+  .product-grid-with-navigation .style-filters {
+    order: 0;
+    flex: 0 0 100%;
+  }
+  .product-grid-with-navigation .listing-control,
+  .product-grid-with-navigation .filter-trigger {
+    order: 1;
+  }
+  .product-grid-with-navigation .product-result-count-inline {
+    order: 2;
+    align-self: center;
   }
 }
 .shape-photo {

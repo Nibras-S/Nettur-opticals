@@ -36,29 +36,27 @@ export default async function ProductsPage({
     : products;
   return (
     <>
-      <section
-        className="wrap style-filter-section"
-        aria-label="Browse by frame shape"
-      >
-        <nav className="style-filters" aria-label="Frame shapes">
-          <Link href="/products" aria-current={!requested ? "page" : undefined}>
-            All styles
-          </Link>
-          {shapes.map((shape) => (
-            <Link
-              key={shape}
-              href={`/products?shape=${encodeURIComponent(shape.toLowerCase())}`}
-              aria-current={shape === selected ? "page" : undefined}
-            >
-              {shape}
-            </Link>
-          ))}
-        </nav>
-      </section>
       {filtered.length ? (
         <ProductGrid
           items={filtered}
           showHeading={false}
+          intro=""
+          listingNavigation={
+            <nav className="style-filters" aria-label="Frame shapes">
+              <Link href="/products" aria-current={!requested ? "page" : undefined}>
+                All styles
+              </Link>
+              {shapes.map((shape) => (
+                <Link
+                  key={shape}
+                  href={`/products?shape=${encodeURIComponent(shape.toLowerCase())}`}
+                  aria-current={shape === selected ? "page" : undefined}
+                >
+                  {shape}
+                </Link>
+              ))}
+            </nav>
+          }
         />
       ) : (
         <section className="wrap style-empty">
