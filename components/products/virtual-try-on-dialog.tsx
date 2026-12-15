@@ -163,7 +163,6 @@ export default function VirtualTryOnDialog({
   const lastVideoTimeRef = useRef(-1);
   const lastInferenceTimeRef = useRef(0);
   const smoothedRef = useRef<{ x: number; y: number; width: number; angle: number } | null>(null);
-  const frameScaleRef = useRef(1);
   const frameRef = useRef<HTMLImageElement | null>(null);
   const openRef = useRef(open);
   const onCloseRef = useRef(onClose);
@@ -172,7 +171,7 @@ export default function VirtualTryOnDialog({
   const [status, setStatus] = useState<"idle" | "starting" | "running" | "error">("idle");
   const [hint, setHint] = useState("Your camera stays on this device. The preview is for style only.");
   const [cameraFacing, setCameraFacing] = useState<"user" | "environment">("user");
-  const [frameScale, setFrameScale] = useState(1);
+  const [cameraZoom, setCameraZoom] = useState(1);
   const [viewMode, setViewMode] = useState<"2d" | "3d" | "360">(model3d ? "3d" : "2d");
   const [demoModelUrl, setDemoModelUrl] = useState<string>(model3d ?? DEMO_3D_MODELS[0].url);
   const [modelLoading, setModelLoading] = useState(false);
@@ -277,8 +276,7 @@ export default function VirtualTryOnDialog({
   const startCamera = async (facing: "user" | "environment" = cameraFacing) => {
     setStatus("starting");
     setHint("Opening the camera and preparing accelerated face tracking. First load may take a few seconds.");
-    frameScaleRef.current = 1;
-    setFrameScale(1);
+    setCameraZoom(1);
 
     if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
     animationRef.current = null;
@@ -421,7 +419,7 @@ export default function VirtualTryOnDialog({
                 y: pt.y * scaleY,
                 z: (pt.z ?? 0) * scaleX,
               }));
-              tryOn3DRef.current?.updatePose(scaledLandmarks, width, height, frameScaleRef.current);
+              tryOn3DRef.current?.updatePose(scaledLandmarks, width, height, 1);
               setHint("Turn your head left or right to test 3D AR with temple occlusion.");
             } else if (viewModeRef.current === "360") {
               tryOn3DRef.current?.clearPose();
@@ -439,7 +437,7 @@ export default function VirtualTryOnDialog({
               const target = {
                 x: (leftX + rightX) / 2,
                 y: (leftY + rightY) / 2,
-                width: eyeDistance * 2.05 * frameScaleRef.current,
+                width: eyeDistance * 2.05,
                 angle: Math.atan2(rightY - leftY, rightX - leftX),
               };
               const previous = smoothedRef.current;
@@ -502,32 +500,42 @@ export default function VirtualTryOnDialog({
         </header>
 
         <div className="tryon-preview-wrap">
-          <video
-            ref={videoRef}
-            className="tryon-video"
-            autoPlay
-            playsInline
-            muted
-            aria-label="Camera preview"
-            style={{ opacity: viewMode === "360" ? 0 : 1 }}
-          />
-          <canvas
-            ref={canvasRef}
-            className="tryon-overlay"
-            aria-hidden="true"
-            style={{ display: viewMode === "2d" ? "block" : "none" }}
-          />
-          <canvas
-            ref={threeCanvasRef}
-            className="tryon-overlay"
-            aria-hidden={viewMode === "2d"}
+          <div
             style={{
-              display: viewMode === "2d" ? "none" : "block",
-              transform: viewMode === "360" ? "none" : undefined,
-              pointerEvents: viewMode === "360" ? "auto" : "none",
-              background: viewMode === "360" ? "radial-gradient(ellipse at 50% 42%, #faf8f3, #e4e1d8 78%)" : undefined,
+              position: "absolute",
+              inset: 0,
+              transform: viewMode === "360" ? "none" : `scale(${cameraZoom})`,
+              transformOrigin: "center center",
+              transition: "transform 80ms linear",
             }}
-          />
+          >
+            <video
+              ref={videoRef}
+              className="tryon-video"
+              autoPlay
+              playsInline
+              muted
+              aria-label="Camera preview"
+              style={{ opacity: viewMode === "360" ? 0 : 1 }}
+            />
+            <canvas
+              ref={canvasRef}
+              className="tryon-overlay"
+              aria-hidden="true"
+              style={{ display: viewMode === "2d" ? "block" : "none" }}
+            />
+            <canvas
+              ref={threeCanvasRef}
+              className="tryon-overlay"
+              aria-hidden={viewMode === "2d"}
+              style={{
+                display: viewMode === "2d" ? "none" : "block",
+                transform: viewMode === "360" ? "none" : undefined,
+                pointerEvents: viewMode === "360" ? "auto" : "none",
+                background: viewMode === "360" ? "radial-gradient(ellipse at 50% 42%, #faf8f3, #e4e1d8 78%)" : undefined,
+              }}
+            />
+          </div>
           {viewMode !== "360" && status !== "running" && (
             <div className="tryon-empty-state">
               {status === "error" ? <CameraOff size={25} /> : <Camera size={25} />}
@@ -611,19 +619,18 @@ export default function VirtualTryOnDialog({
             )}
           </div>
         </div>
-        {status === "running" && (
+        {status === "running" && viewMode !== "360" && (
           <label className="tryon-size-control">
-            <span>Adjust frame size</span>
+            <span>Zoom</span>
             <input
               type="range"
-              min="0.75"
-              max="1.25"
+              min="1"
+              max="1.8"
               step="0.01"
-              value={frameScale}
-              aria-label="Adjust the visual frame size"
+              value={cameraZoom}
+              aria-label="Zoom camera preview"
               onChange={(event) => {
-                frameScaleRef.current = Number(event.currentTarget.value);
-                setFrameScale(Number(event.currentTarget.value));
+                setCameraZoom(Number(event.currentTarget.value));
               }}
             />
           </label>
