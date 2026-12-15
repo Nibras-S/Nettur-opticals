@@ -1001,6 +1001,254 @@ em {
   }
 }
 
+/* Immersive full-screen AR / 360° layout */
+.tryon-backdrop--immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  background: #0f1417;
+}
+
+.tryon-dialog--immersive {
+  position: relative;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #0f1417;
+}
+
+.tryon-dialog--immersive .tryon-preview-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  background: #141a1e;
+}
+
+.tryon-dialog--immersive .tryon-video,
+.tryon-dialog--immersive .tryon-overlay {
+  border-radius: 0;
+}
+
+.tryon-immersive-top {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: 14px;
+  right: 14px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.tryon-immersive-top > * {
+  pointer-events: auto;
+}
+
+.tryon-immersive-circle-btn {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(15, 20, 23, 0.48);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.tryon-immersive-badge {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(15, 20, 23, 0.56);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.tryon-immersive-zoom {
+  position: absolute;
+  left: 12px;
+  top: 44%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(15, 20, 23, 0.46);
+  color: #fff;
+  font-size: 0.58rem;
+  transform: translateY(-50%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.tryon-immersive-zoom input[type="range"] {
+  width: 112px;
+  height: 22px;
+  margin: 44px -45px;
+  transform: rotate(-90deg);
+  accent-color: #fff;
+}
+
+.tryon-immersive-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 12px max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(10, 14, 18, 0) 0%, rgba(10, 14, 18, 0.68) 65%, rgba(10, 14, 18, 0.88) 100%);
+  pointer-events: none;
+}
+
+.tryon-immersive-bottom > * {
+  pointer-events: auto;
+}
+
+.tryon-immersive-hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.tryon-immersive-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.tryon-immersive-pills button {
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(15, 20, 23, 0.52);
+  color: #fff;
+  font-size: 0.64rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.tryon-immersive-pills button.is-selected {
+  border-color: #fff;
+  background: #fff;
+  color: #102029;
+  font-weight: 600;
+}
+
+.tryon-immersive-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--navy);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.tryon-immersive-card img {
+  width: 68px;
+  height: 46px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.tryon-immersive-card > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tryon-immersive-card strong {
+  overflow: hidden;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tryon-immersive-card span {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.tryon-immersive-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tryon-immersive-tabs button {
+  display: flex;
+  min-height: 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(19, 27, 46, 0.88);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.tryon-immersive-tabs button.is-selected {
+  border-color: #fff;
+  background: #fff;
+  color: #102029;
+  font-weight: 600;
+}
+
+@media (min-width: 601px) {
+  .tryon-immersive-bottom {
+    left: 50%;
+    max-width: 480px;
+    border-radius: 18px 18px 0 0;
+    transform: translateX(-50%);
+  }
+}
+
 .hero-content {
   position: relative;
   z-index: 1;
@@ -9988,13 +10236,43 @@ main p.style-result-count {
   }
 }
 
+.header-pdp-back {
+  display: none;
+}
+
+.header-pdp-logo {
+  display: inline-flex;
+  align-items: center;
+}
+
 @media (max-width: 767px) {
+  .header-pdp-back {
+    display: inline-grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    place-items: center;
+    margin-left: -8px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--navy);
+  }
+
+  .header-pdp-logo {
+    display: none;
+  }
+
+  .pdp-section {
+    padding-top: 8px;
+  }
+
   .pdp-stage-card {
     display: flex;
     aspect-ratio: auto;
     flex-direction: column;
     gap: 10px;
-    padding: 8px 0 0;
+    padding: 0;
     background: transparent;
   }
 

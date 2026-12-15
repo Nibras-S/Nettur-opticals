@@ -6,12 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
-  Camera,
-  Expand,
   Glasses,
   Heart,
+  Image as ImageIcon,
   MapPin,
-  RotateCw,
+  Rotate3d,
+  ScanFace,
   ShoppingBag,
   X,
 } from "lucide-react";
@@ -39,6 +39,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
   const [zoomOpen, setZoomOpen] = useState(false);
   const [lensDrawerOpen, setLensDrawerOpen] = useState(false);
   const [tryOnOpen, setTryOnOpen] = useState(false);
+  const [tryOnInitialMode, setTryOnInitialMode] = useState<"2d" | "3d" | "360">("3d");
   const modalRef = useRef<HTMLDialogElement>(null);
   const { addItem, openCart, isWishlisted, toggleWishlist } = useCart();
   const saved = isWishlisted(product.slug);
@@ -103,26 +104,36 @@ export default function ProductDetailView({ product }: { product: Product }) {
                 className="pdp-stage-btn"
                 onClick={() => setZoomOpen(true)}
               >
-                <Expand size={15} strokeWidth={1.6} />
-                <span>More views</span>
+                <ImageIcon size={17} strokeWidth={1.6} />
+                <span>Photos</span>
               </button>
               <button
                 type="button"
-                className={`pdp-stage-btn ${showAltAngle ? "is-active" : ""}`}
-                aria-pressed={showAltAngle}
-                onClick={() => setShowAltAngle((prev) => !prev)}
+                className={`pdp-stage-btn ${!tryOnImage && showAltAngle ? "is-active" : ""}`}
+                aria-pressed={!tryOnImage ? showAltAngle : undefined}
+                onClick={() => {
+                  if (tryOnImage) {
+                    setTryOnInitialMode("360");
+                    setTryOnOpen(true);
+                  } else {
+                    setShowAltAngle((prev) => !prev);
+                  }
+                }}
               >
-                <RotateCw size={15} strokeWidth={1.6} />
+                <Rotate3d size={17} strokeWidth={1.6} />
                 <span>360° view</span>
               </button>
               {tryOnImage && (
                 <button
                   type="button"
                   className="pdp-stage-btn pdp-tryon-trigger"
-                  onClick={() => setTryOnOpen(true)}
+                  onClick={() => {
+                    setTryOnInitialMode("3d");
+                    setTryOnOpen(true);
+                  }}
                 >
-                  <Camera size={15} strokeWidth={1.6} />
-                  <span>Try on</span>
+                  <ScanFace size={17} strokeWidth={1.6} />
+                  <span>AR Try On</span>
                 </button>
               )}
             </div>
@@ -301,6 +312,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
           title={product.name}
           price={product.price}
           image={tryOnImage}
+          initialMode={tryOnInitialMode}
           choices={tryOnChoices}
           selectedIndex={activeColor}
           onSelect={setActiveColor}

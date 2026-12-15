@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Box, Camera, CameraOff, Rotate3d, X } from "lucide-react";
+import { createPortal } from "react-dom";
+import { ArrowLeft, Box, Camera, CameraOff, RefreshCw, Rotate3d, X, ZoomIn, ZoomOut } from "lucide-react";
 import { createTryOn3D, type TryOn3DHandle } from "@/lib/tryon-3d";
 
 type FaceLandmark = { x: number; y: number; z?: number };
@@ -135,6 +136,7 @@ type Props = {
   price: string;
   image: string;
   model3d?: string;
+  initialMode?: "2d" | "3d" | "360";
   choices: Array<{ index: number; name: string; image: string }>;
   selectedIndex: number;
   onSelect: (index: number) => void;
@@ -147,6 +149,7 @@ export default function VirtualTryOnDialog({
   price,
   image,
   model3d,
+  initialMode,
   choices,
   selectedIndex,
   onSelect,
@@ -172,12 +175,18 @@ export default function VirtualTryOnDialog({
   const [hint, setHint] = useState("Your camera stays on this device. The preview is for style only.");
   const [cameraFacing, setCameraFacing] = useState<"user" | "environment">("user");
   const [cameraZoom, setCameraZoom] = useState(1);
-  const [viewMode, setViewMode] = useState<"2d" | "3d" | "360">(model3d ? "3d" : "2d");
+  const [viewMode, setViewMode] = useState<"2d" | "3d" | "360">(initialMode ?? (model3d ? "3d" : "2d"));
   const [demoModelUrl, setDemoModelUrl] = useState<string>(model3d ?? DEMO_3D_MODELS[0].url);
   const [modelLoading, setModelLoading] = useState(false);
   const viewModeRef = useRef(viewMode);
   viewModeRef.current = viewMode;
   const activeModelUrl = model3d ?? demoModelUrl;
+
+  useEffect(() => {
+    if (open && initialMode) {
+      setViewMode(initialMode);
+    }
+  }, [open, initialMode]);
 
   useEffect(() => {
     const frame = new Image();
@@ -484,20 +493,32 @@ export default function VirtualTryOnDialog({
     }
   };
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
-    <div className="tryon-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section className="tryon-dialog" role="dialog" aria-modal="true" aria-labelledby="tryon-title">
-        <header className="tryon-dialog-header">
-          <div>
-            <span className="tryon-eyebrow">VIRTUAL TRY-ON</span>
-            <h2 id="tryon-title">See {title} on you.</h2>
-          </div>
-          <button className="icon-button" type="button" onClick={onClose} aria-label="Close virtual try-on">
-            <X size={21} />
-          </button>
-        </header>
+  const isImmersive = viewMode === "3d" || viewMode === "360";
+
+  return createPortal(
+    <div
+      className={isImmersive ? "tryon-backdrop tryon-backdrop--immersive" : "tryon-backdrop"}
+      onMouseDown={(event) => event.target === event.currentTarget && onClose()}
+    >
+      <section
+        className={isImmersive ? "tryon-dialog tryon-dialog--immersive" : "tryon-dialog"}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tryon-title"
+      >
+        {!isImmersive && (
+          <header className="tryon-dialog-header">
+            <div>
+              <span className="tryon-eyebrow">VIRTUAL TRY-ON</span>
+              <h2 id="tryon-title">See {title} on you.</h2>
+            </div>
+            <button className="icon-button" type="button" onClick={onClose} aria-label="Close virtual try-on">
+              <X size={21} />
+            </button>
+          </header>
+        )}
 
         <div className="tryon-preview-wrap">
           <div
@@ -537,130 +558,233 @@ export default function VirtualTryOnDialog({
             />
           </div>
           {viewMode !== "360" && status !== "running" && (
-            <div className="tryon-empty-state">
+            <div className="tryon-empty-state" style={isImmersive ? { color: "#fff" } : undefined}>
               {status === "error" ? <CameraOff size={25} /> : <Camera size={25} />}
               <p>{status === "starting" ? "Loading face tracking…" : status === "error" ? "Camera unavailable" : "Your camera preview will appear here."}</p>
             </div>
           )}
           {viewMode !== "2d" && modelLoading && (
-            <div className="tryon-empty-state" style={{ pointerEvents: "none" }}>
+            <div className="tryon-empty-state" style={{ pointerEvents: "none", color: viewMode === "360" ? undefined : "#fff" }}>
               <Box size={25} />
               <p>Loading 3D frame model…</p>
             </div>
           )}
-          <p className="tryon-live-label">
-            {viewMode === "360" ? "360° VIEW (DRAG TO ROTATE)" : status === "running" ? (viewMode === "3d" ? "3D AR LIVE" : "LIVE PREVIEW") : "CAMERA OFF"}
-          </p>
+          {!isImmersive && (
+            <p className="tryon-live-label">
+              {status === "running" ? "LIVE PREVIEW" : "CAMERA OFF"}
+            </p>
+          )}
         </div>
 
-        <div className="tryon-colour-picker" style={{ paddingTop: 12, paddingBottom: 4 }}>
-          <span>Try-on mode</span>
-          <div role="group" aria-label="Try-on mode">
-            <button
-              type="button"
-              aria-pressed={viewMode === "2d"}
-              className={viewMode === "2d" ? "is-selected" : ""}
-              onClick={() => setViewMode("2d")}
-            >
-              2D Frame
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewMode === "3d"}
-              className={viewMode === "3d" ? "is-selected" : ""}
-              onClick={() => setViewMode("3d")}
-            >
-              <Box size={13} style={{ display: "inline", marginRight: 5, verticalAlign: "-2px" }} />
-              3D AR (Beta)
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewMode === "360"}
-              className={viewMode === "360" ? "is-selected" : ""}
-              onClick={() => setViewMode("360")}
-            >
-              <Rotate3d size={13} style={{ display: "inline", marginRight: 5, verticalAlign: "-2px" }} />
-              360° View
-            </button>
-          </div>
-        </div>
-
-        {viewMode !== "2d" && !model3d && (
-          <div className="tryon-colour-picker" style={{ paddingTop: 10, paddingBottom: 4 }}>
-            <span>3D test model</span>
-            <div role="group" aria-label="Choose 3D test model">
-              {DEMO_3D_MODELS.map((demo) => (
+        {isImmersive ? (
+          <>
+            <div className="tryon-immersive-top">
+              <button
+                className="tryon-immersive-circle-btn"
+                type="button"
+                onClick={onClose}
+                aria-label="Close virtual try-on"
+              >
+                <ArrowLeft size={20} />
+              </button>
+              <span className="tryon-immersive-badge" id="tryon-title">
+                {viewMode === "360" ? "360° View · Drag to rotate" : status === "running" ? "3D AR Live" : "3D AR"}
+              </span>
+              {viewMode === "3d" && status === "running" ? (
                 <button
-                  key={demo.id}
+                  className="tryon-immersive-circle-btn"
                   type="button"
-                  aria-pressed={demoModelUrl === demo.url}
-                  className={demoModelUrl === demo.url ? "is-selected" : ""}
-                  onClick={() => setDemoModelUrl(demo.url)}
+                  onClick={() => void startCamera(cameraFacing === "user" ? "environment" : "user")}
+                  aria-label="Switch camera"
                 >
-                  {demo.label}
+                  <RefreshCw size={18} />
                 </button>
-              ))}
+              ) : (
+                <span style={{ width: 42 }} aria-hidden="true" />
+              )}
             </div>
-          </div>
-        )}
 
-        <div className="tryon-dialog-footer">
-          <p aria-live="polite">{hint}</p>
-          <div className="tryon-actions">
-            {status === "running" ? (
-              <button className="tryon-secondary-btn" type="button" onClick={() => void startCamera(cameraFacing === "user" ? "environment" : "user")}>
-                Switch camera
-              </button>
-            ) : (
-              <button className="tryon-start-btn" type="button" onClick={() => void startCamera()} disabled={status === "starting"}>
-                <Camera size={16} />
-                <span>{status === "starting" ? "Starting…" : status === "error" ? "Try again" : "Start camera"}</span>
-              </button>
+            {viewMode === "3d" && status === "running" && (
+              <label className="tryon-immersive-zoom">
+                <ZoomIn size={14} aria-hidden="true" />
+                <input
+                  type="range"
+                  min="1"
+                  max="1.8"
+                  step="0.01"
+                  value={cameraZoom}
+                  aria-label="Zoom camera preview"
+                  onChange={(event) => setCameraZoom(Number(event.currentTarget.value))}
+                />
+                <ZoomOut size={14} aria-hidden="true" />
+                <span>Zoom</span>
+              </label>
             )}
-          </div>
-        </div>
-        {status === "running" && viewMode !== "360" && (
-          <label className="tryon-size-control">
-            <span>Zoom</span>
-            <input
-              type="range"
-              min="1"
-              max="1.8"
-              step="0.01"
-              value={cameraZoom}
-              aria-label="Zoom camera preview"
-              onChange={(event) => {
-                setCameraZoom(Number(event.currentTarget.value));
-              }}
-            />
-          </label>
-        )}
-        {choices.length > 1 && (
-          <div className="tryon-colour-picker">
-            <span>Frame colour</span>
-            <div role="group" aria-label="Choose frame colour">
-              {choices.map((choice) => (
+
+            <div className="tryon-immersive-bottom">
+              {viewMode === "3d" && (
+                <div className="tryon-immersive-hint-row">
+                  <p aria-live="polite" style={{ margin: 0 }}>{hint}</p>
+                  {status !== "running" && (
+                    <button
+                      className="tryon-start-btn"
+                      type="button"
+                      onClick={() => void startCamera()}
+                      disabled={status === "starting"}
+                      style={{ flex: "0 0 auto" }}
+                    >
+                      <Camera size={15} />
+                      <span>{status === "starting" ? "Starting…" : status === "error" ? "Try again" : "Start camera"}</span>
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {!model3d && (
+                <div className="tryon-immersive-pills" role="group" aria-label="Choose 3D test model">
+                  {DEMO_3D_MODELS.map((demo) => (
+                    <button
+                      key={demo.id}
+                      type="button"
+                      aria-pressed={demoModelUrl === demo.url}
+                      className={demoModelUrl === demo.url ? "is-selected" : ""}
+                      onClick={() => setDemoModelUrl(demo.url)}
+                    >
+                      {demo.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="tryon-immersive-card">
+                <img src={image} alt="" />
+                <div>
+                  <strong>{title}</strong>
+                  <span>{price}</span>
+                </div>
+              </div>
+
+              <div className="tryon-immersive-tabs" role="group" aria-label="Try-on mode">
                 <button
-                  key={`${choice.name}-${choice.index}`}
                   type="button"
-                  aria-pressed={selectedIndex === choice.index}
-                  className={selectedIndex === choice.index ? "is-selected" : ""}
-                  onClick={() => onSelect(choice.index)}
+                  aria-pressed={false}
+                  onClick={() => setViewMode("2d")}
                 >
-                  {choice.name}
+                  <Camera size={17} />
+                  <span>2D Frame</span>
                 </button>
-              ))}
+                <button
+                  type="button"
+                  aria-pressed={viewMode === "360"}
+                  className={viewMode === "360" ? "is-selected" : ""}
+                  onClick={() => setViewMode("360")}
+                >
+                  <Rotate3d size={17} />
+                  <span>360° view</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={viewMode === "3d"}
+                  className={viewMode === "3d" ? "is-selected" : ""}
+                  onClick={() => setViewMode("3d")}
+                >
+                  <Box size={17} />
+                  <span>AR Try on</span>
+                </button>
+              </div>
             </div>
-          </div>
+          </>
+        ) : (
+          <>
+            <div className="tryon-colour-picker" style={{ paddingTop: 12, paddingBottom: 4 }}>
+              <span>Try-on mode</span>
+              <div role="group" aria-label="Try-on mode">
+                <button
+                  type="button"
+                  aria-pressed={false}
+                  onClick={() => setViewMode("2d")}
+                >
+                  2D Frame
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={false}
+                  onClick={() => setViewMode("3d")}
+                >
+                  <Box size={13} style={{ display: "inline", marginRight: 5, verticalAlign: "-2px" }} />
+                  3D AR (Beta)
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={false}
+                  onClick={() => setViewMode("360")}
+                >
+                  <Rotate3d size={13} style={{ display: "inline", marginRight: 5, verticalAlign: "-2px" }} />
+                  360° View
+                </button>
+              </div>
+            </div>
+
+            <div className="tryon-dialog-footer">
+              <p aria-live="polite">{hint}</p>
+              <div className="tryon-actions">
+                {status === "running" ? (
+                  <button className="tryon-secondary-btn" type="button" onClick={() => void startCamera(cameraFacing === "user" ? "environment" : "user")}>
+                    Switch camera
+                  </button>
+                ) : (
+                  <button className="tryon-start-btn" type="button" onClick={() => void startCamera()} disabled={status === "starting"}>
+                    <Camera size={16} />
+                    <span>{status === "starting" ? "Starting…" : status === "error" ? "Try again" : "Start camera"}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+            {status === "running" && (
+              <label className="tryon-size-control">
+                <span>Zoom</span>
+                <input
+                  type="range"
+                  min="1"
+                  max="1.8"
+                  step="0.01"
+                  value={cameraZoom}
+                  aria-label="Zoom camera preview"
+                  onChange={(event) => {
+                    setCameraZoom(Number(event.currentTarget.value));
+                  }}
+                />
+              </label>
+            )}
+            {choices.length > 1 && (
+              <div className="tryon-colour-picker">
+                <span>Frame colour</span>
+                <div role="group" aria-label="Choose frame colour">
+                  {choices.map((choice) => (
+                    <button
+                      key={`${choice.name}-${choice.index}`}
+                      type="button"
+                      aria-pressed={selectedIndex === choice.index}
+                      className={selectedIndex === choice.index ? "is-selected" : ""}
+                      onClick={() => onSelect(choice.index)}
+                    >
+                      {choice.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="tryon-product-card">
+              <img src={image} alt="" />
+              <div>
+                <strong>{title}</strong>
+                <span>{price}</span>
+              </div>
+            </div>
+          </>
         )}
-        <div className="tryon-product-card">
-          <img src={image} alt="" />
-          <div>
-            <strong>{title}</strong>
-            <span>{price}</span>
-          </div>
-        </div>
       </section>
-    </div>
+    </div>,
+    document.body,
   );
 }

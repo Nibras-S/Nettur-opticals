@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Heart, Menu, X, Phone, Search, ShoppingBag, ChevronDown } from "lucide-react";
+import { ArrowLeft, Heart, Menu, X, Phone, Search, ShoppingBag, ChevronDown } from "lucide-react";
 import { navigation, site } from "@/data/site";
 import { megaMenus, type MegaMenuKey } from "@/data/mega-menus";
 import { products } from "@/data/products";
@@ -29,6 +29,8 @@ export function Logo({ footer = false, light = false }: { footer?: boolean; ligh
 }
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
+  const isProductDetail = pathname.startsWith("/products/") && pathname !== "/products/";
   const { totalCount, openCart, wishlist, openWishlist } = useCart();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -181,7 +183,29 @@ export default function Header() {
       onMouseLeave={() => setActiveMenu(null)}
     >
       <div className="header-inner">
-        <Logo light={(pathname === "/" && !scrolled) || Boolean(activeMenu)} />
+        {isProductDetail ? (
+          <>
+            <button
+              type="button"
+              className="header-pdp-back"
+              aria-label="Go back"
+              onClick={() => {
+                if (typeof window !== "undefined" && window.history.length > 1) {
+                  router.back();
+                } else {
+                  router.push("/products");
+                }
+              }}
+            >
+              <ArrowLeft size={21} strokeWidth={1.9} />
+            </button>
+            <span className="header-pdp-logo">
+              <Logo light={(pathname === "/" && !scrolled) || Boolean(activeMenu)} />
+            </span>
+          </>
+        ) : (
+          <Logo light={(pathname === "/" && !scrolled) || Boolean(activeMenu)} />
+        )}
         <nav ref={desktopNav} aria-label="Main navigation" className="desktop-nav">
           {navigation.slice(1, -1).map(([name, href]) => {
             const key = menuKeyForHref(href);
