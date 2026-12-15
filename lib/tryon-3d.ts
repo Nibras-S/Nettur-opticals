@@ -113,8 +113,8 @@ export function createTryOn3D(canvas: HTMLCanvasElement): TryOn3DHandle {
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.enablePan = false;
-  controls.minDistance = 0.9;
-  controls.maxDistance = 3.2;
+  controls.minDistance = 1.0;
+  controls.maxDistance = 5.5;
   controls.enabled = false;
 
   const loader = new GLTFLoader();
@@ -167,7 +167,10 @@ export function createTryOn3D(canvas: HTMLCanvasElement): TryOn3DHandle {
       camera.fov = 38;
       camera.near = 0.05;
       camera.far = 100;
-      camera.position.set(0.75, 0.25, 1.75);
+      const dist = camera.aspect < 1
+        ? Math.min(4.8, 1.95 / Math.max(camera.aspect, 0.42))
+        : 1.95;
+      camera.position.set(dist * 0.36, dist * 0.14, dist * 0.92);
       controls.target.set(0, 0, -0.15);
       controls.enabled = true;
       controls.update();
