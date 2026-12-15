@@ -24,23 +24,47 @@ type FaceLandmarksRuntime = {
   ) => Promise<FaceLandmarkerInstance>;
 };
 
-const TFJS_ASSETS = [
+const TFJS_CORE_ASSETS = [
   "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js",
   "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js",
-  "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js",
-  "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js",
   "https://cdn.jsdelivr.net/npm/@tensorflow-models/face-detection@1.0.3/dist/face-detection.min.js",
   "https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@1.0.6/dist/face-landmarks-detection.min.js",
 ];
+const TFJS_BACKEND_ASSETS = {
+  webgl: "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js",
+  wasm: "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js",
+} as const;
 const TFJS_WASM_PATH = "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/";
 
 declare global {
   interface Window {
     tf?: TensorFlowRuntime;
     faceLandmarksDetection?: FaceLandmarksRuntime;
-    __netturTfjsFastAssets?: Promise<void>;
+    __netturLoadedScripts?: Map<string, Promise<void>>;
     __netturFaceLandmarkerFast?: Promise<FaceLandmarkerInstance>;
   }
+}
+
+function loadExternalScript(src: string): Promise<void> {
+  if (!window.__netturLoadedScripts) {
+    window.__netturLoadedScripts = new Map();
+  }
+  const existing = window.__netturLoadedScripts.get(src);
+  if (existing) return existing;
+
+  const pending = new Promise<void>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false;
+    script.onload = () => resolve();
+    script.onerror = () => {
+      window.__netturLoadedScripts?.delete(src);
+      reject(new Error("Could not load the face tracking library. Check your internet connection and try again."));
+    };
+    document.head.appendChild(script);
+  });
+  window.__netturLoadedScripts.set(src, pending);
+  return pending;
 }
 
 function isAppleMobileBrowser(): boolean {
@@ -52,31 +76,21 @@ async function createFaceLandmarker(forceWasm = false): Promise<FaceLandmarkerIn
   if (!forceWasm && window.__netturFaceLandmarkerFast) return window.__netturFaceLandmarkerFast;
   if (forceWasm) window.__netturFaceLandmarkerFast = undefined;
 
+  const backends: ReadonlyArray<"webgl" | "wasm"> =
+    forceWasm || isAppleMobileBrowser() ? ["wasm", "webgl"] : ["webgl", "wasm"];
+
   const pendingLandmarker = (async () => {
-    if (!window.__netturTfjsFastAssets) {
-      window.__netturTfjsFastAssets = Promise.all(
-        TFJS_ASSETS.map(
-          (src) =>
-            new Promise<void>((resolve, reject) => {
-            const script = document.createElement("script");
-            script.src = src;
-            script.async = false;
-            script.onload = () => resolve();
-            script.onerror = () => reject(new Error("Could not load the face tracking library. Check your internet connection and try again."));
-            document.head.appendChild(script);
-            }),
-        ),
-      ).then(() => undefined);
-    }
-    await window.__netturTfjsFastAssets;
+    await Promise.all([
+      ...TFJS_CORE_ASSETS.map(loadExternalScript),
+      loadExternalScript(TFJS_BACKEND_ASSETS[backends[0]]),
+    ]);
     if (!window.tf || !window.faceLandmarksDetection) {
       throw new Error("The face tracking library did not initialize. Reload the page and try again.");
     }
-    const backends: ReadonlyArray<"webgl" | "wasm"> =
-      forceWasm || isAppleMobileBrowser() ? ["wasm", "webgl"] : ["webgl", "wasm"];
     let lastBackendError: unknown;
     for (const backend of backends) {
       try {
+        await loadExternalScript(TFJS_BACKEND_ASSETS[backend]);
         if (backend === "wasm") {
           if (!window.tf.wasm) throw new Error("The WASM backend did not initialize.");
           window.tf.wasm.setWasmPaths(TFJS_WASM_PATH);
@@ -84,10 +98,15 @@ async function createFaceLandmarker(forceWasm = false): Promise<FaceLandmarkerIn
         const backendReady = await window.tf.setBackend(backend);
         if (!backendReady) throw new Error(`${backend.toUpperCase()} face tracking is unavailable.`);
         await window.tf.ready();
-        return await window.faceLandmarksDetection.createDetector(
+        const detector = await window.faceLandmarksDetection.createDetector(
           window.faceLandmarksDetection.SupportedModels.MediaPipeFaceMesh,
           { runtime: "tfjs", maxFaces: 1, refineLandmarks: false },
         );
+        const warmupCanvas = document.createElement("canvas");
+        warmupCanvas.width = 128;
+        warmupCanvas.height = 128;
+        await detector.estimateFaces(warmupCanvas, { flipHorizontal: false }).catch(() => undefined);
+        return detector;
       } catch (error) {
         lastBackendError = error;
       }
@@ -100,7 +119,6 @@ async function createFaceLandmarker(forceWasm = false): Promise<FaceLandmarkerIn
     return await pendingLandmarker;
   } catch (error) {
     window.__netturFaceLandmarkerFast = undefined;
-    window.__netturTfjsFastAssets = undefined;
     throw error;
   }
 }
@@ -159,6 +177,11 @@ export default function VirtualTryOnDialog({
       frameRef.current = null;
     };
   }, [image]);
+
+  useEffect(() => {
+    if (!open) return;
+    void createFaceLandmarker().catch(() => undefined);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -294,7 +317,7 @@ export default function VirtualTryOnDialog({
           try {
             // Draw the video frame to an offscreen 2D canvas first: iOS WebKit's WebGL
             // texImage2D(HTMLVideoElement) can return blank frames, and downscaling speeds up inference.
-            const maxInferenceDim = 480;
+            const maxInferenceDim = 360;
             const scale = Math.min(1, maxInferenceDim / Math.max(width, height));
             const infWidth = Math.max(1, Math.round(width * scale));
             const infHeight = Math.max(1, Math.round(height * scale));
