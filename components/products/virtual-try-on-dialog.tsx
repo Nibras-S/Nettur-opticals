@@ -280,13 +280,20 @@ export default function VirtualTryOnDialog({
           try {
             const faces = await currentTracker.estimateFaces(currentVideo, { flipHorizontal: false });
             if (trackerRef.current !== currentTracker || !streamRef.current) return;
-            const landmarks = faces[0]?.keypoints;
+            const face = faces[0];
+            const landmarks = face?.keypoints;
             const left = landmarks?.[33];
             const right = landmarks?.[263];
             const frame = frameRef.current;
-            if (!left || !right || !frame?.complete || !frame.naturalWidth) {
+            if (!face) {
               smoothedRef.current = null;
-              setHint("Center your face in the camera to see the frame preview.");
+              setHint("Face tracker is ready, but it can’t see a face yet. Face the camera and keep your eyes visible.");
+            } else if (!left || !right) {
+              smoothedRef.current = null;
+              setHint("Face found, but eye points are missing. Look toward the camera and try again.");
+            } else if (!frame?.complete || !frame.naturalWidth) {
+              smoothedRef.current = null;
+              setHint("Face found, but this frame image did not load. Choose another frame colour or reload the page.");
             } else {
               const leftX = left.x;
               const leftY = left.y;
