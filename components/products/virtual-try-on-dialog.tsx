@@ -3,45 +3,72 @@
 import { useEffect, useRef, useState } from "react";
 import { Camera, CameraOff, X } from "lucide-react";
 
-type FaceMeshInstance = {
-  setOptions: (options: Record<string, unknown>) => void;
-  onResults: (callback: (results: FaceMeshResults) => void) => void;
-  send: (input: { image: HTMLVideoElement }) => Promise<void>;
+type FaceLandmark = { x: number; y: number; z: number };
+
+type FaceLandmarkerResult = {
+  faceLandmarks: FaceLandmark[][];
+};
+
+type FaceLandmarkerInstance = {
+  detectForVideo: (video: HTMLVideoElement, timestampMs: number) => FaceLandmarkerResult;
   close: () => void;
 };
 
-type FaceMeshResults = {
-  multiFaceLandmarks?: Array<Array<{ x: number; y: number }>>;
+type TasksVisionModule = {
+  FilesetResolver: {
+    forVisionTasks: (wasmPath: string) => Promise<unknown>;
+  };
+  FaceLandmarker: {
+    createFromOptions: (
+      vision: unknown,
+      options: Record<string, unknown>,
+    ) => Promise<FaceLandmarkerInstance>;
+  };
 };
 
-const FACE_MESH_CDN = "https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/";
-
-declare global {
-  interface Window {
-    FaceMesh?: new (options: {
-      locateFile: (file: string) => string;
-    }) => FaceMeshInstance;
-    __netturFaceMeshScript?: Promise<void>;
+function closeFaceLandmarker(landmarker: FaceLandmarkerInstance | null) {
+  if (!landmarker) return;
+  try {
+    landmarker.close();
+  } catch {
+    // Native cleanup can throw after inference fails; the camera is stopped separately.
   }
 }
 
-function loadFaceMesh(): Promise<void> {
-  if (window.FaceMesh) return Promise.resolve();
-  if (window.__netturFaceMeshScript) return window.__netturFaceMeshScript;
+const TASKS_VISION_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/vision_bundle.mjs";
+const TASKS_VISION_WASM = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm";
+const FACE_LANDMARKER_MODEL =
+  "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
 
-  const pendingScript = new Promise<void>((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = `${FACE_MESH_CDN}face_mesh.js`;
-    script.async = true;
-    script.onload = () => (window.FaceMesh ? resolve() : reject(new Error("Face tracker did not load.")));
-    script.onerror = () => reject(new Error("Face tracker could not be downloaded."));
-    document.head.appendChild(script);
-  });
-  window.__netturFaceMeshScript = pendingScript;
+declare global {
+  interface Window {
+    __netturTasksVisionModule?: Promise<TasksVisionModule>;
+  }
+}
 
-  return pendingScript.catch((error: unknown) => {
-    window.__netturFaceMeshScript = undefined;
+async function createFaceLandmarker(): Promise<FaceLandmarkerInstance> {
+  if (!window.__netturTasksVisionModule) {
+    const pendingModule = import(/* webpackIgnore: true */ TASKS_VISION_URL).then(
+      (module) => module as unknown as TasksVisionModule,
+    );
+    window.__netturTasksVisionModule = pendingModule;
+  }
+
+  const modulePromise = window.__netturTasksVisionModule;
+  let tasksVision: TasksVisionModule;
+  try {
+    tasksVision = await modulePromise;
+  } catch (error) {
+    window.__netturTasksVisionModule = undefined;
     throw error;
+  }
+
+  const vision = await tasksVision.FilesetResolver.forVisionTasks(TASKS_VISION_WASM);
+  return tasksVision.FaceLandmarker.createFromOptions(vision, {
+    baseOptions: { modelAssetPath: FACE_LANDMARKER_MODEL, delegate: "CPU" },
+    runningMode: "VIDEO",
+    numFaces: 1,
+    outputFaceBlendshapes: false,
   });
 }
 
@@ -67,10 +94,10 @@ export default function VirtualTryOnDialog({
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  const trackerRef = useRef<FaceMeshInstance | null>(null);
+  const trackerRef = useRef<FaceLandmarkerInstance | null>(null);
   const animationRef = useRef<number | null>(null);
-  const inFlightRef = useRef(false);
   const lastVideoTimeRef = useRef(-1);
+  const lastInferenceTimeRef = useRef(0);
   const smoothedRef = useRef<{ x: number; y: number; width: number; angle: number } | null>(null);
   const frameRef = useRef<HTMLImageElement | null>(null);
   const openRef = useRef(open);
@@ -111,11 +138,10 @@ export default function VirtualTryOnDialog({
     return () => {
       if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
       animationRef.current = null;
-      trackerRef.current?.close();
+      closeFaceLandmarker(trackerRef.current);
       trackerRef.current = null;
       streamRef.current?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
-      inFlightRef.current = false;
       const video = videoRef.current;
       if (video) video.srcObject = null;
       const canvas = canvasRef.current;
@@ -133,9 +159,8 @@ export default function VirtualTryOnDialog({
     animationRef.current = null;
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
-    trackerRef.current?.close();
+    closeFaceLandmarker(trackerRef.current);
     trackerRef.current = null;
-    inFlightRef.current = false;
     if (videoRef.current) videoRef.current.srcObject = null;
     const canvas = canvasRef.current;
     if (canvas) canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
@@ -145,7 +170,6 @@ export default function VirtualTryOnDialog({
         throw new Error("Camera access requires a supported browser and a secure HTTPS connection.");
       }
 
-      await loadFaceMesh();
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
         video: { facingMode: { ideal: facing }, width: { ideal: 960 }, height: { ideal: 720 } },
@@ -156,8 +180,7 @@ export default function VirtualTryOnDialog({
         return;
       }
 
-      const FaceMeshConstructor = window.FaceMesh;
-      if (!FaceMeshConstructor || !videoRef.current || !canvasRef.current) {
+      if (!videoRef.current || !canvasRef.current) {
         stream.getTracks().forEach((track) => track.stop());
         throw new Error("This browser could not start the face tracker.");
       }
@@ -174,96 +197,109 @@ export default function VirtualTryOnDialog({
         return;
       }
 
-      const tracker = new FaceMeshConstructor({
-        locateFile: (file) => `${FACE_MESH_CDN}${file}`,
-      });
-      tracker.setOptions({
-        maxNumFaces: 1,
-        refineLandmarks: true,
-        minDetectionConfidence: 0.65,
-        minTrackingConfidence: 0.65,
-      });
-      tracker.onResults((results) => {
-        const canvas = canvasRef.current;
-        const currentVideo = videoRef.current;
-        if (!canvas || !currentVideo) return;
+      let tracker: FaceLandmarkerInstance;
+      try {
+        tracker = await createFaceLandmarker();
+      } catch (error) {
+        stream.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+        video.srcObject = null;
+        throw error;
+      }
+      if (!openRef.current) {
+        closeFaceLandmarker(tracker);
+        stream.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+        video.srcObject = null;
+        return;
+      }
 
-        const width = currentVideo.videoWidth;
-        const height = currentVideo.videoHeight;
-        if (!width || !height) return;
-        if (canvas.width !== width || canvas.height !== height) {
-          canvas.width = width;
-          canvas.height = height;
-        }
-
-        const context = canvas.getContext("2d");
-        if (!context) return;
-        context.clearRect(0, 0, width, height);
-
-        const landmarks = results.multiFaceLandmarks?.[0];
-        const left = landmarks?.[33];
-        const right = landmarks?.[263];
-        const frame = frameRef.current;
-        if (!left || !right || !frame?.complete || !frame.naturalWidth) {
-          smoothedRef.current = null;
-          setHint("Center your face in the camera to see the frame preview.");
-          return;
-        }
-
-        const leftX = left.x * width;
-        const leftY = left.y * height;
-        const rightX = right.x * width;
-        const rightY = right.y * height;
-        const eyeDistance = Math.hypot(rightX - leftX, rightY - leftY);
-        const target = {
-          x: (leftX + rightX) / 2,
-          y: (leftY + rightY) / 2,
-          width: eyeDistance * 2.05,
-          angle: Math.atan2(rightY - leftY, rightX - leftX),
-        };
-        const previous = smoothedRef.current;
-        const smoothing = 0.38;
-        const current = previous
-          ? {
-              x: previous.x + (target.x - previous.x) * smoothing,
-              y: previous.y + (target.y - previous.y) * smoothing,
-              width: previous.width + (target.width - previous.width) * smoothing,
-              angle: previous.angle + (target.angle - previous.angle) * smoothing,
-            }
-          : target;
-        smoothedRef.current = current;
-
-        const frameHeight = current.width * (frame.naturalHeight / frame.naturalWidth);
-        context.save();
-        context.translate(current.x, current.y - frameHeight * 0.05);
-        context.rotate(current.angle);
-        context.drawImage(frame, -current.width / 2, -frameHeight / 2, current.width, frameHeight);
-        context.restore();
-        setHint("Move your head gently to preview the frame. This is a style preview, not a fit measurement.");
-      });
       trackerRef.current = tracker;
-      inFlightRef.current = false;
       lastVideoTimeRef.current = -1;
+      lastInferenceTimeRef.current = 0;
       setStatus("running");
       setHint("Center your face in the camera to see the frame preview.");
 
-      const render = async () => {
+      const render = () => {
         const currentVideo = videoRef.current;
         const currentTracker = trackerRef.current;
         if (!currentVideo || !currentTracker || !streamRef.current) return;
+
+        const canvas = canvasRef.current;
+        const width = currentVideo.videoWidth;
+        const height = currentVideo.videoHeight;
+        const now = performance.now();
         if (
+          canvas &&
           currentVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
           currentVideo.currentTime !== lastVideoTimeRef.current &&
-          !inFlightRef.current
+          now - lastInferenceTimeRef.current >= 67
         ) {
           lastVideoTimeRef.current = currentVideo.currentTime;
-          inFlightRef.current = true;
+          lastInferenceTimeRef.current = now;
+          if (!width || !height) {
+            animationRef.current = requestAnimationFrame(render);
+            return;
+          }
+          if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+          }
+
+          const context = canvas.getContext("2d");
+          if (!context) return;
+          context.clearRect(0, 0, width, height);
+
           try {
-            await currentTracker.send({ image: currentVideo });
-          } catch {
-            setHint("Face tracking paused. Try closing and reopening the camera.");
-          } finally {
-            inFlightRef.current = false;
+            const landmarks = currentTracker.detectForVideo(currentVideo, now).faceLandmarks[0];
+            const left = landmarks?.[33];
+            const right = landmarks?.[263];
+            const frame = frameRef.current;
+            if (!left || !right || !frame?.complete || !frame.naturalWidth) {
+              smoothedRef.current = null;
+              setHint("Center your face in the camera to see the frame preview.");
+            } else {
+              const leftX = left.x * width;
+              const leftY = left.y * height;
+              const rightX = right.x * width;
+              const rightY = right.y * height;
+              const eyeDistance = Math.hypot(rightX - leftX, rightY - leftY);
+              const target = {
+                x: (leftX + rightX) / 2,
+                y: (leftY + rightY) / 2,
+                width: eyeDistance * 2.05,
+                angle: Math.atan2(rightY - leftY, rightX - leftX),
+              };
+              const previous = smoothedRef.current;
+              const smoothing = 0.38;
+              const current = previous
+                ? {
+                    x: previous.x + (target.x - previous.x) * smoothing,
+                    y: previous.y + (target.y - previous.y) * smoothing,
+                    width: previous.width + (target.width - previous.width) * smoothing,
+                    angle: previous.angle + (target.angle - previous.angle) * smoothing,
+                  }
+                : target;
+              smoothedRef.current = current;
+
+              const frameHeight = current.width * (frame.naturalHeight / frame.naturalWidth);
+              context.save();
+              context.translate(current.x, current.y - frameHeight * 0.05);
+              context.rotate(current.angle);
+              context.drawImage(frame, -current.width / 2, -frameHeight / 2, current.width, frameHeight);
+              context.restore();
+              setHint("Move your head gently to preview the frame. This is a style preview, not a fit measurement.");
+            }
+          } catch (error) {
+            setStatus("error");
+            setHint(error instanceof Error ? error.message : "Face tracking stopped. Close and reopen try-on.");
+            trackerRef.current = null;
+            closeFaceLandmarker(currentTracker);
+            streamRef.current?.getTracks().forEach((track) => track.stop());
+            streamRef.current = null;
+            currentVideo.srcObject = null;
+            context.clearRect(0, 0, width, height);
+            return;
           }
         }
         if (streamRef.current) animationRef.current = requestAnimationFrame(render);
@@ -272,8 +308,9 @@ export default function VirtualTryOnDialog({
     } catch (error) {
       streamRef.current?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
-      trackerRef.current?.close();
+      closeFaceLandmarker(trackerRef.current);
       trackerRef.current = null;
+      if (videoRef.current) videoRef.current.srcObject = null;
       setStatus("error");
       setHint(error instanceof Error ? error.message : "Could not start the camera. Check camera permission and try again.");
     }

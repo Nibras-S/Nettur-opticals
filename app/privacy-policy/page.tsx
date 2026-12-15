@@ -63,11 +63,12 @@ export default function Privacy() {
           If you choose to start virtual try-on, your browser asks for camera
           access. The live camera image is processed on your device to position
           a frame preview. This website does not upload or store the camera
-          image. The face-tracking script and model are loaded from jsDelivr;
-          that service may receive standard connection information such as your
-          IP address and browser details. You can deny or revoke camera access
-          in your browser at any time. The preview is for style only and does
-          not measure fit or assess prescription suitability.
+          image. The face-tracking runtime is loaded from jsDelivr and its
+          model from Google Cloud Storage; those services may receive standard
+          connection information such as your IP address and browser details.
+          You can deny or revoke camera access in your browser at any time. The
+          preview is for style only and does not measure fit or assess
+          prescription suitability.
         </p>
         <h2>Cookies and marketing</h2>
         <p>
