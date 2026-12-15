@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Camera, CameraOff, X } from "lucide-react";
+import { Box, Camera, CameraOff, Rotate3d, X } from "lucide-react";
+import { createTryOn3D, type TryOn3DHandle } from "@/lib/tryon-3d";
 
 type FaceLandmark = { x: number; y: number; z?: number };
 type DetectedFace = { keypoints: FaceLandmark[] };
@@ -123,11 +124,17 @@ async function createFaceLandmarker(forceWasm = false): Promise<FaceLandmarkerIn
   }
 }
 
+const DEMO_3D_MODELS = [
+  { id: "glasses-04", label: "3D Frame A", url: "/models/demo/glasses-04/scene.gltf" },
+  { id: "glasses-07", label: "3D Frame B", url: "/models/demo/glasses-07/scene.gltf" },
+] as const;
+
 type Props = {
   open: boolean;
   title: string;
   price: string;
   image: string;
+  model3d?: string;
   choices: Array<{ index: number; name: string; image: string }>;
   selectedIndex: number;
   onSelect: (index: number) => void;
@@ -139,6 +146,7 @@ export default function VirtualTryOnDialog({
   title,
   price,
   image,
+  model3d,
   choices,
   selectedIndex,
   onSelect,
@@ -146,6 +154,8 @@ export default function VirtualTryOnDialog({
 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const threeCanvasRef = useRef<HTMLCanvasElement>(null);
+  const tryOn3DRef = useRef<TryOn3DHandle | null>(null);
   const inferenceCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const trackerRef = useRef<FaceLandmarkerInstance | null>(null);
@@ -163,6 +173,12 @@ export default function VirtualTryOnDialog({
   const [hint, setHint] = useState("Your camera stays on this device. The preview is for style only.");
   const [cameraFacing, setCameraFacing] = useState<"user" | "environment">("user");
   const [frameScale, setFrameScale] = useState(1);
+  const [viewMode, setViewMode] = useState<"2d" | "3d" | "360">(model3d ? "3d" : "2d");
+  const [demoModelUrl, setDemoModelUrl] = useState<string>(model3d ?? DEMO_3D_MODELS[0].url);
+  const [modelLoading, setModelLoading] = useState(false);
+  const viewModeRef = useRef(viewMode);
+  viewModeRef.current = viewMode;
+  const activeModelUrl = model3d ?? demoModelUrl;
 
   useEffect(() => {
     const frame = new Image();
@@ -209,10 +225,54 @@ export default function VirtualTryOnDialog({
       if (video) video.srcObject = null;
       const canvas = canvasRef.current;
       if (canvas) canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+      tryOn3DRef.current?.dispose();
+      tryOn3DRef.current = null;
       smoothedRef.current = null;
       setStatus("idle");
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!open || viewMode === "2d") {
+      tryOn3DRef.current?.clearPose();
+      return;
+    }
+    const threeCanvas = threeCanvasRef.current;
+    if (!threeCanvas) return;
+    if (!tryOn3DRef.current) {
+      tryOn3DRef.current = createTryOn3D(threeCanvas);
+    }
+    const handle = tryOn3DRef.current;
+    handle.setMode(viewMode === "360" ? "360" : "ar");
+
+    let cancelled = false;
+    setModelLoading(true);
+    void handle
+      .loadModel(activeModelUrl)
+      .then(() => {
+        if (!cancelled) setModelLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setModelLoading(false);
+          setHint("Could not load the 3D frame model. Try 2D mode or reload.");
+        }
+      });
+
+    let raf360: number | null = null;
+    if (viewMode === "360") {
+      const tick360 = () => {
+        handle.render360Frame();
+        raf360 = requestAnimationFrame(tick360);
+      };
+      raf360 = requestAnimationFrame(tick360);
+    }
+
+    return () => {
+      cancelled = true;
+      if (raf360 !== null) cancelAnimationFrame(raf360);
+    };
+  }, [open, viewMode, activeModelUrl]);
 
   const startCamera = async (facing: "user" | "environment" = cameraFacing) => {
     setStatus("starting");
@@ -309,6 +369,9 @@ export default function VirtualTryOnDialog({
           if (canvas.width !== width || canvas.height !== height) {
             canvas.width = width;
             canvas.height = height;
+            if (viewModeRef.current === "3d") {
+              tryOn3DRef.current?.resize(width, height);
+            }
           }
 
           const context = canvas.getContext("2d");
@@ -344,10 +407,24 @@ export default function VirtualTryOnDialog({
             const frame = frameRef.current;
             if (!face) {
               smoothedRef.current = null;
+              tryOn3DRef.current?.clearPose();
               setHint("We can’t see your face clearly yet. Move a little closer, face the camera, and use brighter light so your eyes are visible.");
             } else if (!left || !right) {
               smoothedRef.current = null;
+              tryOn3DRef.current?.clearPose();
               setHint("Face found, but eye points are missing. Look toward the camera and try again.");
+            } else if (viewModeRef.current === "3d") {
+              const scaleX = width / infWidth;
+              const scaleY = height / infHeight;
+              const scaledLandmarks = (landmarks ?? []).map((pt) => ({
+                x: pt.x * scaleX,
+                y: pt.y * scaleY,
+                z: (pt.z ?? 0) * scaleX,
+              }));
+              tryOn3DRef.current?.updatePose(scaledLandmarks, width, height, frameScaleRef.current);
+              setHint("Turn your head left or right to test 3D AR with temple occlusion.");
+            } else if (viewModeRef.current === "360") {
+              tryOn3DRef.current?.clearPose();
             } else if (!frame?.complete || !frame.naturalWidth) {
               smoothedRef.current = null;
               setHint("Face found, but this frame image did not load. Choose another frame colour or reload the page.");
@@ -425,16 +502,99 @@ export default function VirtualTryOnDialog({
         </header>
 
         <div className="tryon-preview-wrap">
-          <video ref={videoRef} className="tryon-video" autoPlay playsInline muted aria-label="Camera preview" />
-          <canvas ref={canvasRef} className="tryon-overlay" aria-hidden="true" />
-          {status !== "running" && (
+          <video
+            ref={videoRef}
+            className="tryon-video"
+            autoPlay
+            playsInline
+            muted
+            aria-label="Camera preview"
+            style={{ opacity: viewMode === "360" ? 0 : 1 }}
+          />
+          <canvas
+            ref={canvasRef}
+            className="tryon-overlay"
+            aria-hidden="true"
+            style={{ display: viewMode === "2d" ? "block" : "none" }}
+          />
+          <canvas
+            ref={threeCanvasRef}
+            className="tryon-overlay"
+            aria-hidden={viewMode === "2d"}
+            style={{
+              display: viewMode === "2d" ? "none" : "block",
+              transform: viewMode === "360" ? "none" : undefined,
+              pointerEvents: viewMode === "360" ? "auto" : "none",
+              background: viewMode === "360" ? "radial-gradient(ellipse at 50% 42%, #faf8f3, #e4e1d8 78%)" : undefined,
+            }}
+          />
+          {viewMode !== "360" && status !== "running" && (
             <div className="tryon-empty-state">
               {status === "error" ? <CameraOff size={25} /> : <Camera size={25} />}
               <p>{status === "starting" ? "Loading face tracking…" : status === "error" ? "Camera unavailable" : "Your camera preview will appear here."}</p>
             </div>
           )}
-          <p className="tryon-live-label">{status === "running" ? "LIVE PREVIEW" : "CAMERA OFF"}</p>
+          {viewMode !== "2d" && modelLoading && (
+            <div className="tryon-empty-state" style={{ pointerEvents: "none" }}>
+              <Box size={25} />
+              <p>Loading 3D frame model…</p>
+            </div>
+          )}
+          <p className="tryon-live-label">
+            {viewMode === "360" ? "360° VIEW (DRAG TO ROTATE)" : status === "running" ? (viewMode === "3d" ? "3D AR LIVE" : "LIVE PREVIEW") : "CAMERA OFF"}
+          </p>
         </div>
+
+        <div className="tryon-colour-picker" style={{ paddingTop: 12, paddingBottom: 4 }}>
+          <span>Try-on mode</span>
+          <div role="group" aria-label="Try-on mode">
+            <button
+              type="button"
+              aria-pressed={viewMode === "2d"}
+              className={viewMode === "2d" ? "is-selected" : ""}
+              onClick={() => setViewMode("2d")}
+            >
+              2D Frame
+            </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === "3d"}
+              className={viewMode === "3d" ? "is-selected" : ""}
+              onClick={() => setViewMode("3d")}
+            >
+              <Box size={13} style={{ display: "inline", marginRight: 5, verticalAlign: "-2px" }} />
+              3D AR (Beta)
+            </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === "360"}
+              className={viewMode === "360" ? "is-selected" : ""}
+              onClick={() => setViewMode("360")}
+            >
+              <Rotate3d size={13} style={{ display: "inline", marginRight: 5, verticalAlign: "-2px" }} />
+              360° View
+            </button>
+          </div>
+        </div>
+
+        {viewMode !== "2d" && !model3d && (
+          <div className="tryon-colour-picker" style={{ paddingTop: 10, paddingBottom: 4 }}>
+            <span>3D test model</span>
+            <div role="group" aria-label="Choose 3D test model">
+              {DEMO_3D_MODELS.map((demo) => (
+                <button
+                  key={demo.id}
+                  type="button"
+                  aria-pressed={demoModelUrl === demo.url}
+                  className={demoModelUrl === demo.url ? "is-selected" : ""}
+                  onClick={() => setDemoModelUrl(demo.url)}
+                >
+                  {demo.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="tryon-dialog-footer">
           <p aria-live="polite">{hint}</p>
