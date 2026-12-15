@@ -287,7 +287,7 @@ export default function VirtualTryOnDialog({
             const frame = frameRef.current;
             if (!face) {
               smoothedRef.current = null;
-              setHint("Face tracker is ready, but it can’t see a face yet. Face the camera and keep your eyes visible.");
+              setHint("We can’t see your face clearly yet. Move a little closer, face the camera, and use brighter light so your eyes are visible.");
             } else if (!left || !right) {
               smoothedRef.current = null;
               setHint("Face found, but eye points are missing. Look toward the camera and try again.");
