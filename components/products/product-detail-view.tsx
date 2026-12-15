@@ -104,7 +104,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
                 onClick={() => setZoomOpen(true)}
               >
                 <Expand size={15} strokeWidth={1.6} />
-                <span>Photos</span>
+                <span>More views</span>
               </button>
               <button
                 type="button"
@@ -113,7 +113,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
                 onClick={() => setShowAltAngle((prev) => !prev)}
               >
                 <RotateCw size={15} strokeWidth={1.6} />
-                <span>More views</span>
+                <span>360° view</span>
               </button>
               {tryOnImage && (
                 <button

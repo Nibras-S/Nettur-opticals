@@ -9,8 +9,9 @@ type FaceLandmarkerInstance = {
   estimateFaces: (video: HTMLVideoElement, config: { flipHorizontal: boolean }) => Promise<DetectedFace[]>;
 };
 type TensorFlowRuntime = {
-  setBackend: (backend: "cpu") => Promise<boolean>;
+  setBackend: (backend: "webgl" | "wasm") => Promise<boolean>;
   ready: () => Promise<void>;
+  wasm?: { setWasmPaths: (path: string) => void };
 };
 type FaceLandmarksRuntime = {
   SupportedModels: { MediaPipeFaceMesh: unknown };
@@ -23,56 +24,72 @@ type FaceLandmarksRuntime = {
 const TFJS_ASSETS = [
   "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js",
   "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js",
-  "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-cpu@4.22.0/dist/tf-backend-cpu.min.js",
+  "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js",
+  "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js",
   "https://cdn.jsdelivr.net/npm/@tensorflow-models/face-detection@1.0.3/dist/face-detection.min.js",
   "https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@1.0.6/dist/face-landmarks-detection.min.js",
 ];
+const TFJS_WASM_PATH = "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/";
 
 declare global {
   interface Window {
     tf?: TensorFlowRuntime;
     faceLandmarksDetection?: FaceLandmarksRuntime;
-    __netturTfjsAssets?: Promise<void>;
-    __netturFaceLandmarkerCpu?: Promise<FaceLandmarkerInstance>;
+    __netturTfjsFastAssets?: Promise<void>;
+    __netturFaceLandmarkerFast?: Promise<FaceLandmarkerInstance>;
   }
 }
 
 async function createFaceLandmarker(): Promise<FaceLandmarkerInstance> {
-  if (window.__netturFaceLandmarkerCpu) return window.__netturFaceLandmarkerCpu;
+  if (window.__netturFaceLandmarkerFast) return window.__netturFaceLandmarkerFast;
 
   const pendingLandmarker = (async () => {
-    if (!window.__netturTfjsAssets) {
-      window.__netturTfjsAssets = (async () => {
-        for (const src of TFJS_ASSETS) {
-          await new Promise<void>((resolve, reject) => {
+    if (!window.__netturTfjsFastAssets) {
+      window.__netturTfjsFastAssets = Promise.all(
+        TFJS_ASSETS.map(
+          (src) =>
+            new Promise<void>((resolve, reject) => {
             const script = document.createElement("script");
             script.src = src;
             script.async = false;
             script.onload = () => resolve();
             script.onerror = () => reject(new Error("Could not load the face tracking library. Check your internet connection and try again."));
             document.head.appendChild(script);
-          });
-        }
-      })();
+            }),
+        ),
+      ).then(() => undefined);
     }
-    await window.__netturTfjsAssets;
+    await window.__netturTfjsFastAssets;
     if (!window.tf || !window.faceLandmarksDetection) {
       throw new Error("The face tracking library did not initialize. Reload the page and try again.");
     }
-    const cpuBackendReady = await window.tf.setBackend("cpu");
-    if (!cpuBackendReady) throw new Error("This browser could not initialize CPU face tracking.");
-    await window.tf.ready();
-    return window.faceLandmarksDetection.createDetector(
-      window.faceLandmarksDetection.SupportedModels.MediaPipeFaceMesh,
-      { runtime: "tfjs", maxFaces: 1, refineLandmarks: false },
-    );
+    let lastBackendError: unknown;
+    for (const backend of ["webgl", "wasm"] as const) {
+      try {
+        if (backend === "wasm") {
+          if (!window.tf.wasm) throw new Error("The WASM backend did not initialize.");
+          window.tf.wasm.setWasmPaths(TFJS_WASM_PATH);
+        }
+        const backendReady = await window.tf.setBackend(backend);
+        if (!backendReady) throw new Error(`${backend.toUpperCase()} face tracking is unavailable.`);
+        await window.tf.ready();
+        return await window.faceLandmarksDetection.createDetector(
+          window.faceLandmarksDetection.SupportedModels.MediaPipeFaceMesh,
+          { runtime: "tfjs", maxFaces: 1, refineLandmarks: false },
+        );
+      } catch (error) {
+        lastBackendError = error;
+      }
+    }
+    const detail = lastBackendError instanceof Error ? ` ${lastBackendError.message}` : "";
+    throw new Error(`Fast face tracking could not start. Enable browser graphics acceleration or use a browser with WebAssembly support.${detail}`);
   })();
-  window.__netturFaceLandmarkerCpu = pendingLandmarker;
+  window.__netturFaceLandmarkerFast = pendingLandmarker;
   try {
     return await pendingLandmarker;
   } catch (error) {
-    window.__netturFaceLandmarkerCpu = undefined;
-    window.__netturTfjsAssets = undefined;
+    window.__netturFaceLandmarkerFast = undefined;
+    window.__netturTfjsFastAssets = undefined;
     throw error;
   }
 }
@@ -161,7 +178,7 @@ export default function VirtualTryOnDialog({
 
   const startCamera = async (facing: "user" | "environment" = cameraFacing) => {
     setStatus("starting");
-    setHint("Starting camera and loading face tracking…");
+    setHint("Opening the camera and preparing accelerated face tracking. First load may take a few seconds.");
     frameScaleRef.current = 1;
     setFrameScale(1);
 
@@ -177,6 +194,9 @@ export default function VirtualTryOnDialog({
       if (!navigator.mediaDevices?.getUserMedia) {
         throw new Error("Camera access requires a supported browser and a secure HTTPS connection.");
       }
+
+      const trackerPromise = createFaceLandmarker();
+      void trackerPromise.catch(() => undefined);
 
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
@@ -207,7 +227,7 @@ export default function VirtualTryOnDialog({
 
       let tracker: FaceLandmarkerInstance;
       try {
-        tracker = await createFaceLandmarker();
+        tracker = await trackerPromise;
       } catch (error) {
         stream.getTracks().forEach((track) => track.stop());
         streamRef.current = null;
@@ -344,7 +364,7 @@ export default function VirtualTryOnDialog({
           {status !== "running" && (
             <div className="tryon-empty-state">
               {status === "error" ? <CameraOff size={25} /> : <Camera size={25} />}
-              <p>{status === "starting" ? "Getting things ready…" : status === "error" ? "Camera unavailable" : "Your camera preview will appear here."}</p>
+              <p>{status === "starting" ? "Loading face tracking…" : status === "error" ? "Camera unavailable" : "Your camera preview will appear here."}</p>
             </div>
           )}
           <p className="tryon-live-label">{status === "running" ? "LIVE PREVIEW" : "CAMERA OFF"}</p>
