@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Glasses,
   Heart,
   Image as ImageIcon,
@@ -37,6 +39,8 @@ export default function ProductDetailView({ product }: { product: Product }) {
   const [showAltAngle, setShowAltAngle] = useState(false);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
+  const [zoomIndex, setZoomIndex] = useState(0);
+  const touchStartXRef = useRef<number | null>(null);
   const [lensDrawerOpen, setLensDrawerOpen] = useState(false);
   const [tryOnOpen, setTryOnOpen] = useState(false);
   const [tryOnInitialMode, setTryOnInitialMode] = useState<"2d" | "3d" | "360">("3d");
@@ -48,6 +52,32 @@ export default function ProductDetailView({ product }: { product: Product }) {
   const alternateImage =
     currentVariant.hoverImage ?? product.hoverImage ?? currentVariant.image;
   const displayedImage = showAltAngle ? alternateImage : currentVariant.image;
+  const galleryImages = (() => {
+    const seen = new Set<string>();
+    const list: Array<{ src: string; label: string; filter?: string }> = [];
+    const push = (src: string | undefined, label: string, filter?: string) => {
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      list.push({ src, label, filter });
+    };
+    push(currentVariant.image, `${currentVariant.name} · Main view`, currentVariant.filter);
+    push(currentVariant.hoverImage, `${currentVariant.name} · Front view`, currentVariant.filter);
+    variants.forEach((v) => {
+      push(v.image, `${v.name} · Main view`, v.filter);
+      push(v.hoverImage, `${v.name} · Front view`, v.filter);
+    });
+    return list;
+  })();
+  const activeZoomSlide = galleryImages[zoomIndex] ?? galleryImages[0];
+  const openZoom = () => {
+    const idx = galleryImages.findIndex((item) => item.src === displayedImage);
+    setZoomIndex(idx >= 0 ? idx : 0);
+    setZoomOpen(true);
+  };
+  const stepZoom = (delta: number) => {
+    if (galleryImages.length <= 1) return;
+    setZoomIndex((prev) => (prev + delta + galleryImages.length) % galleryImages.length);
+  };
   const tryOnChoices = variants.flatMap((variant, index) => {
     const image = variant.tryOnImage ?? (index === 0 ? product.tryOnImage : undefined);
     return image ? [{ index, name: variant.name, image }] : [];
@@ -59,10 +89,16 @@ export default function ProductDetailView({ product }: { product: Product }) {
     modalRef.current?.showModal();
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") stepZoom(-1);
+      if (event.key === "ArrowRight") stepZoom(1);
+    };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKeyDown);
     };
-  }, [zoomOpen]);
+  }, [zoomOpen, galleryImages.length]);
 
   const closeZoom = () => {
     modalRef.current?.close();
@@ -77,7 +113,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
             <button
               type="button"
               className="pdp-stage-image"
-              onClick={() => setZoomOpen(true)}
+              onClick={openZoom}
               aria-label={`Enlarge ${product.name}`}
             >
               <span
@@ -102,7 +138,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
               <button
                 type="button"
                 className="pdp-stage-btn"
-                onClick={() => setZoomOpen(true)}
+                onClick={openZoom}
               >
                 <ImageIcon size={17} strokeWidth={1.6} />
                 <span>Photos</span>
@@ -336,7 +372,8 @@ export default function ProductDetailView({ product }: { product: Product }) {
       >
         <div className="product-zoom-top">
           <span>
-            {product.name} · {currentVariant.name}
+            {product.name} · {activeZoomSlide?.label ?? currentVariant.name}
+            {galleryImages.length > 1 ? ` (${zoomIndex + 1}/${galleryImages.length})` : ""}
           </span>
           <button
             className="icon-button"
@@ -347,10 +384,81 @@ export default function ProductDetailView({ product }: { product: Product }) {
             <X size={20} />
           </button>
         </div>
-        <div className="product-zoom-image">
-          <Image src={displayedImage} alt={product.alt} fill sizes="95vw" />
+        <div
+          className="product-zoom-stage"
+          onTouchStart={(event) => {
+            touchStartXRef.current = event.changedTouches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(event) => {
+            const startX = touchStartXRef.current;
+            const endX = event.changedTouches[0]?.clientX ?? null;
+            touchStartXRef.current = null;
+            if (startX === null || endX === null) return;
+            const delta = endX - startX;
+            if (Math.abs(delta) > 40) {
+              stepZoom(delta < 0 ? 1 : -1);
+            }
+          }}
+        >
+          {galleryImages.length > 1 && (
+            <button
+              type="button"
+              className="product-zoom-nav is-prev"
+              aria-label="Previous photo"
+              onClick={() => stepZoom(-1)}
+            >
+              <ChevronLeft size={22} />
+            </button>
+          )}
+          <div className="product-zoom-image" style={{ filter: activeZoomSlide?.filter ?? "none" }}>
+            <Image
+              src={activeZoomSlide?.src ?? displayedImage}
+              alt={`${product.alt} (${activeZoomSlide?.label ?? currentVariant.name})`}
+              fill
+              sizes="95vw"
+            />
+          </div>
+          {galleryImages.length > 1 && (
+            <button
+              type="button"
+              className="product-zoom-nav is-next"
+              aria-label="Next photo"
+              onClick={() => stepZoom(1)}
+            >
+              <ChevronRight size={22} />
+            </button>
+          )}
         </div>
-        <p>{product.name} · {currentVariant.name}</p>
+        {galleryImages.length > 1 && (
+          <>
+            <div className="product-zoom-dots" role="tablist" aria-label="Photo slides">
+              {galleryImages.map((item, index) => (
+                <button
+                  key={`${item.src}-${index}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={index === zoomIndex}
+                  aria-label={`View photo ${index + 1}`}
+                  className={index === zoomIndex ? "is-active" : ""}
+                  onClick={() => setZoomIndex(index)}
+                />
+              ))}
+            </div>
+            <div className="product-zoom-thumbs">
+              {galleryImages.map((item, index) => (
+                <button
+                  key={`${item.src}-thumb-${index}`}
+                  type="button"
+                  aria-label={`Select photo ${index + 1}`}
+                  className={index === zoomIndex ? "is-active" : ""}
+                  onClick={() => setZoomIndex(index)}
+                >
+                  <Image src={item.src} alt="" width={64} height={44} style={{ objectFit: "contain", filter: item.filter ?? "none" }} />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </dialog>
     </section>
   );

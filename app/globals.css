@@ -10314,3 +10314,102 @@ main p.style-result-count {
     color: #fff;
   }
 }
+
+/* Product photo carousel inside zoom dialog */
+.product-zoom-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 280px;
+  touch-action: pan-y;
+}
+
+.product-zoom-stage .product-zoom-image {
+  position: relative;
+  width: 100%;
+  height: min(56vh, 420px);
+  flex: 1 1 auto;
+}
+
+.product-zoom-stage .product-zoom-image img {
+  object-fit: contain;
+}
+
+.product-zoom-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgba(16, 32, 41, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--navy);
+  transform: translateY(-50%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.product-zoom-nav.is-prev {
+  left: 8px;
+}
+
+.product-zoom-nav.is-next {
+  right: 8px;
+}
+
+.product-zoom-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.product-zoom-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(16, 32, 41, 0.24);
+  transition: width 160ms ease, background 160ms ease;
+}
+
+.product-zoom-dots button.is-active {
+  width: 20px;
+  background: var(--navy);
+}
+
+.product-zoom-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 4px 2px;
+  justify-content: center;
+  scrollbar-width: none;
+}
+
+.product-zoom-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.product-zoom-thumbs button {
+  display: grid;
+  width: 72px;
+  height: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.product-zoom-thumbs button.is-active {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy);
+}
