@@ -121,6 +121,8 @@ export function createTryOn3D(canvas: HTMLCanvasElement): TryOn3DHandle {
   let currentArModel: THREE.Group | null = null;
   let currentInspectModel: THREE.Group | null = null;
   let mode: "ar" | "360" = "ar";
+  let lastArWidth = 0;
+  let lastArHeight = 0;
   let hasSmoothed = false;
   let smoothedScale = 1;
   const smoothedPos = new THREE.Vector3();
@@ -150,6 +152,8 @@ export function createTryOn3D(canvas: HTMLCanvasElement): TryOn3DHandle {
     camera.aspect = safeW / safeH;
 
     if (mode === "ar") {
+      lastArWidth = safeW;
+      lastArHeight = safeH;
       camera.fov = 45;
       camera.near = 1;
       camera.far = 4000;
@@ -197,8 +201,12 @@ export function createTryOn3D(canvas: HTMLCanvasElement): TryOn3DHandle {
 
     setMode(nextMode: "ar" | "360") {
       mode = nextMode;
-      const rect = canvas.getBoundingClientRect();
-      applyCameraForMode(rect.width || canvas.width || 400, rect.height || canvas.height || 300);
+      if (nextMode === "ar" && lastArWidth > 0 && lastArHeight > 0) {
+        applyCameraForMode(lastArWidth, lastArHeight);
+      } else {
+        const rect = canvas.getBoundingClientRect();
+        applyCameraForMode(rect.width || canvas.width || 400, rect.height || canvas.height || 300);
+      }
       renderer.render(scene, camera);
     },
 
@@ -211,6 +219,9 @@ export function createTryOn3D(canvas: HTMLCanvasElement): TryOn3DHandle {
 
     updatePose(landmarks: FacePoint3D[], videoWidth: number, videoHeight: number, frameScale: number) {
       if (mode !== "ar" || !currentArModel) return;
+      if (lastArWidth !== videoWidth || lastArHeight !== videoHeight) {
+        applyCameraForMode(videoWidth, videoHeight);
+      }
       const left = landmarks[33];
       const right = landmarks[263];
       const bridge = landmarks[168];
@@ -239,7 +250,7 @@ export function createTryOn3D(canvas: HTMLCanvasElement): TryOn3DHandle {
       targetQuat.setFromRotationMatrix(rotMatrix);
 
       targetPos.copy(tempBridge).addScaledVector(yAxis, -eyeDistance * 0.04);
-      const targetScale = eyeDistance * 2.1 * frameScale;
+      const targetScale = eyeDistance * 1.52 * frameScale;
 
       if (!hasSmoothed) {
         smoothedPos.copy(targetPos);
