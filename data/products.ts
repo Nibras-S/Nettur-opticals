@@ -12,6 +12,7 @@ export type ProductColorVariant = {
   name: string;
   image: string;
   hoverImage?: string;
+  tryOnImage?: string;
   filter?: string;
 };
 
@@ -26,6 +27,7 @@ export type Product = {
   features?: string[];
   image: string;
   hoverImage?: string;
+  tryOnImage?: string;
   alt: string;
   silhouette: string;
   colourShown: string;
@@ -33,17 +35,28 @@ export type Product = {
   colors?: ProductColorVariant[];
 };
 
-export const products: Product[] = raybanProducts.map((product) => ({
-  ...product,
-  audience: demoAudienceFor(product),
-  features: demoSunglassFeaturesFor(product.slug),
+function withTryOnAssets(product: Product): Product {
+  return {
+    ...product,
+    tryOnImage: product.hoverImage,
+    colors: product.colors?.map((variant) => ({
+      ...variant,
+      tryOnImage: variant.hoverImage,
+    })),
+  };
+}
+
+export const products: Product[] = raybanProducts.map((sourceProduct) => ({
+  ...withTryOnAssets(sourceProduct),
+  audience: demoAudienceFor(sourceProduct),
+  features: demoSunglassFeaturesFor(sourceProduct.slug),
 }));
 
 export const catalogProducts: Product[] = [
-  ...eyeglassesProducts.map((product) => ({
-    ...product,
-    audience: demoAudienceFor(product),
-    silhouette: demoShapeFor(product),
+  ...eyeglassesProducts.map((sourceProduct) => ({
+    ...withTryOnAssets(sourceProduct),
+    audience: demoAudienceFor(sourceProduct),
+    silhouette: demoShapeFor(sourceProduct),
   })),
   ...products,
   ...contactLensProducts.map((product) => ({

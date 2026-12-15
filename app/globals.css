@@ -603,6 +603,200 @@ em {
     background-position: center 30%;
   }
 }
+
+.tryon-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(10 18 22 / 76%);
+}
+.tryon-dialog {
+  width: min(760px, 100%);
+  max-height: min(92vh, 920px);
+  overflow-y: auto;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid rgb(255 255 255 / 35%);
+  background: var(--paper);
+  box-shadow: 0 28px 100px rgb(0 0 0 / 28%);
+}
+.tryon-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.tryon-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #65737a;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+.tryon-dialog-header h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.tryon-preview-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e5e3dd;
+}
+.tryon-video,
+.tryon-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.tryon-video {
+  background: radial-gradient(ellipse at 50% 38%, #f5f1e8, #d8d7d2 76%);
+}
+.tryon-overlay {
+  pointer-events: none;
+}
+.tryon-empty-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 13px;
+  padding: 26px;
+  color: var(--navy);
+  text-align: center;
+}
+.tryon-empty-state p {
+  max-width: 280px;
+  color: var(--navy);
+  font-size: 0.88rem;
+}
+.tryon-live-label {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 5px 9px;
+  background: rgb(20 35 42 / 76%);
+  color: #fff;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+}
+.tryon-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 18px;
+}
+.tryon-dialog-footer > p {
+  max-width: 440px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.tryon-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+}
+.tryon-start-btn,
+.tryon-secondary-btn {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 19px;
+  border: 1px solid var(--navy);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tryon-start-btn {
+  background: var(--navy);
+  color: #fff;
+}
+.tryon-secondary-btn {
+  background: transparent;
+  color: var(--navy);
+}
+.tryon-start-btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.tryon-colour-picker {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: start;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 0.7rem;
+}
+.tryon-colour-picker > span {
+  padding-top: 9px;
+  font-weight: 600;
+}
+.tryon-colour-picker > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tryon-colour-picker button {
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.66rem;
+}
+.tryon-colour-picker button:hover,
+.tryon-colour-picker button.is-selected {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+@media (max-width: 600px) {
+  .tryon-backdrop {
+    align-items: end;
+    padding: 10px;
+  }
+  .tryon-dialog {
+    max-height: 94vh;
+    padding: 18px;
+  }
+  .tryon-dialog-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .tryon-dialog-footer > p {
+    max-width: none;
+  }
+  .tryon-actions,
+  .tryon-start-btn,
+  .tryon-secondary-btn {
+    width: 100%;
+  }
+  .tryon-colour-picker {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .tryon-colour-picker > span {
+    padding-top: 0;
+  }
+}
 .hero-content {
   position: relative;
   z-index: 1;

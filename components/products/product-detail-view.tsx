@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
+  Camera,
   Expand,
   Glasses,
   Heart,
@@ -16,11 +17,12 @@ import {
 } from "lucide-react";
 import { parseInr, useCart } from "@/components/cart/cart-context";
 import LensDrawer from "@/components/products/lens-drawer";
-import { type Product } from "@/data/products";
+import VirtualTryOnDialog from "@/components/products/virtual-try-on-dialog";
+import { type Product, type ProductColorVariant } from "@/data/products";
 import { whatsapp } from "@/data/site";
 
 export default function ProductDetailView({ product }: { product: Product }) {
-  const variants =
+  const variants: ProductColorVariant[] =
     product.colors && product.colors.length > 0
       ? product.colors
       : [
@@ -36,6 +38,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
   const [lensDrawerOpen, setLensDrawerOpen] = useState(false);
+  const [tryOnOpen, setTryOnOpen] = useState(false);
   const modalRef = useRef<HTMLDialogElement>(null);
   const { addItem, openCart, isWishlisted, toggleWishlist } = useCart();
   const saved = isWishlisted(product.slug);
@@ -44,6 +47,11 @@ export default function ProductDetailView({ product }: { product: Product }) {
   const alternateImage =
     currentVariant.hoverImage ?? product.hoverImage ?? currentVariant.image;
   const displayedImage = showAltAngle ? alternateImage : currentVariant.image;
+  const tryOnChoices = variants.flatMap((variant, index) => {
+    const image = variant.tryOnImage ?? (index === 0 ? product.tryOnImage : undefined);
+    return image ? [{ index, name: variant.name, image }] : [];
+  });
+  const tryOnImage = tryOnChoices.find((choice) => choice.index === activeColor)?.image;
 
   useEffect(() => {
     if (!zoomOpen) return;
@@ -107,6 +115,16 @@ export default function ProductDetailView({ product }: { product: Product }) {
                 <RotateCw size={15} strokeWidth={1.6} />
                 <span>360°</span>
               </button>
+              {tryOnImage && (
+                <button
+                  type="button"
+                  className="pdp-stage-btn pdp-tryon-trigger"
+                  onClick={() => setTryOnOpen(true)}
+                >
+                  <Camera size={15} strokeWidth={1.6} />
+                  <span>Try on</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -276,6 +294,18 @@ export default function ProductDetailView({ product }: { product: Product }) {
         image={currentVariant.image}
         onAddedToCart={openCart}
       />
+
+      {tryOnImage && (
+        <VirtualTryOnDialog
+          open={tryOnOpen}
+          title={product.name}
+          image={tryOnImage}
+          choices={tryOnChoices}
+          selectedIndex={activeColor}
+          onSelect={setActiveColor}
+          onClose={() => setTryOnOpen(false)}
+        />
+      )}
 
       <dialog
         ref={modalRef}

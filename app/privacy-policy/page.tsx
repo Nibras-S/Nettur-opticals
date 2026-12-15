@@ -58,6 +58,17 @@ export default function Privacy() {
           browser information. Fonts and illustrative photographs are served
           from this website.
         </p>
+        <h2>Virtual try-on</h2>
+        <p>
+          If you choose to start virtual try-on, your browser asks for camera
+          access. The live camera image is processed on your device to position
+          a frame preview. This website does not upload or store the camera
+          image. The face-tracking script and model are loaded from jsDelivr;
+          that service may receive standard connection information such as your
+          IP address and browser details. You can deny or revoke camera access
+          in your browser at any time. The preview is for style only and does
+          not measure fit or assess prescription suitability.
+        </p>
         <h2>Cookies and marketing</h2>
         <p>
           This version does not use analytics or advertising cookies, and form
