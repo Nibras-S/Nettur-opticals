@@ -797,6 +797,210 @@ em {
     padding-top: 0;
   }
 }
+
+.tryon-size-control,
+.tryon-product-card {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .tryon-backdrop {
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    background: #111719;
+  }
+
+  .tryon-dialog {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+    padding: 0 0 env(safe-area-inset-bottom);
+    border: 0;
+    background: var(--paper);
+  }
+
+  .tryon-dialog-header {
+    flex: 0 0 auto;
+    align-items: center;
+    margin: 0;
+    padding: max(14px, env(safe-area-inset-top)) 17px 13px;
+  }
+
+  .tryon-eyebrow {
+    margin-bottom: 3px;
+    font-size: 0.56rem;
+  }
+
+  .tryon-dialog-header h2 {
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .tryon-dialog-header .icon-button {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #e9e7e1;
+  }
+
+  .tryon-preview-wrap {
+    width: auto;
+    min-height: 180px;
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    margin: 0 12px;
+    border-radius: 16px;
+    background: #d9d7d1;
+  }
+
+  .tryon-video,
+  .tryon-overlay {
+    border-radius: inherit;
+  }
+
+  .tryon-live-label {
+    top: 12px;
+    left: 12px;
+    border-radius: 3px;
+    font-size: 0.54rem;
+  }
+
+  .tryon-dialog-footer {
+    flex: 0 0 auto;
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+    padding: 12px 16px 6px;
+  }
+
+  .tryon-dialog-footer > p {
+    display: -webkit-box;
+    overflow: hidden;
+    max-width: none;
+    flex: 1 1 auto;
+    font-size: 0.67rem;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .tryon-actions {
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .tryon-start-btn,
+  .tryon-secondary-btn {
+    width: auto;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 3px;
+    font-size: 0.58rem;
+    letter-spacing: 0.045em;
+  }
+
+  .tryon-size-control {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 5px 18px 10px;
+    color: var(--navy);
+    font-size: 0.68rem;
+  }
+
+  .tryon-size-control input {
+    width: 100%;
+    accent-color: var(--navy);
+  }
+
+  .tryon-colour-picker {
+    display: flex;
+    min-height: 58px;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    padding: 8px 16px;
+    border-top: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  .tryon-colour-picker > span {
+    flex: 0 0 auto;
+    padding: 0;
+    font-size: 0.66rem;
+  }
+
+  .tryon-colour-picker > div {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 0;
+    scrollbar-width: none;
+  }
+
+  .tryon-colour-picker > div::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tryon-colour-picker button {
+    min-height: 34px;
+    flex: 0 0 auto;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 0.59rem;
+  }
+
+  .tryon-product-card {
+    display: flex;
+    min-height: 70px;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 12px;
+    margin: 0 12px 8px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .tryon-product-card img {
+    width: 62px;
+    height: 48px;
+    flex: 0 0 auto;
+    object-fit: contain;
+  }
+
+  .tryon-product-card > div {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .tryon-product-card strong {
+    overflow: hidden;
+    color: var(--navy);
+    font-size: 0.76rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tryon-product-card span {
+    color: var(--navy);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+}
+
 .hero-content {
   position: relative;
   z-index: 1;
@@ -9781,5 +9985,54 @@ main p.style-result-count {
   }
   .footer-bottom span:nth-child(2) {
     display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .pdp-stage-card {
+    display: flex;
+    aspect-ratio: auto;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 0 0;
+    background: transparent;
+  }
+
+  .pdp-stage-image {
+    height: auto;
+    aspect-ratio: 1 / 0.88;
+  }
+
+  .pdp-stage-controls {
+    position: relative;
+    inset: auto;
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    border: 0;
+    background: transparent;
+  }
+
+  .pdp-stage-btn {
+    min-height: 66px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 4px;
+    border: 1px solid #c8c9c5;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.68rem;
+  }
+
+  .pdp-stage-btn + .pdp-stage-btn {
+    border-left: 1px solid #c8c9c5;
+  }
+
+  .pdp-stage-btn.pdp-tryon-trigger {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
   }
 }

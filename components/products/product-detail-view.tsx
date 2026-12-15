@@ -104,7 +104,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
                 onClick={() => setZoomOpen(true)}
               >
                 <Expand size={15} strokeWidth={1.6} />
-                <span>Enlarge</span>
+                <span>Photos</span>
               </button>
               <button
                 type="button"
@@ -113,7 +113,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
                 onClick={() => setShowAltAngle((prev) => !prev)}
               >
                 <RotateCw size={15} strokeWidth={1.6} />
-                <span>360°</span>
+                <span>More views</span>
               </button>
               {tryOnImage && (
                 <button
@@ -299,6 +299,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
         <VirtualTryOnDialog
           open={tryOnOpen}
           title={product.name}
+          price={product.price}
           image={tryOnImage}
           choices={tryOnChoices}
           selectedIndex={activeColor}

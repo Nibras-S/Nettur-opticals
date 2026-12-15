@@ -3,78 +3,84 @@
 import { useEffect, useRef, useState } from "react";
 import { Camera, CameraOff, X } from "lucide-react";
 
-type FaceLandmark = { x: number; y: number; z: number };
-
-type FaceLandmarkerResult = {
-  faceLandmarks: FaceLandmark[][];
-};
-
+type FaceLandmark = { x: number; y: number; z?: number };
+type DetectedFace = { keypoints: FaceLandmark[] };
 type FaceLandmarkerInstance = {
-  detectForVideo: (video: HTMLVideoElement, timestampMs: number) => FaceLandmarkerResult;
-  close: () => void;
+  estimateFaces: (video: HTMLVideoElement, config: { flipHorizontal: boolean }) => Promise<DetectedFace[]>;
+};
+type TensorFlowRuntime = {
+  setBackend: (backend: "cpu") => Promise<boolean>;
+  ready: () => Promise<void>;
+};
+type FaceLandmarksRuntime = {
+  SupportedModels: { MediaPipeFaceMesh: unknown };
+  createDetector: (
+    model: unknown,
+    config: { runtime: "tfjs"; maxFaces: number; refineLandmarks: boolean },
+  ) => Promise<FaceLandmarkerInstance>;
 };
 
-type TasksVisionModule = {
-  FilesetResolver: {
-    forVisionTasks: (wasmPath: string) => Promise<unknown>;
-  };
-  FaceLandmarker: {
-    createFromOptions: (
-      vision: unknown,
-      options: Record<string, unknown>,
-    ) => Promise<FaceLandmarkerInstance>;
-  };
-};
-
-function closeFaceLandmarker(landmarker: FaceLandmarkerInstance | null) {
-  if (!landmarker) return;
-  try {
-    landmarker.close();
-  } catch {
-    // Native cleanup can throw after inference fails; the camera is stopped separately.
-  }
-}
-
-const TASKS_VISION_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/vision_bundle.mjs";
-const TASKS_VISION_WASM = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm";
-const FACE_LANDMARKER_MODEL =
-  "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+const TFJS_ASSETS = [
+  "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js",
+  "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js",
+  "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-cpu@4.22.0/dist/tf-backend-cpu.min.js",
+  "https://cdn.jsdelivr.net/npm/@tensorflow-models/face-detection@1.0.3/dist/face-detection.min.js",
+  "https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@1.0.6/dist/face-landmarks-detection.min.js",
+];
 
 declare global {
   interface Window {
-    __netturTasksVisionModule?: Promise<TasksVisionModule>;
+    tf?: TensorFlowRuntime;
+    faceLandmarksDetection?: FaceLandmarksRuntime;
+    __netturTfjsAssets?: Promise<void>;
+    __netturFaceLandmarkerCpu?: Promise<FaceLandmarkerInstance>;
   }
 }
 
 async function createFaceLandmarker(): Promise<FaceLandmarkerInstance> {
-  if (!window.__netturTasksVisionModule) {
-    const pendingModule = import(/* webpackIgnore: true */ TASKS_VISION_URL).then(
-      (module) => module as unknown as TasksVisionModule,
-    );
-    window.__netturTasksVisionModule = pendingModule;
-  }
+  if (window.__netturFaceLandmarkerCpu) return window.__netturFaceLandmarkerCpu;
 
-  const modulePromise = window.__netturTasksVisionModule;
-  let tasksVision: TasksVisionModule;
+  const pendingLandmarker = (async () => {
+    if (!window.__netturTfjsAssets) {
+      window.__netturTfjsAssets = (async () => {
+        for (const src of TFJS_ASSETS) {
+          await new Promise<void>((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = src;
+            script.async = false;
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error("Could not load the face tracking library. Check your internet connection and try again."));
+            document.head.appendChild(script);
+          });
+        }
+      })();
+    }
+    await window.__netturTfjsAssets;
+    if (!window.tf || !window.faceLandmarksDetection) {
+      throw new Error("The face tracking library did not initialize. Reload the page and try again.");
+    }
+    const cpuBackendReady = await window.tf.setBackend("cpu");
+    if (!cpuBackendReady) throw new Error("This browser could not initialize CPU face tracking.");
+    await window.tf.ready();
+    return window.faceLandmarksDetection.createDetector(
+      window.faceLandmarksDetection.SupportedModels.MediaPipeFaceMesh,
+      { runtime: "tfjs", maxFaces: 1, refineLandmarks: false },
+    );
+  })();
+  window.__netturFaceLandmarkerCpu = pendingLandmarker;
   try {
-    tasksVision = await modulePromise;
+    return await pendingLandmarker;
   } catch (error) {
-    window.__netturTasksVisionModule = undefined;
+    window.__netturFaceLandmarkerCpu = undefined;
+    window.__netturTfjsAssets = undefined;
     throw error;
   }
-
-  const vision = await tasksVision.FilesetResolver.forVisionTasks(TASKS_VISION_WASM);
-  return tasksVision.FaceLandmarker.createFromOptions(vision, {
-    baseOptions: { modelAssetPath: FACE_LANDMARKER_MODEL, delegate: "CPU" },
-    runningMode: "VIDEO",
-    numFaces: 1,
-    outputFaceBlendshapes: false,
-  });
 }
 
 type Props = {
   open: boolean;
   title: string;
+  price: string;
   image: string;
   choices: Array<{ index: number; name: string; image: string }>;
   selectedIndex: number;
@@ -85,6 +91,7 @@ type Props = {
 export default function VirtualTryOnDialog({
   open,
   title,
+  price,
   image,
   choices,
   selectedIndex,
@@ -99,6 +106,7 @@ export default function VirtualTryOnDialog({
   const lastVideoTimeRef = useRef(-1);
   const lastInferenceTimeRef = useRef(0);
   const smoothedRef = useRef<{ x: number; y: number; width: number; angle: number } | null>(null);
+  const frameScaleRef = useRef(1);
   const frameRef = useRef<HTMLImageElement | null>(null);
   const openRef = useRef(open);
   const onCloseRef = useRef(onClose);
@@ -107,6 +115,7 @@ export default function VirtualTryOnDialog({
   const [status, setStatus] = useState<"idle" | "starting" | "running" | "error">("idle");
   const [hint, setHint] = useState("Your camera stays on this device. The preview is for style only.");
   const [cameraFacing, setCameraFacing] = useState<"user" | "environment">("user");
+  const [frameScale, setFrameScale] = useState(1);
 
   useEffect(() => {
     const frame = new Image();
@@ -138,7 +147,6 @@ export default function VirtualTryOnDialog({
     return () => {
       if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
       animationRef.current = null;
-      closeFaceLandmarker(trackerRef.current);
       trackerRef.current = null;
       streamRef.current?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
@@ -154,13 +162,13 @@ export default function VirtualTryOnDialog({
   const startCamera = async (facing: "user" | "environment" = cameraFacing) => {
     setStatus("starting");
     setHint("Starting camera and loading face tracking…");
+    frameScaleRef.current = 1;
+    setFrameScale(1);
 
     if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
     animationRef.current = null;
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
-    closeFaceLandmarker(trackerRef.current);
-    trackerRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
     const canvas = canvasRef.current;
     if (canvas) canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
@@ -207,7 +215,6 @@ export default function VirtualTryOnDialog({
         throw error;
       }
       if (!openRef.current) {
-        closeFaceLandmarker(tracker);
         stream.getTracks().forEach((track) => track.stop());
         streamRef.current = null;
         video.srcObject = null;
@@ -220,7 +227,7 @@ export default function VirtualTryOnDialog({
       setStatus("running");
       setHint("Center your face in the camera to see the frame preview.");
 
-      const render = () => {
+      const render = async () => {
         const currentVideo = videoRef.current;
         const currentTracker = trackerRef.current;
         if (!currentVideo || !currentTracker || !streamRef.current) return;
@@ -251,7 +258,9 @@ export default function VirtualTryOnDialog({
           context.clearRect(0, 0, width, height);
 
           try {
-            const landmarks = currentTracker.detectForVideo(currentVideo, now).faceLandmarks[0];
+            const faces = await currentTracker.estimateFaces(currentVideo, { flipHorizontal: false });
+            if (trackerRef.current !== currentTracker || !streamRef.current) return;
+            const landmarks = faces[0]?.keypoints;
             const left = landmarks?.[33];
             const right = landmarks?.[263];
             const frame = frameRef.current;
@@ -259,15 +268,15 @@ export default function VirtualTryOnDialog({
               smoothedRef.current = null;
               setHint("Center your face in the camera to see the frame preview.");
             } else {
-              const leftX = left.x * width;
-              const leftY = left.y * height;
-              const rightX = right.x * width;
-              const rightY = right.y * height;
+              const leftX = left.x;
+              const leftY = left.y;
+              const rightX = right.x;
+              const rightY = right.y;
               const eyeDistance = Math.hypot(rightX - leftX, rightY - leftY);
               const target = {
                 x: (leftX + rightX) / 2,
                 y: (leftY + rightY) / 2,
-                width: eyeDistance * 2.05,
+                width: eyeDistance * 2.05 * frameScaleRef.current,
                 angle: Math.atan2(rightY - leftY, rightX - leftX),
               };
               const previous = smoothedRef.current;
@@ -294,7 +303,6 @@ export default function VirtualTryOnDialog({
             setStatus("error");
             setHint(error instanceof Error ? error.message : "Face tracking stopped. Close and reopen try-on.");
             trackerRef.current = null;
-            closeFaceLandmarker(currentTracker);
             streamRef.current?.getTracks().forEach((track) => track.stop());
             streamRef.current = null;
             currentVideo.srcObject = null;
@@ -302,13 +310,12 @@ export default function VirtualTryOnDialog({
             return;
           }
         }
-        if (streamRef.current) animationRef.current = requestAnimationFrame(render);
+        if (streamRef.current) animationRef.current = requestAnimationFrame(() => void render());
       };
-      animationRef.current = requestAnimationFrame(render);
+      animationRef.current = requestAnimationFrame(() => void render());
     } catch (error) {
       streamRef.current?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
-      closeFaceLandmarker(trackerRef.current);
       trackerRef.current = null;
       if (videoRef.current) videoRef.current.srcObject = null;
       setStatus("error");
@@ -358,6 +365,23 @@ export default function VirtualTryOnDialog({
             )}
           </div>
         </div>
+        {status === "running" && (
+          <label className="tryon-size-control">
+            <span>Adjust frame size</span>
+            <input
+              type="range"
+              min="0.75"
+              max="1.25"
+              step="0.01"
+              value={frameScale}
+              aria-label="Adjust the visual frame size"
+              onChange={(event) => {
+                frameScaleRef.current = Number(event.currentTarget.value);
+                setFrameScale(Number(event.currentTarget.value));
+              }}
+            />
+          </label>
+        )}
         {choices.length > 1 && (
           <div className="tryon-colour-picker">
             <span>Frame colour</span>
@@ -376,6 +400,13 @@ export default function VirtualTryOnDialog({
             </div>
           </div>
         )}
+        <div className="tryon-product-card">
+          <img src={image} alt="" />
+          <div>
+            <strong>{title}</strong>
+            <span>{price}</span>
+          </div>
+        </div>
       </section>
     </div>
   );
