@@ -6,7 +6,10 @@ import { Camera, CameraOff, X } from "lucide-react";
 type FaceLandmark = { x: number; y: number; z?: number };
 type DetectedFace = { keypoints: FaceLandmark[] };
 type FaceLandmarkerInstance = {
-  estimateFaces: (video: HTMLVideoElement, config: { flipHorizontal: boolean }) => Promise<DetectedFace[]>;
+  estimateFaces: (
+    input: HTMLVideoElement | HTMLCanvasElement,
+    config: { flipHorizontal: boolean },
+  ) => Promise<DetectedFace[]>;
 };
 type TensorFlowRuntime = {
   setBackend: (backend: "webgl" | "wasm") => Promise<boolean>;
@@ -40,8 +43,14 @@ declare global {
   }
 }
 
-async function createFaceLandmarker(): Promise<FaceLandmarkerInstance> {
-  if (window.__netturFaceLandmarkerFast) return window.__netturFaceLandmarkerFast;
+function isAppleMobileBrowser(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /iPad|iPhone|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+async function createFaceLandmarker(forceWasm = false): Promise<FaceLandmarkerInstance> {
+  if (!forceWasm && window.__netturFaceLandmarkerFast) return window.__netturFaceLandmarkerFast;
+  if (forceWasm) window.__netturFaceLandmarkerFast = undefined;
 
   const pendingLandmarker = (async () => {
     if (!window.__netturTfjsFastAssets) {
@@ -63,8 +72,10 @@ async function createFaceLandmarker(): Promise<FaceLandmarkerInstance> {
     if (!window.tf || !window.faceLandmarksDetection) {
       throw new Error("The face tracking library did not initialize. Reload the page and try again.");
     }
+    const backends: ReadonlyArray<"webgl" | "wasm"> =
+      forceWasm || isAppleMobileBrowser() ? ["wasm", "webgl"] : ["webgl", "wasm"];
     let lastBackendError: unknown;
-    for (const backend of ["webgl", "wasm"] as const) {
+    for (const backend of backends) {
       try {
         if (backend === "wasm") {
           if (!window.tf.wasm) throw new Error("The WASM backend did not initialize.");
@@ -117,6 +128,7 @@ export default function VirtualTryOnDialog({
 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const inferenceCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const trackerRef = useRef<FaceLandmarkerInstance | null>(null);
   const animationRef = useRef<number | null>(null);
@@ -136,10 +148,13 @@ export default function VirtualTryOnDialog({
 
   useEffect(() => {
     const frame = new Image();
-    frame.src = image;
     frame.onload = () => {
       frameRef.current = frame;
     };
+    frame.src = image;
+    if (frame.complete && frame.naturalWidth) {
+      frameRef.current = frame;
+    }
     return () => {
       frameRef.current = null;
     };
@@ -275,11 +290,30 @@ export default function VirtualTryOnDialog({
 
           const context = canvas.getContext("2d");
           if (!context) return;
-          context.clearRect(0, 0, width, height);
 
           try {
-            const faces = await currentTracker.estimateFaces(currentVideo, { flipHorizontal: false });
+            // Draw the video frame to an offscreen 2D canvas first: iOS WebKit's WebGL
+            // texImage2D(HTMLVideoElement) can return blank frames, and downscaling speeds up inference.
+            const maxInferenceDim = 480;
+            const scale = Math.min(1, maxInferenceDim / Math.max(width, height));
+            const infWidth = Math.max(1, Math.round(width * scale));
+            const infHeight = Math.max(1, Math.round(height * scale));
+            if (!inferenceCanvasRef.current) {
+              inferenceCanvasRef.current = document.createElement("canvas");
+            }
+            const infCanvas = inferenceCanvasRef.current;
+            if (infCanvas.width !== infWidth || infCanvas.height !== infHeight) {
+              infCanvas.width = infWidth;
+              infCanvas.height = infHeight;
+            }
+            const infContext = infCanvas.getContext("2d", { willReadFrequently: true });
+            if (!infContext) return;
+            infContext.drawImage(currentVideo, 0, 0, infWidth, infHeight);
+
+            const faces = await currentTracker.estimateFaces(infCanvas, { flipHorizontal: false });
             if (trackerRef.current !== currentTracker || !streamRef.current) return;
+            context.clearRect(0, 0, width, height);
+
             const face = faces[0];
             const landmarks = face?.keypoints;
             const left = landmarks?.[33];
@@ -295,10 +329,12 @@ export default function VirtualTryOnDialog({
               smoothedRef.current = null;
               setHint("Face found, but this frame image did not load. Choose another frame colour or reload the page.");
             } else {
-              const leftX = left.x;
-              const leftY = left.y;
-              const rightX = right.x;
-              const rightY = right.y;
+              const scaleX = width / infWidth;
+              const scaleY = height / infHeight;
+              const leftX = left.x * scaleX;
+              const leftY = left.y * scaleY;
+              const rightX = right.x * scaleX;
+              const rightY = right.y * scaleY;
               const eyeDistance = Math.hypot(rightX - leftX, rightY - leftY);
               const target = {
                 x: (leftX + rightX) / 2,
