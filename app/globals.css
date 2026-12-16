@@ -10313,6 +10313,49 @@ main p.style-result-count {
     background: var(--navy);
     color: #fff;
   }
+
+  .pdp-title-row {
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .pdp-title-row h1 {
+    font-family: inherit;
+    font-size: 1.22rem;
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+  }
+
+  .pdp-fav-btn {
+    padding: 2px;
+  }
+
+  main .pdp-meta-line {
+    margin: 5px 0 14px;
+    font-size: 0.72rem !important;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+
+  .pdp-price-block {
+    margin: 0 0 16px;
+    gap: 0;
+  }
+
+  .pdp-price-main {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.22;
+  }
+
+  main .pdp-price-sub {
+    margin: 5px 0 0;
+    font-size: 0.64rem !important;
+    line-height: 1.35;
+    letter-spacing: 0.03em;
+  }
 }
 
 /* Product photo carousel inside zoom dialog */
