@@ -348,6 +348,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
           title={product.name}
           price={product.price}
           image={tryOnImage}
+          model3d={currentVariant.model3d ?? product.model3d}
           initialMode={tryOnInitialMode}
           choices={tryOnChoices}
           selectedIndex={activeColor}

@@ -13,6 +13,7 @@ export type ProductColorVariant = {
   image: string;
   hoverImage?: string;
   tryOnImage?: string;
+  model3d?: string;
   filter?: string;
 };
 
@@ -28,6 +29,7 @@ export type Product = {
   image: string;
   hoverImage?: string;
   tryOnImage?: string;
+  model3d?: string;
   alt: string;
   silhouette: string;
   colourShown: string;
